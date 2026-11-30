@@ -1,0 +1,33 @@
+name: update
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: prop-board
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Run model
+        env:
+          SGO_API_KEY: ${{ secrets.SGO_API_KEY }}
+        run: python -m props.run
+      - name: Commit
+        run: |
+          git config user.name "prop-board-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A data docs
+          git diff --cached --quiet || git commit -m "update $(TZ=America/New_York date '+%Y-%m-%d %H:%M')"
+          git pull --rebase -X ours || true
+          git push
