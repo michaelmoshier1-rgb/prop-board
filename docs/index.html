@@ -237,7 +237,7 @@ function renderResults(m) {
         <td>${b.actual ?? '—'}</td><td><span class="res ${b.result}">${b.result.toUpperCase()}</span></td></tr>`).join('')}
       </table></div></details>`;
   });
-  html += `<div class="foot">Bets lock at ${D.lock_hour}:00 ET at the first available book (Fanatics → FanDuel → DraftKings) and never change.<br>
+  html += `<div class="foot">Bets lock at ${D.lock_hour}:00 ET at the first available book (Fanatics → FanDuel) and never change.<br>
     Closing line = book price just before tip (official book close when available). Odds objects used: ${D.objects_30d ?? 0}/${D.object_budget} (30 days).</div>`;
   m.innerHTML = html;
   drawCum(R.series); drawClv(R.clv_bars);
