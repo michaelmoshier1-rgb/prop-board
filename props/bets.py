@@ -17,6 +17,22 @@ def is_locked(date):
     return os.path.exists(lock_path(date))
 
 
+def archive_stale_lock(date, now_et):
+    """Older-model lock + no game started yet -> archive it so today re-locks. Returns True if archived."""
+    from .util import to_et
+    path = lock_path(date)
+    lock = load(path)
+    if not lock or lock.get("model_version", 1) >= C.MODEL_VERSION:
+        return False
+    for b in lock.get("bets", []):
+        st = to_et(b.get("start_et"))
+        if st and st <= now_et:
+            return False
+    os.makedirs(os.path.join(C.DATA, "locks_archive"), exist_ok=True)
+    os.replace(path, os.path.join(C.DATA, "locks_archive", f"{date}-v{lock.get('model_version', 1)}.json"))
+    return True
+
+
 def select_plays(rows, now_et):
     from .util import to_et
     picks, per_player = [], {}
@@ -54,6 +70,7 @@ def write_locks(date, rows, now_et):
             "units": C.UNIT,
         })
     save(path, {"date": date, "locked_at": now_et.isoformat(), "edge_threshold": C.EDGE_THRESHOLD,
+                "model_version": C.MODEL_VERSION,
                 "bets": bets})
     return bets
 

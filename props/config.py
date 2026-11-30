@@ -27,6 +27,9 @@ MIN_ODDS = -250
 UNIT = 1.0                    # flat 1u risk per bet
 
 # ---- Model ----
+# Bump when the model changes. If today's lock came from an older version and no game has
+# started yet, the old lock is archived (data/locks_archive/) and today's plays re-lock at current lines.
+MODEL_VERSION = 2
 N_SIMS = 10000
 MIN_PROJ_MINUTES = 10
 SEASON_START = "2026-10-01"   # scan start for current-season box scores (preseason filtered out)

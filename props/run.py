@@ -157,6 +157,8 @@ def main():
     lines_path = os.path.join(LINES_DIR, f"{slate}.json")
     snapshot = load(lines_path)
 
+    if slate == ymd(now) and bets.archive_stale_lock(slate, now):
+        log(f"archived old-model lock for {slate}; re-locking at current lines")
     pre = [g for g in espn_games if g["state"] == "pre"]
     need_lock = (not bets.is_locked(slate)) and now.hour >= C.LOCK_HOUR and slate == ymd(now) and pre
     refreshed = state.setdefault("refreshed", {}).setdefault(slate, [])

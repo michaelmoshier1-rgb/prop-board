@@ -169,6 +169,7 @@ class Model:
         pos = pos_group(rows[0].get("pos"))
         pr = self.prior.get(name)
         w = hl_weights(len(rows), 12)
+        w = w * len(rows) / w.sum()  # recency changes the mix, not the amount of evidence
         mins = np.array([r["min"] for r in rows])
         wm = float((w * mins).sum())
         out, unc = {}, {}
@@ -202,8 +203,9 @@ class Model:
             if not games & recent10:
                 continue
             frac5 = sum(1 for g in recent5 if g in games) / max(len(recent5), 1)
+            frac10 = sum(1 for _, g in recent[:10] if g in games) / max(min(len(recent), 10), 1)
             missed3 = len(recent3) == 3 and not (games & recent3)
-            roster.append({"pid": pid, "rows": rows, "frac5": frac5, "missed3": missed3})
+            roster.append({"pid": pid, "rows": rows, "frac5": frac5, "frac10": frac10, "missed3": missed3})
         return roster
 
     # ---------- main projection ----------
@@ -220,7 +222,7 @@ class Model:
             r, unc = self.rates(rows)
             entry = {"unc": unc, "name": rows[0]["n"], "key": nm, "pid": p["pid"], "pos": rows[0].get("pos", ""),
                      "mu": mu, "rates": r, "status": inj, "gp": len(rows), "frac5": p["frac5"],
-                     "starter": rows[0].get("s", 0)}
+                     "starter": rows[0].get("s", 0), "avail": p["frac10"]}
             if inj == "out":
                 if p["frac5"] > 0:
                     out_new.append(entry)
@@ -240,10 +242,12 @@ class Model:
             for e in rot:
                 cap = min(e["mu"] * 1.3, 40.0)
                 e["mu"] = min(e["mu"] + add * e["mu"] / tot, max(cap, e["mu"]))
-        s = sum(e["mu"] for e in active)
-        if s > 245:
+        # Team-minutes check uses EXPECTED minutes (minutes when he plays x how often he's played lately),
+        # so fringe players who only appear in some games don't squeeze the starters.
+        s = sum(e["mu"] * max(e["avail"], 0.2) for e in active)
+        if s > 242:
             for e in active:
-                e["mu"] *= 245 / s
+                e["mu"] *= 242 / s
 
         # 2) back-to-back + blowout risk
         b2b = self.played_yesterday(team, date)
