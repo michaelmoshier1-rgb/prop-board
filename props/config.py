@@ -4,9 +4,9 @@ import os
 # ---- Odds feed (SportsGameOdds, free Amateur tier) ----
 SGO_API_KEY = os.environ.get("SGO_API_KEY", "").strip()
 SGO_BASE = "https://api.sportsgameodds.com/v2"
-# Lock book priority. Fanatics is not on the free tier, so FanDuel is used until you upgrade.
-BOOK_PRIORITY = ["fanatics", "fanduel", "draftkings", "betmgm", "caesars",
-                 "espnbet", "williamhill", "pointsbet", "unibet", "bovada"]
+# Books used, in priority order. Only these books are priced and locked; props they don't offer are skipped.
+# Fanatics isn't on the free tier, so on the free plan everything comes from FanDuel.
+BOOK_PRIORITY = ["fanatics", "fanduel"]
 OBJECT_BUDGET = 2500          # free tier: 2,500 event objects per rolling 30 days
 OBJECT_SOFT_CAP = 2050        # above this, optional fetches (midday refresh, post-game close) are skipped
 USE_SGO_FINAL_CLOSE = True    # one post-game fetch per game for the book's official closing line
@@ -29,7 +29,7 @@ UNIT = 1.0                    # flat 1u risk per bet
 # ---- Model ----
 # Bump when the model changes. If today's lock came from an older version and no game has
 # started yet, the old lock is archived (data/locks_archive/) and today's plays re-lock at current lines.
-MODEL_VERSION = 2
+MODEL_VERSION = 3
 N_SIMS = 10000
 MIN_PROJ_MINUTES = 10
 SEASON_START = "2026-10-01"   # scan start for current-season box scores (preseason filtered out)
