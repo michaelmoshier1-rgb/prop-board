@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
-<title>Prop Board</title>
+<title>+Prop</title>
 <style>
 :root{
   --bg:#000;--card:#111214;--card2:#191919;--line:#26272b;--text:#efefef;--muted:#9c9c9c;
@@ -16,8 +16,9 @@
 body{background:var(--bg);color:var(--text);font:14px/1.35 -apple-system,BlinkMacSystemFont,"SF Pro Text","Inter",system-ui,sans-serif;
   padding:env(safe-area-inset-top) 0 40px;-webkit-font-smoothing:antialiased}
 header{padding:16px 16px 8px;display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
-h1{font-size:22px;font-weight:700;letter-spacing:-.3px}
-h1 span{color:#3ff2d6;text-shadow:0 0 6px rgba(63,242,214,.6),0 0 16px rgba(63,242,214,.35)}
+h1{font-size:24px;font-weight:800;letter-spacing:-.5px;line-height:1}
+.logo .plus{color:#ffd60a;margin-right:1px;text-shadow:0 0 4px rgba(255,214,10,.9),0 0 12px rgba(255,214,10,.6),0 0 26px rgba(255,214,10,.35)}
+.logo .word{color:#fff}
 .meta{color:var(--muted);font-size:11.5px;text-align:right;line-height:1.5}
 nav{display:flex;gap:6px;overflow-x:auto;padding:8px 16px 12px;position:sticky;top:0;background:var(--bg);z-index:5;
   scrollbar-width:none;border-bottom:1px solid var(--line)}
@@ -119,7 +120,7 @@ td.bet .tm{color:var(--muted);font-weight:500;margin-left:4px}
 </head>
 <body>
 <header>
-  <h1>Prop<span>Board</span></h1>
+  <h1 class="logo"><span class="plus">+</span><span class="word">Prop</span></h1>
   <div class="meta" id="meta">Loading…</div>
 </header>
 <nav id="tabs"></nav>
@@ -132,7 +133,8 @@ const sgn = (x, d=2) => x == null ? '—' : (x > 0 ? '+' : '') + Number(x).toFix
 const tm = iso => iso ? new Date(iso).toLocaleTimeString([], {hour:'numeric', minute:'2-digit'}) : '';
 const SIDE = {over:'O', under:'U'};
 const OTHER = {over:'under', under:'over'};
-const betSide = r => D.fade ? OTHER[r.side] : r.side;
+const betSide = r => r.side;
+const SCAN_TXT = () => `11pm night before · ${(D.scan_hours.day || []).map(h => h > 12 ? (h - 12) + 'pm' : h + 'am').join(' & ')} day of`;
 let D = null, TAB = localStorage.getItem('pb_tab') || 'results', VALUE_ONLY = localStorage.getItem('pb_vo') === '1';
 try { VALUE_ONLY = localStorage.getItem('pb_vo') === '1'; } catch(e) {}
 
@@ -142,8 +144,8 @@ async function load() {
   const s = D.results.summary;
   document.getElementById('meta').innerHTML =
     `Updated ${tm(D.updated)}` +
-    (D.lines_as_of ? ` · Lines ${tm(D.lines_as_of)}` : ` · Lines load ${D.lock_hour}:00 ET`) +
-    `<br>${D.locked_at ? '🔒 Locked ' + tm(D.locked_at) : 'Locks at ' + D.lock_hour + ':00 ET'} · Gold ≥ ${pct(D.threshold,0)} edge`;
+    (D.lines_as_of ? ` · Lines ${tm(D.lines_as_of)}` : '') +
+    `<br>Props lock at the opener · Gold ≥ ${pct(D.threshold,0)} edge`;
   renderTabs(); render();
 }
 
@@ -188,7 +190,7 @@ function renderBoard(m, key) {
       <button id="vAll" class="${VALUE_ONLY ? '' : 'on'}">All props</button>
       <button id="vVal" class="${VALUE_ONLY ? 'on' : ''}">Value only</button></div>
       <span>${goldN} gold ${label.toLowerCase()} spot${goldN === 1 ? '' : 's'}</span></div>`;
-  if (!D.lines_as_of) html += `<div class="empty">Prop lines load at ${D.lock_hour}:00 ET, when the day's value bets lock.</div>`;
+  if (!D.lines_as_of) html += `<div class="empty">No props scanned for this slate yet. Scans: ${SCAN_TXT()}. Each prop locks the first time it's seen.</div>`;
   else if (!rows.length) html += `<div class="empty">${VALUE_ONLY ? 'No value spots in ' + label + ' today.' : 'No ' + label + ' lines posted.'}</div>`;
   else {
     for (const g of D.games) {
@@ -208,14 +210,14 @@ function renderBoard(m, key) {
         html += `<div class="prow"><div>
           <div class="pname">${r.player}<span class="tag">${r.team}</span>${tags}</div>
           <div class="psub">Proj <b>${r.proj}</b> · Fair <b>${r.fair_line}</b> · ${r.mu_min} min</div>
-          <div class="psub">${D.fade ? 'Model ' : ''}${SIDE[r.side]} ${r.line} edge <span class="edge ${edgeCls}">${sgn(r.edge * 100, 1)}%</span>${D.fade && r.gold ? ` → <b>fade ${SIDE[betSide(r)]} ${r.line}</b>` : ''} · EV ${sgn(r.ev * 100, 1)}% · ${r.book}${r.new_out && r.new_out.length ? ' · out: ' + r.new_out.join(', ') : ''}</div>
+          <div class="psub">${SIDE[r.side]} ${r.line} edge <span class="edge ${edgeCls}">${sgn(r.edge * 100, 1)}%</span> · model ${pct(r.p_over_model, 0)} / market ${pct(r.p_over_mkt, 0)} over · EV ${sgn(r.ev * 100, 1)}% · ${r.book}${r.new_out && r.new_out.length ? ' · out: ' + r.new_out.join(', ') : ''}</div>
           </div>${boxHTML(r, 'over')}${boxHTML(r, 'under')}</div>`;
       }
       html += `</div>`;
     }
   }
-  html += `<div class="foot">Edge = model hit probability − break-even of the price. Proj = model mean; Fair = model's 50/50 line.<br>
-    ${D.fade ? `Fade mode: when the model finds ≥ ${pct(D.threshold, 0)} edge on one side, the <b>other</b> side glows gold and is the bet.` : `Gold boxes have ≥ ${pct(D.threshold, 0)} edge.`} Locked bets turn green/red when graded.</div>`;
+  html += `<div class="foot">Edge = blended hit probability − break-even of the price. Blended = the market's de-vigged price moved part of the way toward the model (trust per prop type on the Results tab). Proj = model mean; Fair = model's 50/50 line.<br>
+    Gold boxes have ≥ ${pct(D.threshold, 0)} edge. Each prop locks the first time a scan sees it (${SCAN_TXT()}); before that, gold is a preview. Locked bets turn green/red when graded.</div>`;
   m.innerHTML = html;
   document.getElementById('vAll').onclick = () => { VALUE_ONLY = false; try{localStorage.setItem('pb_vo','0')}catch(e){}; render(); };
   document.getElementById('vVal').onclick = () => { VALUE_ONLY = true; try{localStorage.setItem('pb_vo','1')}catch(e){}; render(); };
@@ -255,13 +257,21 @@ function renderResults(m) {
     <div class="sub">Closing fair probability of our side minus the break-even of our locked price. Bars above zero beat the close.</div>
     <div class="legend"><span><i style="border-color:var(--s1);border-top-width:8px;width:8px"></i>Beat close</span><span><i style="border-color:var(--neg);border-top-width:8px;width:8px"></i>Lost to close</span></div>
     <div id="c2"></div><div class="tip" id="t2"></div></div>`;
+  html += `<div class="panel"><h3>Market agreement</h3>
+    <div class="sub">Every prop is tracked from the opener we saw to its pre-tip price. "Gap closed" = how far the market moved toward the model's view (in probability terms). Above zero means the model sees something the opener missed. After ${D.calib_min} closed props, each prop type's trust uses this number (✓).</div>
+    <div class="scroll"><table><tr><th style="text-align:left">Prop</th><th>Props</th><th>Toward model</th><th>Gap closed</th><th>Trust</th></tr>
+    ${(D.calib || []).map(c => `<tr><td style="text-align:left">${c.label}</td><td>${c.n || 0}</td>
+      <td class="${c.toward == null ? '' : c.toward >= .5 ? 'up' : 'down'}">${c.toward == null ? '—' : pct(c.toward, 0) + ' of ' + c.moved}</td>
+      <td class="${c.slope == null ? '' : cls(c.slope)}">${c.slope == null ? '—' : pct(c.slope, 0)}</td>
+      <td>${pct(c.w, 0)}${c.w_src === 'measured' ? ' ✓' : ''}</td></tr>`).join('')}
+    </table></div></div>`;
   html += `<div class="panel"><h3>Daily P&L</h3>`;
-  if (!R.days.length) html += `<div style="color:var(--muted);font-size:12.5px;padding:8px 0">No bets yet. Plays lock at ${D.lock_hour}:00 ET.</div>`;
+  if (!R.days.length) html += `<div style="color:var(--muted);font-size:12.5px;padding:8px 0">No bets yet. Props lock at the opener (${SCAN_TXT()}).</div>`;
   for (const d of R.days) {
     const g = d.w + d.l + d.p;
     html += `<div class="drow"><span>${dday(d.date)}<span class="rec">${rec(d)}${d.pending ? ' · ' + d.pending + ' pending' : ''}</span></span><b class="${g ? cls(d.units) : ''}">${g ? sgn(d.units) + 'u' : '<span style="color:var(--muted);font-weight:500">pending</span>'}</b></div>`;
   }
-  html += `</div><div class="foot">Flat 1u per bet at the ${D.lock_hour}:00 ET locked price.${D.fade ? ' Fade mode: every bet is the opposite side of the model\'s value spot.' : ''}<br>
+  html += `</div><div class="foot">Flat 1u per bet at the price when the prop first posted (opener). Bets marked "fade" in the Bet Log were made in the old fade mode at 9am.<br>
     Odds objects used: ${D.objects_30d ?? 0}/${D.object_budget} (30 days).</div>`;
   m.innerHTML = html;
   m.querySelectorAll('.rng button').forEach(b => b.onclick = () => { RNG = b.dataset.r; try { localStorage.setItem('pb_rng', RNG); } catch (e) {} renderResults(m); });
@@ -324,7 +334,7 @@ function emptyChart(id, msg) { document.getElementById(id).innerHTML = `<div sty
 /* ---------------- bet log ---------------- */
 function renderLog(m) {
   const R = D.results;
-  if (!R.days.length) { m.innerHTML = `<div class="empty">No locked bets yet. Today's plays lock at ${D.lock_hour}:00 ET.</div>`; return; }
+  if (!R.days.length) { m.innerHTML = `<div class="empty">No locked bets yet. Props lock at the opener (${SCAN_TXT()}).</div>`; return; }
   const ord = D.markets.map(x => x.key), rank = k => { const i = ord.indexOf(k); return i < 0 ? 99 : i; };
   const sum = bs => {
     const u = bs.reduce((a, b) => a + (b.profit || 0), 0), w = bs.filter(b => b.result === 'win').length,
@@ -343,13 +353,13 @@ function renderLog(m) {
       <tr><th>Time</th><th style="text-align:left">Bet</th><th>Edge</th><th>Close</th><th>CLV</th><th>Actual</th><th>Result</th></tr>
       ${groups.map(g => { const gs = sum(g.bs); return `<tr class="sph"><td colspan="7">${mlabel(g.k)}<span class="u ${gs.g ? cls(gs.u) : ''}">${gs.txt}</span></td></tr>` +
         g.bs.map(b => { if (b.price_estimated) anyEst = true; return `<tr><td>${tm(b.start_et)}</td>
-          <td class="bet">${b.player} ${SIDE[b.side]} ${b.line} (${fmtOdds(b.price)}${b.price_estimated ? '*' : ''})<span class="tm">${b.team}</span></td>
+          <td class="bet">${b.player} ${SIDE[b.side]} ${b.line} (${fmtOdds(b.price)}${b.price_estimated ? '*' : ''})<span class="tm">${b.team}${b.faded ? ' · fade' : ''}</span></td>
           <td class="edg">${sgn(b.edge * 100, 1)}%</td><td class="cls">${closeTxt(b)}</td>
           <td class="${cls(b.clv)}">${b.clv == null ? '—' : sgn(b.clv * 100, 1) + '%'}</td><td>${b.actual ?? '—'}</td>
           <td><span class="res ${b.result}">${b.result.toUpperCase()}</span></td></tr>`; }).join(''); }).join('')}
       </table></div></details>`;
   }
-  h += `<div class="foot">${D.fade ? 'Edge = the model\'s edge on the side we faded.' : 'Edge = model edge on our side.'} Close = the book's line and our side's price just before tip.${anyEst ? '<br>* Price estimated: these bets were flipped to the fade side after locking, so the other side\'s 9am price is estimated from the locked price and that day\'s book hold.' : ''}</div>`;
+  h += `<div class="foot">Edge = edge on our side when locked ("fade" = old fade-mode bet). Close = the book's line and our side's price just before tip.${anyEst ? '<br>* Price estimated: these bets were flipped to the fade side after locking, so the other side\'s 9am price is estimated from the locked price and that day\'s book hold.' : ''}</div>`;
   m.innerHTML = h;
 }
 
