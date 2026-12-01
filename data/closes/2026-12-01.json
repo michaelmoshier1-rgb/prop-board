@@ -1,0 +1,152 @@
+{
+ "2026-12-01|KRIS_MURRAY_1_NBA|pr": {
+  "close_line": 11.5,
+  "close_over": -106,
+  "close_under": -120,
+  "source": "pretip",
+  "q_close": 0.458,
+  "clv": -0.0833,
+  "clv_ev": -0.1539,
+  "line_move": -1.0
+ },
+ "2026-12-01|KRIS_MURRAY_1_NBA|reb": {
+  "close_line": 3.5,
+  "close_over": -146,
+  "close_under": 114,
+  "source": "pretip",
+  "q_close": 0.4405,
+  "clv": -0.0693,
+  "clv_ev": -0.1359,
+  "line_move": 0.0
+ },
+ "2026-12-01|KENTAVIOUS_CALDWELLPOPE_1_NBA|pts": {
+  "close_line": 5.5,
+  "close_over": -125,
+  "close_under": -102,
+  "source": "pretip",
+  "q_close": 0.5239,
+  "clv": -0.0414,
+  "clv_ev": -0.0732,
+  "line_move": 0.0
+ },
+ "2026-12-01|KRIS_MURRAY_1_NBA|pts": {
+  "close_line": 7.5,
+  "close_over": 102,
+  "close_under": -130,
+  "source": "pretip",
+  "q_close": 0.453,
+  "clv": -0.0708,
+  "clv_ev": -0.1352,
+  "line_move": -1.0
+ },
+ "2026-12-01|TYRESE_MAXEY_1_NBA|ast": {
+  "close_line": 5.5,
+  "close_over": 116,
+  "close_under": -148,
+  "source": "pretip",
+  "q_close": 0.4369,
+  "clv": -0.0261,
+  "clv_ev": -0.0564,
+  "line_move": 0.0
+ },
+ "2026-12-01|LEBRON_JAMES_1_NBA|pts": {
+  "close_line": 17.5,
+  "close_over": -108,
+  "close_under": -118,
+  "source": "pretip",
+  "q_close": 0.4341,
+  "clv": -0.0659,
+  "clv_ev": -0.1318,
+  "line_move": -1.0
+ },
+ "2026-12-01|VJ_EDGECOMBE_1_NBA|pa": {
+  "close_line": 18.5,
+  "close_over": -102,
+  "close_under": -130,
+  "source": "pretip",
+  "q_close": 0.5238,
+  "clv": -0.0414,
+  "clv_ev": -0.0732,
+  "line_move": 1.0
+ },
+ "2026-12-01|MELEEK_THOMAS_1_NBA|pts": {
+  "close_line": 11.5,
+  "close_over": -128,
+  "close_under": 100,
+  "source": "pretip",
+  "q_close": 0.6695,
+  "clv": 0.1412,
+  "clv_ev": 0.2673,
+  "line_move": 2.0
+ },
+ "2026-12-01|ANDREW_NEMBHARD_1_NBA|ra": {
+  "close_line": 8.5,
+  "close_over": -118,
+  "close_under": -108,
+  "source": "pretip",
+  "q_close": 0.5104,
+  "clv": -0.0223,
+  "clv_ev": -0.0419,
+  "line_move": 0.0
+ },
+ "2026-12-01|IVICA_ZUBAC_1_NBA|pr": {
+  "close_line": 24.5,
+  "close_over": -125,
+  "close_under": -102,
+  "source": "pretip",
+  "q_close": 0.4761,
+  "clv": -0.0431,
+  "clv_ev": -0.083,
+  "line_move": 0.0
+ },
+ "2026-12-01|IVICA_ZUBAC_1_NBA|pra": {
+  "close_line": 27.5,
+  "close_over": -102,
+  "close_under": -125,
+  "source": "pretip",
+  "q_close": 0.4825,
+  "clv": -0.0321,
+  "clv_ev": -0.0624,
+  "line_move": -1.0
+ },
+ "2026-12-01|ANDREW_NEMBHARD_1_NBA|ast": {
+  "close_line": 5.5,
+  "close_over": -158,
+  "close_under": 124,
+  "source": "pretip",
+  "q_close": 0.5784,
+  "clv": -0.034,
+  "clv_ev": -0.0556,
+  "line_move": 0.0
+ },
+ "2026-12-01|IVICA_ZUBAC_1_NBA|pts": {
+  "close_line": 13.5,
+  "close_over": -108,
+  "close_under": -120,
+  "source": "pretip",
+  "q_close": 0.5734,
+  "clv": -0.0029,
+  "clv_ev": -0.005,
+  "line_move": 1.0
+ },
+ "2026-12-01|ANDREW_NEMBHARD_1_NBA|pa": {
+  "close_line": 21.5,
+  "close_over": -102,
+  "close_under": -130,
+  "source": "pretip",
+  "q_close": 0.4718,
+  "clv": -0.0331,
+  "clv_ev": -0.0656,
+  "line_move": 0.0
+ },
+ "2026-12-01|IVICA_ZUBAC_1_NBA|pa": {
+  "close_line": 15.5,
+  "close_over": -110,
+  "close_under": -122,
+  "source": "pretip",
+  "q_close": 0.512,
+  "clv": 0.012,
+  "clv_ev": 0.024,
+  "line_move": 0.0
+ }
+}
