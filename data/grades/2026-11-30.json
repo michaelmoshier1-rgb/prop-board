@@ -1,0 +1,122 @@
+{
+ "2026-11-30|ALEXANDRE_SARR_1_NBA|pa": {
+  "result": "loss",
+  "actual": 9.0,
+  "profit": -1.0
+ },
+ "2026-11-30|ALEXANDRE_SARR_1_NBA|pts": {
+  "result": "win",
+  "actual": 9.0,
+  "profit": 0.7812
+ },
+ "2026-11-30|ALEXANDRE_SARR_1_NBA|pra": {
+  "result": "loss",
+  "actual": 14.0,
+  "profit": -1.0
+ },
+ "2026-11-30|ALEXANDRE_SARR_1_NBA|pr": {
+  "result": "loss",
+  "actual": 14.0,
+  "profit": -1.0
+ },
+ "2026-11-30|SION_JAMES_1_NBA|ast": {
+  "result": "loss",
+  "actual": 0.0,
+  "profit": -1.0
+ },
+ "2026-11-30|NIKOLA_JOKIC_1_NBA|pts": {
+  "result": "loss",
+  "actual": 28.0,
+  "profit": -1.0
+ },
+ "2026-11-30|COBY_WHITE_1_NBA|pa": {
+  "result": "loss",
+  "actual": 34.0,
+  "profit": -1.0
+ },
+ "2026-11-30|COBY_WHITE_1_NBA|ast": {
+  "result": "win",
+  "actual": 2.0,
+  "profit": 1.0
+ },
+ "2026-11-30|SION_JAMES_1_NBA|ra": {
+  "result": "loss",
+  "actual": 2.0,
+  "profit": -1.0
+ },
+ "2026-11-30|ISAIAH_JOE_1_NBA|pr": {
+  "result": "loss",
+  "actual": 26.0,
+  "profit": -1.0
+ },
+ "2026-11-30|ISAIAH_JOE_1_NBA|pra": {
+  "result": "loss",
+  "actual": 36.0,
+  "profit": -1.0
+ },
+ "2026-11-30|COBY_WHITE_1_NBA|pra": {
+  "result": "loss",
+  "actual": 36.0,
+  "profit": -1.0
+ },
+ "2026-11-30|SION_JAMES_1_NBA|pra": {
+  "result": "loss",
+  "actual": 3.0,
+  "profit": -1.0
+ },
+ "2026-11-30|ISAIAH_JOE_1_NBA|pts": {
+  "result": "loss",
+  "actual": 18.0,
+  "profit": -1.0
+ },
+ "2026-11-30|ISAIAH_JOE_1_NBA|pa": {
+  "result": "loss",
+  "actual": 28.0,
+  "profit": -1.0
+ },
+ "2026-11-30|NIKOLA_JOKIC_1_NBA|pra": {
+  "result": "loss",
+  "actual": 51.0,
+  "profit": -1.0
+ },
+ "2026-11-30|COBY_WHITE_1_NBA|ra": {
+  "result": "win",
+  "actual": 4.0,
+  "profit": 1.02
+ },
+ "2026-11-30|NIKOLA_JOKIC_1_NBA|pr": {
+  "result": "loss",
+  "actual": 46.0,
+  "profit": -1.0
+ },
+ "2026-11-30|NIKOLA_JOKIC_1_NBA|pa": {
+  "result": "win",
+  "actual": 33.0,
+  "profit": 0.8772
+ },
+ "2026-11-30|COBY_WHITE_1_NBA|pr": {
+  "result": "loss",
+  "actual": 34.0,
+  "profit": -1.0
+ },
+ "2026-11-30|COBY_WHITE_1_NBA|pts": {
+  "result": "loss",
+  "actual": 32.0,
+  "profit": -1.0
+ },
+ "2026-11-30|BILAL_COULIBALY_1_NBA|pr": {
+  "result": "loss",
+  "actual": 3.0,
+  "profit": -1.0
+ },
+ "2026-11-30|DANISS_JENKINS_1_NBA|pra": {
+  "result": "win",
+  "actual": 10.0,
+  "profit": 0.9259
+ },
+ "2026-11-30|JAMAL_MURRAY_1_NBA|fg3m": {
+  "result": "void",
+  "actual": null,
+  "profit": 0.0
+ }
+}
