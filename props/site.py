@@ -18,7 +18,8 @@ def collect_results():
         grades = load(os.path.join(GRADE_DIR, f"{date}.json"), {})
         for b in lock.get("bets", []):
             row = {k: v for k, v in b.items() if k != "ladder"}
-            row["locked_at"] = lock.get("locked_at")
+            row["locked_at"] = b.get("locked_at") or lock.get("locked_at")
+            row["faded"] = bool(lock.get("fade"))   # bets from the old fade-mode days
             row.update(closes.get(b["id"], {}))
             row.update(grades.get(b["id"], {}))
             row["result"] = grades.get(b["id"], {}).get("result", "pending")
@@ -82,7 +83,7 @@ def build_results(slate):
             "clv_bars": clv_bars, "days": day_list}
 
 
-def build(now, slate, espn_games, snapshot, rows, games, injuries, state):
+def build(now, slate, espn_games, snapshot, rows, games, injuries, state, cal=None, W=None):
     lock = load(os.path.join(LOCK_DIR, f"{slate}.json"))
     lock_ids = {}
     if lock:
@@ -105,9 +106,13 @@ def build(now, slate, espn_games, snapshot, rows, games, injuries, state):
         "updated": now.isoformat(), "slate": slate,
         "lines_as_of": (snapshot or {}).get("fetched_at"),
         "locked_at": lock.get("locked_at") if lock else None,
-        "lock_hour": C.LOCK_HOUR, "threshold": C.EDGE_THRESHOLD,
+        "scan_hours": {"night": C.NIGHT_SCAN_HOUR, "day": C.DAY_SCAN_HOURS}, "threshold": C.EDGE_THRESHOLD,
+        "calib": [{"key": m[0], "label": m[1], **((cal or {}).get(m[0]) or {}),
+                   "w": (W or {}).get(m[0], (C.MODEL_WEIGHT, "default"))[0],
+                   "w_src": (W or {}).get(m[0], (C.MODEL_WEIGHT, "default"))[1]} for m in C.MARKETS],
+        "calib_min": C.CALIB_MIN,
         "objects_30d": state.get("objects_30d"), "object_budget": C.OBJECT_BUDGET,
         "markets": [{"key": m[0], "label": m[1]} for m in C.MARKETS],
-        "games": games, "board": board, "results": build_results(slate), "fade": C.FADE,
+        "games": games, "board": board, "results": build_results(slate),
     }
     save(os.path.join(C.DOCS, "data.json"), out, compact=True)

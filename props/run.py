@@ -1,11 +1,11 @@
-"""Entry point. Safe to run every 15 minutes: odds are only fetched at lock, refresh, pre-tip and post-game moments."""
+"""Entry point. Safe to run every 15 minutes: odds are only fetched at opener scans, pre-tip and post-game."""
 import os
 import sys
 import time
 import traceback
 from datetime import datetime, timedelta, timezone
 
-from . import bets, config as C, espn, sgo, site
+from . import bets, calib, config as C, espn, sgo, site
 from .board import price_rows
 from .model import Model
 from .util import daterange, load, now_et, save, to_et, ymd, ET
@@ -84,30 +84,36 @@ def props_index(events):
 
 
 def handle_closes_and_grades(state, now, date, games_by_espn, gl):
-    lock = load(bets.lock_path(date))
-    if not lock or not lock["bets"]:
+    lock = load(bets.lock_path(date)) or {}
+    track = load(bets.track_path(date), {})
+    bl = lock.get("bets") or []
+    if not bl and not track:
         return
-    bl = lock["bets"]
     closed = set(state.setdefault("closed", {}).setdefault(date, []))
     finals = set(state.setdefault("final_checked", {}).setdefault(date, []))
     seen = state.setdefault("completed_seen", {})
     by_game = {}
     for b in bl:
         by_game.setdefault(b["sgo_id"], []).append(b)
+    starts = {t["sgo_id"]: t["start_et"] for t in track.values()}
+    for b in bl:
+        starts.setdefault(b["sgo_id"], b["start_et"])
 
-    # pre-tip snapshot = closing line
+    # pre-tip snapshot = closing line (for bets and for every tracked prop)
     due = []
-    for sid, gb in by_game.items():
+    for sid, start in starts.items():
         if sid in closed:
             continue
-        st = to_et(gb[0]["start_et"])
+        st = to_et(start)
         mins = (st - now).total_seconds() / 60 if st else None
         if mins is not None and -5 <= mins <= C.CLOSE_WINDOW_MIN:
             due.append(sid)
     if due and C.SGO_API_KEY:
         try:
             evs = sgo_fetch(state, now, "pre-tip close", eventIDs=",".join(due))
-            bets.record_closes(date, [b for s in due for b in by_game[s]], props_index(evs), "pretip")
+            idx = props_index(evs)
+            bets.record_closes(date, [b for s in due for b in by_game.get(s, [])], idx, "pretip")
+            bets.record_track_closes(date, idx)
             closed.update(due)
         except sgo.BudgetError as e:
             log("close fetch failed:", e)
@@ -144,6 +150,26 @@ def handle_closes_and_grades(state, now, date, games_by_espn, gl):
     state["final_checked"][date] = sorted(finals)
 
 
+def scans_due(now, state):
+    """(slate date, scan id) pairs whose time has come and that haven't run yet."""
+    today = ymd(now)
+    out = []
+    if now.hour >= C.NIGHT_SCAN_HOUR:
+        out.append((ymd(now + timedelta(days=1)), "night"))
+    for h in C.DAY_SCAN_HOURS:
+        if now.hour >= h:
+            out.append((today, f"am{h}"))
+    done = state.setdefault("scans", {})
+    due = [(d, s) for d, s in out if s not in done.get(d, [])]
+    # catching up (several scans for one date due at once): one fetch, mark the earlier ones done
+    latest = {}
+    for d, s in due:
+        if d in latest:
+            done.setdefault(d, []).append(latest[d])
+        latest[d] = s
+    return list(latest.items())
+
+
 def main():
     now = now_et()
     slate = slate_date(now)
@@ -154,48 +180,51 @@ def main():
     prior = load(PRIOR, {})
     espn_games = espn.scoreboard(slate)
     injuries = espn.injuries()
-    lines_path = os.path.join(LINES_DIR, f"{slate}.json")
-    snapshot = load(lines_path)
-
     if slate == ymd(now) and bets.archive_stale_lock(slate, now):
-        log(f"archived old-model lock for {slate}; re-locking at current lines")
-    pre = [g for g in espn_games if g["state"] == "pre"]
-    need_lock = (not bets.is_locked(slate)) and now.hour >= C.LOCK_HOUR and slate == ymd(now) and pre
-    refreshed = state.setdefault("refreshed", {}).setdefault(slate, [])
-    refresh_due = (now.hour in C.REFRESH_HOURS and now.hour not in refreshed and pre
-                   and objects_used(state, now) < C.OBJECT_SOFT_CAP)
+        log(f"archived old-model lock for {slate}; today's props re-lock at the next scan")
+        state.setdefault("scans", {}).pop(slate, None)
+    cal = calib.stats()
+    W = calib.weights(cal)
+    wts = {k: v[0] for k, v in W.items()}
 
-    fetched_now = False
-    if (need_lock or refresh_due) and C.SGO_API_KEY:
-        a, b = window_utc(slate)
+    # opener scans: lock every newly posted prop (bet or no bet)
+    for date, scan in scans_due(now, state):
+        games = espn_games if date == slate else espn.scoreboard(date)
+        pre = [g for g in games if g["state"] == "pre"]
+        if not pre:
+            state["scans"].setdefault(date, []).append(scan)
+            continue
+        if not C.SGO_API_KEY:
+            log("SGO_API_KEY missing - cannot fetch lines")
+            break
+        if objects_used(state, now) + len(pre) > C.OBJECT_BUDGET:
+            log(f"scan {scan} {date} skipped: free-tier budget")
+            continue
+        a, b = window_utc(date)
         try:
-            evs = sgo_fetch(state, now, "lock" if need_lock else "refresh", startsAfter=a, startsBefore=b)
-            snapshot = {"fetched_at": now.isoformat(), "events": [sgo.summarize_event(e) for e in evs]}
-            save(lines_path, snapshot)
-            fetched_now = True
-            if refresh_due:
-                refreshed.append(now.hour)
+            evs = sgo_fetch(state, now, f"opener scan {scan} {date}", startsAfter=a, startsBefore=b)
         except sgo.BudgetError as e:
             log("odds fetch failed:", e)
-    elif need_lock:
-        log("SGO_API_KEY missing - cannot fetch lines")
+            continue
+        snap = {"fetched_at": now.isoformat(), "events": [sgo.summarize_event(e) for e in evs]}
+        save(os.path.join(LINES_DIR, f"{date}.json"), snap)
+        model = Model(gl["rows"], prior, date)
+        rows, _, _ = price_rows(model, games, snap, injuries, date, wts)
+        n = bets.lock_new(date, rows, now, scan)
+        state["scans"].setdefault(date, []).append(scan)
+        log(f"scan {scan} {date}: {len(rows)} props priced, {n} new bets locked")
 
+    # board for the current slate (latest scan's lines)
+    snapshot = load(os.path.join(LINES_DIR, f"{slate}.json"))
     rows, games = [], []
     if snapshot:
         model = Model(gl["rows"], prior, slate)
-        rows, _, games = price_rows(model, espn_games, snapshot, injuries, slate)
-        log(f"priced {len(rows)} props, {sum(r['gold'] for r in rows)} gold")
-        if need_lock and fetched_now:
-            locked = bets.write_locks(slate, rows, now)
-            log(f"locked {len(locked)} bets for {slate}")
+        rows, _, games = price_rows(model, espn_games, snapshot, injuries, slate, wts)
 
-    flipped = bets.migrate_to_fade()
-    if flipped:
-        log(f"flipped old locks to fade side: {', '.join(flipped)}")
     # closes + grading for today's and yesterday's slates
     prev = ymd(datetime.strptime(slate, "%Y-%m-%d") - timedelta(days=1))
     for date in (prev, slate):
-        if not os.path.exists(bets.lock_path(date)):
+        if not os.path.exists(bets.lock_path(date)) and not os.path.exists(bets.track_path(date)):
             continue
         g_list = espn_games if date == slate else espn.scoreboard(date)
         handle_closes_and_grades(state, now, date, {str(g["espn_id"]): g for g in g_list}, gl)
@@ -203,7 +232,7 @@ def main():
     state["last_run"] = now.isoformat()
     state["objects_30d"] = objects_used(state, now)
     save(STATE, state)
-    site.build(now, slate, espn_games, snapshot, rows, games, injuries, state)
+    site.build(now, slate, espn_games, snapshot, rows, games, injuries, state, calib.stats(), W)
     log("done")
 
 

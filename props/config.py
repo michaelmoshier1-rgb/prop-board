@@ -12,28 +12,30 @@ OBJECT_SOFT_CAP = 2050        # above this, optional fetches (midday refresh, po
 USE_SGO_FINAL_CLOSE = True    # one post-game fetch per game for the book's official closing line
 
 # ---- Schedule (Eastern) ----
-LOCK_HOUR = 9                 # bets lock at the first run at/after 9:00 ET
-REFRESH_HOURS = [13, 17]      # extra line refreshes for the board display (locks never change)
+# Props lock at the OPENER: each prop is frozen (bet or no bet) the first time a scan sees it posted.
+NIGHT_SCAN_HOUR = 23          # 11pm ET: scan tomorrow's slate (props FanDuel has already posted)
+DAY_SCAN_HOURS = [8, 11]      # 8am and 11am ET: scan today's slate again for props posted since
 CLOSE_WINDOW_MIN = 25         # take the closing-line snapshot in the 25 min before tip
 SLATE_ROLLOVER_HOUR = 6       # before 6am ET the board still shows last night's slate
 
 # ---- Betting rules ----
-EDGE_THRESHOLD = 0.05         # gold = model win prob minus break-even prob of the price >= 5%
-MARKET_BLEND = 0.25           # weight on the de-vigged consensus (logit space) when it's at the same line
-MAX_PLAYS_PER_PLAYER = 99     # lock every gold spot; set to 1 to lock only the best edge per player
+EDGE_THRESHOLD = 0.02         # gold = blended win prob minus break-even prob of the price >= 2%
+MODEL_WEIGHT = 0.35           # trust in the model vs. the de-vigged market (logit space); market gets the rest.
+                              # Replaced per prop type by the measured market agreement once CALIB_MIN props closed.
+CALIB_MIN = 300
+BIAS_MIN_PROPS = 15           # props of a type on the slate needed before its median model-vs-market gap is removed
+W_CLAMP = (0.10, 0.60)
+MAX_PLAYS_PER_PLAYER = 99     # no cap: every gold spot locks, several per player allowed
 SKIP_GTD = True               # don't lock questionable / day-to-day players
 MAX_ODDS = 200                # ignore prices longer than +200 / shorter than -250
 MIN_ODDS = -250
 UNIT = 1.0                    # flat 1u risk per bet
-FADE = True                   # fade the model: lock the OPPOSITE side of every gold spot (model likes O 15.5 -> bet U 15.5)
-FADE_SINCE = "2026-11-30"     # locks on/before this date were made on the model's side; they get flipped once to the fade side
-DEFAULT_HOLD = 0.06           # book hold used to estimate the other side's price when flipping old bets
 GAME_HOURS = 2.6              # typical tip-to-final time, used to place old results on the P&L chart
 
 # ---- Model ----
 # Bump when the model changes. If today's lock came from an older version and no game has
 # started yet, the old lock is archived (data/locks_archive/) and today's plays re-lock at current lines.
-MODEL_VERSION = 3
+MODEL_VERSION = 4
 N_SIMS = 10000
 MIN_PROJ_MINUTES = 10
 SEASON_START = "2026-10-01"   # scan start for current-season box scores (preseason filtered out)

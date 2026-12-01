@@ -7,6 +7,7 @@ from .util import am_to_dec, am_to_prob, devig, load, norm_name, now_et, save
 LOCK_DIR = os.path.join(C.DATA, "locks")
 CLOSE_DIR = os.path.join(C.DATA, "closes")
 GRADE_DIR = os.path.join(C.DATA, "grades")
+TRACK_DIR = os.path.join(C.DATA, "track")
 
 
 def lock_path(date):
@@ -33,55 +34,76 @@ def archive_stale_lock(date, now_et):
     return True
 
 
-def select_plays(rows, now_et):
+def track_path(date):
+    return os.path.join(TRACK_DIR, f"{date}.json")
+
+
+def lock_new(date, rows, now_et, scan):
+    """Opener locks. Every prop not seen before is frozen now: tracked (for market agreement) and,
+    if gold, bet on the model's side. Nothing already locked or tracked is ever changed.
+    Returns the number of new bets."""
     from .util import to_et
-    picks, per_player = [], {}
-    for r in sorted(rows, key=lambda r: -r["edge"]):
-        if not r["gold"]:
-            continue
-        if C.SKIP_GTD and r["status"] == "gtd":
+    lpath, tpath = lock_path(date), track_path(date)
+    lock = load(lpath) or {"date": date, "model_version": C.MODEL_VERSION, "edge_threshold": C.EDGE_THRESHOLD,
+                           "bets": [], "scans": []}
+    track = load(tpath, {})
+    have = {(b["sgo_player"], b["market"]) for b in lock["bets"]}
+    new_bets = 0
+    for r in rows:
+        key = f"{r['sgo_player']}|{r['market']}"
+        if key in track:
             continue
         st = to_et(r["start_et"])
         if r["game_state"] != "pre" or (st and st <= now_et):
             continue
-        n = per_player.get(r["sgo_player"], 0)
-        if n >= C.MAX_PLAYS_PER_PLAYER:
+        track[key] = {"market": r["market"], "sgo_id": r["sgo_id"], "game": r["game"], "start_et": r["start_et"],
+                      "player": r["player"], "line": r["line"], "over": r["over"], "under": r["under"],
+                      "q_open": r["p_over_mkt"], "p_model": r["p_over_model"], "p_blend": r["p_over"],
+                      "w_model": r.get("w_model"), "ladder": r["ladder"], "scan": scan,
+                      "at": now_et.isoformat(timespec="minutes")}
+        if not r["gold"] or (C.SKIP_GTD and r["status"] == "gtd") or (r["sgo_player"], r["market"]) in have:
             continue
-        per_player[r["sgo_player"]] = n + 1
-        picks.append(r)
-    return picks
-
-
-def write_locks(date, rows, now_et):
-    """Write-once. Returns the bets (existing file wins)."""
-    path = lock_path(date)
-    existing = load(path)
-    if existing is not None:
-        return existing["bets"]
-    bets = []
-    for r in select_plays(rows, now_et):
-        side, price, p_side, ev = r["side"], r["price"], r["p_side"], r["ev"]
-        if C.FADE:  # take the other side at its own price
-            side = "under" if r["side"] == "over" else "over"
-            price = r.get(side)
-            if price is None or not (C.MIN_ODDS <= price <= C.MAX_ODDS):
-                continue
-            p_side = round(1 - r["p_side"] - (r.get("push") or 0), 4)
-            ev = round(p_side * (am_to_dec(price) - 1) - (1 - p_side), 4)
-        bets.append({
+        lock["bets"].append({
             "id": f"{date}|{r['sgo_player']}|{r['market']}",
             "date": date, "game": r["game"], "sgo_id": r["sgo_id"], "start_et": r["start_et"],
             "sgo_player": r["sgo_player"], "player": r["player"], "team": r["team"], "opp": r["opp"],
-            "market": r["market"], "side": side, "line": r["line"], "price": price,
-            "book": r["book"], "p_model": p_side, "edge": r["edge"], "ev": ev,
-            "model_side": r["side"], "model_price": r["price"],
+            "market": r["market"], "side": r["side"], "line": r["line"], "price": r["price"],
+            "book": r["book"], "p_model": r["p_side"], "edge": r["edge"], "ev": r["ev"],
             "proj": r["proj"], "fair_line": r["fair_line"], "ladder": r["ladder"],
+            "w_model": r.get("w_model"), "scan": scan, "locked_at": now_et.isoformat(),
             "units": C.UNIT,
         })
-    save(path, {"date": date, "locked_at": now_et.isoformat(), "edge_threshold": C.EDGE_THRESHOLD,
-                "model_version": C.MODEL_VERSION, "fade": C.FADE,
-                "bets": bets})
-    return bets
+        new_bets += 1
+    lock["scans"].append({"scan": scan, "at": now_et.isoformat(timespec="minutes")})
+    lock["locked_at"] = now_et.isoformat()
+    save(lpath, lock)
+    save(tpath, track, compact=True)
+    return new_bets
+
+
+def record_track_closes(date, props_by_key):
+    """Closing market for every tracked prop (from the pre-tip fetch), converted to the opening line."""
+    tpath = track_path(date)
+    track = load(tpath, {})
+    changed = False
+    for key, t in track.items():
+        if t.get("q_close") is not None:
+            continue
+        sp, mk = key.rsplit("|", 1)
+        pr = props_by_key.get((sp, mk))
+        if not pr or pr.get("line") is None or pr.get("over") is None or pr.get("under") is None:
+            continue
+        q, _ = devig(am_to_prob(pr["over"]), am_to_prob(pr["under"]))
+        d = pr["line"] - t["line"]
+        if d != 0:
+            p0, p1 = _ladder_over(t["ladder"], 0), _ladder_over(t["ladder"], d)
+            if p0 is not None and p1 is not None:
+                q = q + (p0 - p1)
+        t["q_close"] = round(min(max(q, 0.01), 0.99), 4)
+        t["close_line"] = pr["line"]
+        changed = True
+    if changed:
+        save(tpath, track, compact=True)
 
 
 def _ladder_over(ladder, d):
@@ -195,53 +217,3 @@ def grade_bets(date, bets, box_rows_by_game):
     if changed:
         save(path, grades)
     return grades
-
-
-def _prob_to_am(q):
-    q = min(max(q, 0.02), 0.98)
-    return int(round(-100 * q / (1 - q))) if q >= 0.5 else int(round(100 * (1 - q) / q))
-
-
-def migrate_to_fade():
-    """One-time: flip locks made on the model's side (on/before FADE_SINCE) to the fade side.
-    The other side's 9am price wasn't saved, so it's estimated from the locked price and that day's
-    typical book hold (from the closing over/under pairs). Closes and grades are recomputed to match."""
-    import glob
-    done = []
-    if not C.FADE:
-        return done
-    for path in sorted(glob.glob(os.path.join(LOCK_DIR, "*.json"))):
-        lock = load(path) or {}
-        date = lock.get("date")
-        if not date or "fade" in lock or date > C.FADE_SINCE:
-            continue
-        cpath, gpath = os.path.join(CLOSE_DIR, f"{date}.json"), os.path.join(GRADE_DIR, f"{date}.json")
-        closes, grades = load(cpath, {}), load(gpath, {})
-        holds = sorted(am_to_prob(c["close_over"]) + am_to_prob(c["close_under"]) - 1 for c in closes.values()
-                       if c.get("close_over") is not None and c.get("close_under") is not None)
-        hold = holds[len(holds) // 2] if len(holds) >= 5 else C.DEFAULT_HOLD
-        hold = min(max(hold, 0.03), 0.10)
-        for b in lock.get("bets", []):
-            b["model_side"], b["model_price"] = b["side"], b["price"]
-            b["side"] = "under" if b["side"] == "over" else "over"
-            b["price"] = _prob_to_am(1 + hold - am_to_prob(b["model_price"]))
-            b["price_estimated"] = True
-            b["p_model"] = round(1 - b["p_model"], 4)
-            b["ev"] = round(b["p_model"] * (am_to_dec(b["price"]) - 1) - (1 - b["p_model"]), 4)
-            c = closes.get(b["id"])
-            if c and c.get("close_line") is not None:
-                res = compute_clv(b, {"line": c["close_line"], "over": c.get("close_over"),
-                                      "under": c.get("close_under"), "source": c.get("source")})
-                if res:
-                    closes[b["id"]] = res
-            g = grades.get(b["id"])
-            if g and g.get("result") in ("win", "loss"):
-                g["result"] = "loss" if g["result"] == "win" else "win"
-                g["profit"] = round(b["units"] * (am_to_dec(b["price"]) - 1), 4) if g["result"] == "win" else -b["units"]
-        lock["fade"] = True
-        lock["fade_migrated"] = {"hold": round(hold, 4)}
-        save(path, lock)
-        save(cpath, closes)
-        save(gpath, grades)
-        done.append(date)
-    return done
