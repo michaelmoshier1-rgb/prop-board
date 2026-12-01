@@ -488,5 +488,365 @@
   "clv": -0.0305,
   "clv_ev": -0.0664,
   "line_move": 0.0
+ },
+ "2026-11-30|TYLER_HERRO_1_NBA|pra": {
+  "close_line": 30.5,
+  "close_over": -111,
+  "close_under": -115,
+  "source": "pretip",
+  "q_close": 0.5801,
+  "clv": 0.0563,
+  "clv_ev": 0.1075,
+  "line_move": 2.0
+ },
+ "2026-11-30|TYLER_HERRO_1_NBA|pr": {
+  "close_line": 25.5,
+  "close_over": -113,
+  "close_under": -113,
+  "source": "pretip",
+  "q_close": 0.5953,
+  "clv": 0.0397,
+  "clv_ev": 0.0715,
+  "line_move": 2.0
+ },
+ "2026-11-30|TYLER_HERRO_1_NBA|pa": {
+  "close_line": 26.5,
+  "close_over": -106,
+  "close_under": -125,
+  "source": "pretip",
+  "q_close": 0.5767,
+  "clv": 0.0669,
+  "clv_ev": 0.1313,
+  "line_move": 2.0
+ },
+ "2026-11-30|TYLER_HERRO_1_NBA|pts": {
+  "close_line": 21.5,
+  "close_over": -106,
+  "close_under": -120,
+  "source": "pretip",
+  "q_close": 0.5932,
+  "clv": 0.0437,
+  "clv_ev": 0.0795,
+  "line_move": 2.0
+ },
+ "2026-11-30|BRAYDEN_BURRIES_1_NBA|pra": {
+  "close_line": 21.5,
+  "close_over": -118,
+  "close_under": -108,
+  "source": "pretip",
+  "q_close": 0.5673,
+  "clv": 0.039,
+  "clv_ev": 0.0738,
+  "line_move": 1.0
+ },
+ "2026-11-30|BRAYDEN_BURRIES_1_NBA|pa": {
+  "close_line": 15.5,
+  "close_over": -132,
+  "close_under": 100,
+  "source": "pretip",
+  "q_close": 0.5966,
+  "clv": 0.0638,
+  "clv_ev": 0.1199,
+  "line_move": 1.0
+ },
+ "2026-11-30|BRAYDEN_BURRIES_1_NBA|pr": {
+  "close_line": 18.5,
+  "close_over": -106,
+  "close_under": -120,
+  "source": "pretip",
+  "q_close": 0.5416,
+  "clv": 0.0003,
+  "clv_ev": 0.0006,
+  "line_move": 1.0
+ },
+ "2026-11-30|RYAN_ROLLINS_1_NBA|pra": {
+  "close_line": 22.5,
+  "close_over": -102,
+  "close_under": -125,
+  "source": "pretip",
+  "q_close": 0.647,
+  "clv": 0.1143,
+  "clv_ev": 0.2146,
+  "line_move": 3.0
+ },
+ "2026-11-30|BRAYDEN_BURRIES_1_NBA|pts": {
+  "close_line": 12.5,
+  "close_over": -111,
+  "close_under": -115,
+  "source": "pretip",
+  "q_close": 0.5638,
+  "clv": 0.0143,
+  "clv_ev": 0.026,
+  "line_move": 1.0
+ },
+ "2026-11-30|RYAN_ROLLINS_1_NBA|pa": {
+  "close_line": 17.5,
+  "close_over": -130,
+  "close_under": -102,
+  "source": "pretip",
+  "q_close": 0.6561,
+  "clv": 0.1368,
+  "clv_ev": 0.2635,
+  "line_move": 2.0
+ },
+ "2026-11-30|RYAN_ROLLINS_1_NBA|pr": {
+  "close_line": 17.5,
+  "close_over": -106,
+  "close_under": -120,
+  "source": "pretip",
+  "q_close": 0.6093,
+  "clv": 0.081,
+  "clv_ev": 0.1534,
+  "line_move": 2.0
+ },
+ "2026-11-30|RYAN_ROLLINS_1_NBA|ra": {
+  "close_line": 8.5,
+  "close_over": -128,
+  "close_under": 100,
+  "source": "pretip",
+  "q_close": 0.6484,
+  "clv": 0.0583,
+  "clv_ev": 0.0987,
+  "line_move": 1.0
+ },
+ "2026-11-30|RYAN_ROLLINS_1_NBA|pts": {
+  "close_line": 13.5,
+  "close_over": 100,
+  "close_under": -128,
+  "source": "pretip",
+  "q_close": 0.6144,
+  "clv": 0.1046,
+  "clv_ev": 0.2051,
+  "line_move": 2.0
+ },
+ "2026-11-30|TYLER_HERRO_1_NBA|ra": {
+  "close_line": 8.5,
+  "close_over": -132,
+  "close_under": 104,
+  "source": "pretip",
+  "q_close": 0.5372,
+  "clv": 0.0372,
+  "clv_ev": 0.0744,
+  "line_move": 0.0
+ },
+ "2026-11-30|TYLER_HERRO_1_NBA|reb": {
+  "close_line": 4.5,
+  "close_over": 132,
+  "close_under": -170,
+  "source": "pretip",
+  "q_close": 0.4064,
+  "clv": -0.021,
+  "clv_ev": -0.0491,
+  "line_move": 0.0
+ },
+ "2026-11-30|STEPHON_CASTLE_1_NBA|pr": {
+  "close_line": 28.5,
+  "close_over": -113,
+  "close_under": -113,
+  "source": "pretip",
+  "q_close": 0.3632,
+  "clv": -0.1781,
+  "clv_ev": -0.329,
+  "line_move": -5.0
+ },
+ "2026-11-30|STEPHON_CASTLE_1_NBA|pra": {
+  "close_line": 36.5,
+  "close_over": -118,
+  "close_under": -108,
+  "source": "pretip",
+  "q_close": 0.3655,
+  "clv": -0.1583,
+  "clv_ev": -0.3022,
+  "line_move": -6.0
+ },
+ "2026-11-30|DEVIN_VASSELL_1_NBA|pr": {
+  "close_line": 20.5,
+  "close_over": -115,
+  "close_under": -111,
+  "source": "pretip",
+  "q_close": 0.3352,
+  "clv": -0.1975,
+  "clv_ev": -0.3707,
+  "line_move": -4.0
+ },
+ "2026-11-30|STEPHON_CASTLE_1_NBA|pts": {
+  "close_line": 22.5,
+  "close_over": -113,
+  "close_under": -113,
+  "source": "pretip",
+  "q_close": 0.3428,
+  "clv": -0.1622,
+  "clv_ev": -0.3211,
+  "line_move": -5.0
+ },
+ "2026-11-30|RYAN_ROLLINS_1_NBA|reb": {
+  "close_line": 4.5,
+  "close_over": 132,
+  "close_under": -170,
+  "source": "pretip",
+  "q_close": 0.5829,
+  "clv": -0.0325,
+  "clv_ev": -0.0528,
+  "line_move": 1.0
+ },
+ "2026-11-30|BRAYDEN_BURRIES_1_NBA|ra": {
+  "close_line": 8.5,
+  "close_over": -128,
+  "close_under": 100,
+  "source": "pretip",
+  "q_close": 0.5289,
+  "clv": 0.0191,
+  "clv_ev": 0.0375,
+  "line_move": 0.0
+ },
+ "2026-11-30|JAYSON_TATUM_1_NBA|pa": {
+  "close_line": 34.5,
+  "close_over": -114,
+  "close_under": -114,
+  "source": "pretip",
+  "q_close": 0.4645,
+  "clv": -0.0593,
+  "clv_ev": -0.1132,
+  "line_move": -1.0
+ },
+ "2026-11-30|JAYSON_TATUM_1_NBA|pra": {
+  "close_line": 42.5,
+  "close_over": -113,
+  "close_under": -113,
+  "source": "pretip",
+  "q_close": 0.4639,
+  "clv": -0.0553,
+  "clv_ev": -0.1066,
+  "line_move": -1.0
+ },
+ "2026-11-30|JAYSON_TATUM_1_NBA|pts": {
+  "close_line": 27.5,
+  "close_over": -115,
+  "close_under": -111,
+  "source": "pretip",
+  "q_close": 0.4958,
+  "clv": -0.0694,
+  "clv_ev": -0.1227,
+  "line_move": 0.0
+ },
+ "2026-11-30|DERRICK_WHITE_1_NBA|pra": {
+  "close_line": 23.5,
+  "close_over": -118,
+  "close_under": -108,
+  "source": "pretip",
+  "q_close": 0.44,
+  "clv": -0.0927,
+  "clv_ev": -0.174,
+  "line_move": -1.0
+ },
+ "2026-11-30|DERRICK_WHITE_1_NBA|pa": {
+  "close_line": 19.5,
+  "close_over": -128,
+  "close_under": -104,
+  "source": "pretip",
+  "q_close": 0.4224,
+  "clv": -0.0968,
+  "clv_ev": -0.1865,
+  "line_move": -1.0
+ },
+ "2026-11-30|DERRICK_WHITE_1_NBA|pr": {
+  "close_line": 18.5,
+  "close_over": -111,
+  "close_under": -115,
+  "source": "pretip",
+  "q_close": 0.4482,
+  "clv": -0.0757,
+  "clv_ev": -0.1444,
+  "line_move": -1.0
+ },
+ "2026-11-30|DERRICK_WHITE_1_NBA|pts": {
+  "close_line": 14.5,
+  "close_over": -118,
+  "close_under": -108,
+  "source": "pretip",
+  "q_close": 0.4232,
+  "clv": -0.0817,
+  "clv_ev": -0.1619,
+  "line_move": -1.0
+ },
+ "2026-11-30|HUGO_GONZALEZ_1_NBA|reb": {
+  "close_line": 3.5,
+  "close_over": 144,
+  "close_under": null,
+  "source": "pretip",
+  "q_close": 0.6078,
+  "clv": 0.0665,
+  "clv_ev": 0.1229,
+  "line_move": 0.0
+ },
+ "2026-11-30|HUGO_GONZALEZ_1_NBA|pts": {
+  "close_line": 4.5,
+  "close_over": -122,
+  "close_under": -104,
+  "source": "pretip",
+  "q_close": 0.4812,
+  "clv": -0.009,
+  "clv_ev": -0.0183,
+  "line_move": 0.0
+ },
+ "2026-11-30|JAYSON_TATUM_1_NBA|pr": {
+  "close_line": 35.5,
+  "close_over": -118,
+  "close_under": -108,
+  "source": "pretip",
+  "q_close": 0.4896,
+  "clv": -0.066,
+  "clv_ev": -0.1187,
+  "line_move": 0.0
+ },
+ "2026-11-30|PAYTON_PRITCHARD_1_NBA|pr": {
+  "close_line": 18.5,
+  "close_over": -104,
+  "close_under": -122,
+  "source": "pretip",
+  "q_close": 0.4022,
+  "clv": -0.1076,
+  "clv_ev": -0.2111,
+  "line_move": -2.0
+ },
+ "2026-11-30|PAYTON_PRITCHARD_1_NBA|pra": {
+  "close_line": 22.5,
+  "close_over": -122,
+  "close_under": -104,
+  "source": "pretip",
+  "q_close": 0.425,
+  "clv": -0.1077,
+  "clv_ev": -0.2021,
+  "line_move": -1.0
+ },
+ "2026-11-30|PAYTON_PRITCHARD_1_NBA|pts": {
+  "close_line": 14.5,
+  "close_over": -113,
+  "close_under": -113,
+  "source": "pretip",
+  "q_close": 0.4356,
+  "clv": -0.0971,
+  "clv_ev": -0.1823,
+  "line_move": -1.0
+ },
+ "2026-11-30|NEEMIAS_QUETA_1_NBA|ra": {
+  "close_line": 10.5,
+  "close_over": -114,
+  "close_under": null,
+  "source": "pretip",
+  "q_close": 0.585,
+  "clv": 0.0052,
+  "clv_ev": 0.009,
+  "line_move": 1.0
+ },
+ "2026-11-30|JAYSON_TATUM_1_NBA|ast": {
+  "close_line": 6.5,
+  "close_over": -111,
+  "close_under": -115,
+  "source": "pretip",
+  "q_close": 0.5042,
+  "clv": -0.0454,
+  "clv_ev": -0.0826,
+  "line_move": 0.0
  }
 }
