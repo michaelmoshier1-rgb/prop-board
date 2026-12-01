@@ -280,5 +280,224 @@
   "actual": 1.0,
   "profit": 0.5882,
   "graded_at": "2026-11-30T22:00-05:00"
+ },
+ "2026-11-30|JAIME_JAQUEZ_JR_1_NBA|pra": {
+  "result": "void",
+  "actual": null,
+  "profit": 0.0
+ },
+ "2026-11-30|TYLER_HERRO_1_NBA|pra": {
+  "result": "win",
+  "actual": 28.0,
+  "profit": 0.8621,
+  "graded_at": "2026-11-30T22:15-05:00"
+ },
+ "2026-11-30|TYLER_HERRO_1_NBA|pr": {
+  "result": "win",
+  "actual": 22.0,
+  "profit": 0.9804,
+  "graded_at": "2026-11-30T22:15-05:00"
+ },
+ "2026-11-30|TYLER_HERRO_1_NBA|pa": {
+  "result": "loss",
+  "actual": 25.0,
+  "profit": -1.0,
+  "graded_at": "2026-11-30T22:15-05:00"
+ },
+ "2026-11-30|TYLER_HERRO_1_NBA|pts": {
+  "result": "win",
+  "actual": 19.0,
+  "profit": 0.9524,
+  "graded_at": "2026-11-30T22:15-05:00"
+ },
+ "2026-11-30|BRAYDEN_BURRIES_1_NBA|pra": {
+  "result": "win",
+  "actual": 15.0,
+  "profit": 0.8772,
+  "graded_at": "2026-11-30T22:15-05:00"
+ },
+ "2026-11-30|BRAYDEN_BURRIES_1_NBA|pa": {
+  "result": "win",
+  "actual": 10.0,
+  "profit": 0.8929,
+  "graded_at": "2026-11-30T22:15-05:00"
+ },
+ "2026-11-30|BRAYDEN_BURRIES_1_NBA|pr": {
+  "result": "win",
+  "actual": 12.0,
+  "profit": 0.9259,
+  "graded_at": "2026-11-30T22:15-05:00"
+ },
+ "2026-11-30|JAIME_JAQUEZ_JR_1_NBA|pa": {
+  "result": "void",
+  "actual": null,
+  "profit": 0.0
+ },
+ "2026-11-30|JAIME_JAQUEZ_JR_1_NBA|pr": {
+  "result": "void",
+  "actual": null,
+  "profit": 0.0
+ },
+ "2026-11-30|RYAN_ROLLINS_1_NBA|pra": {
+  "result": "loss",
+  "actual": 37.0,
+  "profit": -1.0,
+  "graded_at": "2026-11-30T22:15-05:00"
+ },
+ "2026-11-30|JAIME_JAQUEZ_JR_1_NBA|ra": {
+  "result": "void",
+  "actual": null,
+  "profit": 0.0
+ },
+ "2026-11-30|BRAYDEN_BURRIES_1_NBA|pts": {
+  "result": "win",
+  "actual": 7.0,
+  "profit": 0.9524,
+  "graded_at": "2026-11-30T22:15-05:00"
+ },
+ "2026-11-30|RYAN_ROLLINS_1_NBA|pa": {
+  "result": "loss",
+  "actual": 29.0,
+  "profit": -1.0,
+  "graded_at": "2026-11-30T22:15-05:00"
+ },
+ "2026-11-30|RYAN_ROLLINS_1_NBA|pr": {
+  "result": "loss",
+  "actual": 29.0,
+  "profit": -1.0,
+  "graded_at": "2026-11-30T22:15-05:00"
+ },
+ "2026-11-30|JAIME_JAQUEZ_JR_1_NBA|pts": {
+  "result": "void",
+  "actual": null,
+  "profit": 0.0
+ },
+ "2026-11-30|DYLAN_HARPER_1_NBA|pa": {
+  "result": "void",
+  "actual": null,
+  "profit": 0.0
+ },
+ "2026-11-30|RYAN_ROLLINS_1_NBA|ra": {
+  "result": "loss",
+  "actual": 16.0,
+  "profit": -1.0,
+  "graded_at": "2026-11-30T22:15-05:00"
+ },
+ "2026-11-30|DYLAN_HARPER_1_NBA|pra": {
+  "result": "void",
+  "actual": null,
+  "profit": 0.0
+ },
+ "2026-11-30|RYAN_ROLLINS_1_NBA|pts": {
+  "result": "loss",
+  "actual": 21.0,
+  "profit": -1.0,
+  "graded_at": "2026-11-30T22:15-05:00"
+ },
+ "2026-11-30|TYLER_HERRO_1_NBA|ra": {
+  "result": "loss",
+  "actual": 9.0,
+  "profit": -1.0,
+  "graded_at": "2026-11-30T22:15-05:00"
+ },
+ "2026-11-30|TYLER_HERRO_1_NBA|reb": {
+  "result": "win",
+  "actual": 3.0,
+  "profit": 0.578,
+  "graded_at": "2026-11-30T22:15-05:00"
+ },
+ "2026-11-30|VICTOR_WEMBANYAMA_1_NBA|pr": {
+  "result": "void",
+  "actual": null,
+  "profit": 0.0
+ },
+ "2026-11-30|DYLAN_HARPER_1_NBA|ast": {
+  "result": "void",
+  "actual": null,
+  "profit": 0.0
+ },
+ "2026-11-30|LUKA_DONCIC_1_NBA|fg3m": {
+  "result": "loss",
+  "actual": 2.0,
+  "profit": -1.0,
+  "graded_at": "2026-11-30T22:15-05:00"
+ },
+ "2026-11-30|LUKA_DONCIC_1_NBA|pra": {
+  "result": "loss",
+  "actual": 36.0,
+  "profit": -1.0,
+  "graded_at": "2026-11-30T22:15-05:00"
+ },
+ "2026-11-30|STEPHON_CASTLE_1_NBA|pr": {
+  "result": "win",
+  "actual": 38.0,
+  "profit": 0.9259,
+  "graded_at": "2026-11-30T22:15-05:00"
+ },
+ "2026-11-30|DYLAN_HARPER_1_NBA|pts": {
+  "result": "void",
+  "actual": null,
+  "profit": 0.0
+ },
+ "2026-11-30|VICTOR_WEMBANYAMA_1_NBA|pra": {
+  "result": "void",
+  "actual": null,
+  "profit": 0.0
+ },
+ "2026-11-30|STEPHON_CASTLE_1_NBA|pra": {
+  "result": "win",
+  "actual": 46.0,
+  "profit": 0.8621,
+  "graded_at": "2026-11-30T22:15-05:00"
+ },
+ "2026-11-30|VICTOR_WEMBANYAMA_1_NBA|pa": {
+  "result": "void",
+  "actual": null,
+  "profit": 0.0
+ },
+ "2026-11-30|DEVIN_VASSELL_1_NBA|pr": {
+  "result": "win",
+  "actual": 21.0,
+  "profit": 0.8929,
+  "graded_at": "2026-11-30T22:15-05:00"
+ },
+ "2026-11-30|VICTOR_WEMBANYAMA_1_NBA|ra": {
+  "result": "void",
+  "actual": null,
+  "profit": 0.0
+ },
+ "2026-11-30|STEPHON_CASTLE_1_NBA|pts": {
+  "result": "win",
+  "actual": 27.0,
+  "profit": 0.8,
+  "graded_at": "2026-11-30T22:15-05:00"
+ },
+ "2026-11-30|WALKER_KESSLER_1_NBA|blk": {
+  "result": "win",
+  "actual": 2.0,
+  "profit": 0.6623,
+  "graded_at": "2026-11-30T22:15-05:00"
+ },
+ "2026-11-30|VICTOR_WEMBANYAMA_1_NBA|pts": {
+  "result": "void",
+  "actual": null,
+  "profit": 0.0
+ },
+ "2026-11-30|RYAN_ROLLINS_1_NBA|reb": {
+  "result": "loss",
+  "actual": 8.0,
+  "profit": -1.0,
+  "graded_at": "2026-11-30T22:15-05:00"
+ },
+ "2026-11-30|JAIME_JAQUEZ_JR_1_NBA|ast": {
+  "result": "void",
+  "actual": null,
+  "profit": 0.0
+ },
+ "2026-11-30|BRAYDEN_BURRIES_1_NBA|ra": {
+  "result": "win",
+  "actual": 8.0,
+  "profit": 0.813,
+  "graded_at": "2026-11-30T22:15-05:00"
  }
 }
