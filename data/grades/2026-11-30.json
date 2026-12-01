@@ -499,5 +499,101 @@
   "actual": 8.0,
   "profit": 0.813,
   "graded_at": "2026-11-30T22:15-05:00"
+ },
+ "2026-11-30|JAYSON_TATUM_1_NBA|pa": {
+  "result": "loss",
+  "actual": 32.0,
+  "profit": -1.0,
+  "graded_at": "2026-11-30T22:30-05:00"
+ },
+ "2026-11-30|JAYSON_TATUM_1_NBA|pra": {
+  "result": "loss",
+  "actual": 39.0,
+  "profit": -1.0,
+  "graded_at": "2026-11-30T22:30-05:00"
+ },
+ "2026-11-30|JAYSON_TATUM_1_NBA|pts": {
+  "result": "loss",
+  "actual": 22.0,
+  "profit": -1.0,
+  "graded_at": "2026-11-30T22:30-05:00"
+ },
+ "2026-11-30|HUGO_GONZALEZ_1_NBA|pr": {
+  "result": "win",
+  "actual": 13.0,
+  "profit": 0.8772,
+  "graded_at": "2026-11-30T22:30-05:00"
+ },
+ "2026-11-30|DERRICK_WHITE_1_NBA|pra": {
+  "result": "loss",
+  "actual": 22.0,
+  "profit": -1.0,
+  "graded_at": "2026-11-30T22:30-05:00"
+ },
+ "2026-11-30|DERRICK_WHITE_1_NBA|pa": {
+  "result": "win",
+  "actual": 20.0,
+  "profit": 0.8475,
+  "graded_at": "2026-11-30T22:30-05:00"
+ },
+ "2026-11-30|DERRICK_WHITE_1_NBA|pr": {
+  "result": "loss",
+  "actual": 14.0,
+  "profit": -1.0,
+  "graded_at": "2026-11-30T22:30-05:00"
+ },
+ "2026-11-30|DERRICK_WHITE_1_NBA|pts": {
+  "result": "loss",
+  "actual": 12.0,
+  "profit": -1.0,
+  "graded_at": "2026-11-30T22:30-05:00"
+ },
+ "2026-11-30|HUGO_GONZALEZ_1_NBA|reb": {
+  "result": "win",
+  "actual": 7.0,
+  "profit": 0.9259,
+  "graded_at": "2026-11-30T22:30-05:00"
+ },
+ "2026-11-30|HUGO_GONZALEZ_1_NBA|pts": {
+  "result": "win",
+  "actual": 6.0,
+  "profit": 0.7519,
+  "graded_at": "2026-11-30T22:30-05:00"
+ },
+ "2026-11-30|JAYSON_TATUM_1_NBA|pr": {
+  "result": "loss",
+  "actual": 29.0,
+  "profit": -1.0,
+  "graded_at": "2026-11-30T22:30-05:00"
+ },
+ "2026-11-30|PAYTON_PRITCHARD_1_NBA|pr": {
+  "result": "win",
+  "actual": 18.0,
+  "profit": 0.813,
+  "graded_at": "2026-11-30T22:30-05:00"
+ },
+ "2026-11-30|PAYTON_PRITCHARD_1_NBA|pra": {
+  "result": "loss",
+  "actual": 20.0,
+  "profit": -1.0,
+  "graded_at": "2026-11-30T22:30-05:00"
+ },
+ "2026-11-30|PAYTON_PRITCHARD_1_NBA|pts": {
+  "result": "win",
+  "actual": 17.0,
+  "profit": 0.8929,
+  "graded_at": "2026-11-30T22:30-05:00"
+ },
+ "2026-11-30|NEEMIAS_QUETA_1_NBA|ra": {
+  "result": "loss",
+  "actual": 7.0,
+  "profit": -1.0,
+  "graded_at": "2026-11-30T22:30-05:00"
+ },
+ "2026-11-30|JAYSON_TATUM_1_NBA|ast": {
+  "result": "win",
+  "actual": 10.0,
+  "profit": 0.9524,
+  "graded_at": "2026-11-30T22:30-05:00"
  }
 }
