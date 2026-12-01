@@ -848,5 +848,75 @@
   "clv": -0.0454,
   "clv_ev": -0.0826,
   "line_move": 0.0
+ },
+ "2026-11-30|JEREMIAH_FEARS_1_NBA|pra": {
+  "close_line": 30.5,
+  "close_over": -120,
+  "close_under": -106,
+  "source": "pretip",
+  "q_close": 0.4428,
+  "clv": -0.0855,
+  "clv_ev": -0.1618,
+  "line_move": -1.0
+ },
+ "2026-11-30|JEREMIAH_FEARS_1_NBA|pa": {
+  "close_line": 25.5,
+  "close_over": -114,
+  "close_under": -114,
+  "source": "pretip",
+  "q_close": 0.4556,
+  "clv": -0.0771,
+  "clv_ev": -0.1448,
+  "line_move": -1.0
+ },
+ "2026-11-30|JEREMIAH_FEARS_1_NBA|pr": {
+  "close_line": 24.5,
+  "close_over": -111,
+  "close_under": -115,
+  "source": "pretip",
+  "q_close": 0.4572,
+  "clv": -0.0711,
+  "clv_ev": -0.1347,
+  "line_move": -1.0
+ },
+ "2026-11-30|JEREMIAH_FEARS_1_NBA|pts": {
+  "close_line": 18.5,
+  "close_over": -125,
+  "close_under": -102,
+  "source": "pretip",
+  "q_close": 0.4761,
+  "clv": -0.0566,
+  "clv_ev": -0.1062,
+  "line_move": 0.0
+ },
+ "2026-11-30|DOMANTAS_SABONIS_1_NBA|reb": {
+  "close_line": 12.5,
+  "close_over": -130,
+  "close_under": 102,
+  "source": "pretip",
+  "q_close": 0.4669,
+  "clv": -0.038,
+  "clv_ev": -0.0753,
+  "line_move": 0.0
+ },
+ "2026-11-30|KEEGAN_MURRAY_1_NBA|fg3m": {
+  "close_line": 1.5,
+  "close_over": -111,
+  "close_under": -115,
+  "source": "pretip",
+  "q_close": 0.5042,
+  "clv": -0.0721,
+  "clv_ev": -0.1251,
+  "line_move": 0.0
+ },
+ "2026-11-30|DOMANTAS_SABONIS_1_NBA|ra": {
+  "close_line": 18.5,
+  "close_over": 100,
+  "close_under": -128,
+  "source": "pretip",
+  "q_close": 0.4553,
+  "clv": -0.0685,
+  "clv_ev": -0.1307,
+  "line_move": -1.0
  }
 }
