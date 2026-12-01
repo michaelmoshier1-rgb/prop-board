@@ -189,6 +189,9 @@ def main():
             locked = bets.write_locks(slate, rows, now)
             log(f"locked {len(locked)} bets for {slate}")
 
+    flipped = bets.migrate_to_fade()
+    if flipped:
+        log(f"flipped old locks to fade side: {', '.join(flipped)}")
     # closes + grading for today's and yesterday's slates
     prev = ymd(datetime.strptime(slate, "%Y-%m-%d") - timedelta(days=1))
     for date in (prev, slate):
