@@ -2,10 +2,15 @@
 
 Tabs: **Results** · Points · Rebounds · Assists · Blocks · Steals · Reb+Ast · Pts+Reb+Ast · Pts+Reb · Pts+Ast · 3-Pointers · Blk+Stl · Turnovers
 
-- Every posted prop is priced against the model. A box glows **gold** when the model's hit probability beats the price's break-even by **5% or more**.
-- At **9:00 AM ET** every gold spot locks at the book's line and price, flat 1u. Locked bets never change.
-- The closing line is captured in the 25 minutes before tip. When the game is final, the book's official close replaces it if available. Bets are then graded from ESPN box scores and turn green or red.
-- The Results page shows record, units, ROI, average CLV and beat-close %. It also has two charts (units vs. CLV-expected units, and CLV per bet), a by-prop-type table, a calibration table and the daily bet log.
+- **Locks at the opener.** Scans run at 11pm ET the night before, then 8am and 11am ET the day of. Every prop is frozen the first time a scan sees it.
+  - A prop is a bet if its edge is 2% or more, on the model's side. There's no cap per player or per day.
+  - Props that don't qualify are still tracked for market agreement.
+- **Blended with the market.** Hit probability = the de-vigged market price, moved 35% of the way toward the model.
+  - Each prop type gets its own weight once it has 300 closed props: the measured "gap closed", clamped to 10–60%.
+  - Props with no market price to blend against are never bet.
+- **Market-centered.** Each scan, the model's median gap to the market for each prop type is removed. The model was running about 5% under the market on almost everything, which turned into a pile of unders. Only player-specific disagreement is left to bet on.
+- **Closes.** The closing line is captured in the 25 minutes before tip, for bets and for every tracked prop. Bets are graded from ESPN box scores.
+- **Results page.** Record, units, ROI, CLV, a market-agreement table by prop type, and the bet log. Bets marked "fade" came from the old fade mode and are kept as they were locked.
 
 ## Setup (one time, about 10 min)
 
@@ -26,20 +31,20 @@ The free plan allows 2,500 event objects per rolling 30 days. One NBA game is on
 
 | Fetch | When | Objects/day (10 games) |
 |---|---|---|
-| Lock | first run at or after 9:00 ET | ~10 |
-| Line refresh | 1 PM and 5 PM (board display only) | ~20 |
+| Opener scans | 11pm night before, 8am, 11am | ~30 |
 | Closing line | 25 min before each tip | ~10 |
 | Official book close | ~75 min after each final | ~10 |
 
-That's about 1,500 objects a month. Above 2,050 objects, the refreshes and official-close fetches are skipped automatically, so the lock and the pre-tip close always have room. Usage is shown at the bottom of the Results page.
+That's about 1,500–1,800 objects a month. Above 2,050 objects, the refreshes and official-close fetches are skipped automatically, so the lock and the pre-tip close always have room. Usage is shown at the bottom of the Results page.
 
 ## Settings (`props/config.py`)
 
-- `EDGE_THRESHOLD`: gold cutoff (0.05)
+- `EDGE_THRESHOLD`: gold cutoff (0.02, on the blended probability)
 - `BOOK_PRIORITY`: lock book order. Fanatics is listed first, but it isn't on the free tier, so locks go to FanDuel, then DraftKings.
-- `MAX_PLAYS_PER_PLAYER`: 99 locks every gold spot. Set it to 1 to lock only the best edge per player, so you aren't stacking Points + PRA + P+A on the same guy.
+- `MAX_PLAYS_PER_PLAYER`: 99 = no cap; several props per player can lock
 - `SKIP_GTD`: questionable/day-to-day players are shown but not locked.
-- `MARKET_BLEND`: weight on the de-vigged consensus price when it's at the same line (0.25).
+- `MODEL_WEIGHT`: starting trust in the model vs. the market (0.35). `CALIB_MIN`: closed props per type before the measured weight takes over (300).
+- `NIGHT_SCAN_HOUR` / `DAY_SCAN_HOURS`: opener scan times (23 / 8, 11)
 
 ## The model
 
