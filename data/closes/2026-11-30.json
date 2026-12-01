@@ -208,5 +208,285 @@
   "clv": -0.0998,
   "clv_ev": -0.1921,
   "line_move": -1.0
+ },
+ "2026-11-30|BENNETT_STIRTZ_1_NBA|pts": {
+  "close_line": 6.5,
+  "close_over": -125,
+  "close_under": -102,
+  "source": "pretip",
+  "q_close": 0.5239,
+  "clv": -0.0524,
+  "clv_ev": -0.091,
+  "line_move": 0.0
+ },
+ "2026-11-30|MICHAEL_PORTER_JR_1_NBA|pr": {
+  "close_line": 24.5,
+  "close_over": -120,
+  "close_under": -106,
+  "source": "pretip",
+  "q_close": 0.5146,
+  "clv": -0.0181,
+  "clv_ev": -0.0341,
+  "line_move": 0.0
+ },
+ "2026-11-30|SHAI_GILGEOUSALEXANDER_1_NBA|pts": {
+  "close_line": 30.5,
+  "close_over": -115,
+  "close_under": -111,
+  "source": "pretip",
+  "q_close": 0.5436,
+  "clv": -0.012,
+  "clv_ev": -0.0216,
+  "line_move": 1.0
+ },
+ "2026-11-30|DANIEL_WOLF_1_NBA|pra": {
+  "close_line": 14.5,
+  "close_over": -102,
+  "close_under": -125,
+  "source": "pretip",
+  "q_close": 0.4761,
+  "clv": -0.0566,
+  "clv_ev": -0.1062,
+  "line_move": 0.0
+ },
+ "2026-11-30|MICHAEL_PORTER_JR_1_NBA|pra": {
+  "close_line": 27.5,
+  "close_over": -102,
+  "close_under": -125,
+  "source": "pretip",
+  "q_close": 0.5193,
+  "clv": -0.0302,
+  "clv_ev": -0.055,
+  "line_move": 1.0
+ },
+ "2026-11-30|JULIUS_RANDLE_1_NBA|pa": {
+  "close_line": 24.5,
+  "close_over": -102,
+  "close_under": -130,
+  "source": "pretip",
+  "q_close": 0.4718,
+  "clv": -0.0694,
+  "clv_ev": -0.1283,
+  "line_move": 0.0
+ },
+ "2026-11-30|JULIUS_RANDLE_1_NBA|pr": {
+  "close_line": 25.5,
+  "close_over": -115,
+  "close_under": -111,
+  "source": "pretip",
+  "q_close": 0.462,
+  "clv": -0.0663,
+  "clv_ev": -0.1256,
+  "line_move": -1.0
+ },
+ "2026-11-30|MICHAEL_PORTER_JR_1_NBA|pts": {
+  "close_line": 18.5,
+  "close_over": -111,
+  "close_under": -115,
+  "source": "pretip",
+  "q_close": 0.4958,
+  "clv": -0.0091,
+  "clv_ev": -0.018,
+  "line_move": 0.0
+ },
+ "2026-11-30|JULIUS_RANDLE_1_NBA|pra": {
+  "close_line": 30.5,
+  "close_over": -108,
+  "close_under": -118,
+  "source": "pretip",
+  "q_close": 0.4896,
+  "clv": -0.066,
+  "clv_ev": -0.1187,
+  "line_move": 0.0
+ },
+ "2026-11-30|SHAI_GILGEOUSALEXANDER_1_NBA|pra": {
+  "close_line": 40.5,
+  "close_over": -118,
+  "close_under": -108,
+  "source": "pretip",
+  "q_close": 0.5104,
+  "clv": -0.0179,
+  "clv_ev": -0.0339,
+  "line_move": 0.0
+ },
+ "2026-11-30|JULIUS_RANDLE_1_NBA|pts": {
+  "close_line": 19.5,
+  "close_over": -108,
+  "close_under": -120,
+  "source": "pretip",
+  "q_close": 0.4877,
+  "clv": -0.0813,
+  "clv_ev": -0.1429,
+  "line_move": 0.0
+ },
+ "2026-11-30|ALEX_CARUSO_1_NBA|ra": {
+  "close_line": 6.5,
+  "close_over": -118,
+  "close_under": -108,
+  "source": "pretip",
+  "q_close": 0.4896,
+  "clv": -0.0431,
+  "clv_ev": -0.0809,
+  "line_move": 0.0
+ },
+ "2026-11-30|BENNETT_STIRTZ_1_NBA|pra": {
+  "close_line": 9.5,
+  "close_over": -192,
+  "close_under": null,
+  "source": "pretip",
+  "q_close": 0.6292,
+  "clv": -0.0374,
+  "clv_ev": -0.0562,
+  "line_move": 0.0
+ },
+ "2026-11-30|BENNETT_STIRTZ_1_NBA|pr": {
+  "close_line": 8.5,
+  "close_over": -125,
+  "close_under": -102,
+  "source": "pretip",
+  "q_close": 0.4469,
+  "clv": -0.0531,
+  "clv_ev": -0.1063,
+  "line_move": -1.0
+ },
+ "2026-11-30|DANIEL_WOLF_1_NBA|pr": {
+  "close_line": 12.5,
+  "close_over": -106,
+  "close_under": -120,
+  "source": "pretip",
+  "q_close": 0.4854,
+  "clv": -0.06,
+  "clv_ev": -0.11,
+  "line_move": 0.0
+ },
+ "2026-11-30|DAYRON_SHARPE_1_NBA|pts": {
+  "close_line": 9.5,
+  "close_over": -104,
+  "close_under": -122,
+  "source": "pretip",
+  "q_close": 0.4812,
+  "clv": -0.0237,
+  "clv_ev": -0.047,
+  "line_move": 0.0
+ },
+ "2026-11-30|SHAI_GILGEOUSALEXANDER_1_NBA|pa": {
+  "close_line": 36.5,
+  "close_over": -114,
+  "close_under": -114,
+  "source": "pretip",
+  "q_close": 0.5,
+  "clv": -0.0146,
+  "clv_ev": -0.0283,
+  "line_move": 0.0
+ },
+ "2026-11-30|DANIEL_WOLF_1_NBA|pts": {
+  "close_line": 7.5,
+  "close_over": -113,
+  "close_under": -113,
+  "source": "pretip",
+  "q_close": 0.5,
+  "clv": -0.0614,
+  "clv_ev": -0.1094,
+  "line_move": 0.0
+ },
+ "2026-11-30|DANIEL_WOLF_1_NBA|pa": {
+  "close_line": 9.5,
+  "close_over": -120,
+  "close_under": null,
+  "source": "pretip",
+  "q_close": 0.522,
+  "clv": -0.0614,
+  "clv_ev": -0.1052,
+  "line_move": 0.0
+ },
+ "2026-11-30|SHAI_GILGEOUSALEXANDER_1_NBA|pr": {
+  "close_line": 34.5,
+  "close_over": -122,
+  "close_under": -104,
+  "source": "pretip",
+  "q_close": 0.5188,
+  "clv": -0.0005,
+  "clv_ev": -0.0009,
+  "line_move": 0.0
+ },
+ "2026-11-30|DAYRON_SHARPE_1_NBA|pr": {
+  "close_line": 18.5,
+  "close_over": -106,
+  "close_under": -120,
+  "source": "pretip",
+  "q_close": 0.5452,
+  "clv": -0.0162,
+  "clv_ev": -0.0288,
+  "line_move": 1.0
+ },
+ "2026-11-30|ISAIAH_HARTENSTEIN_1_NBA|pts": {
+  "close_line": 9.5,
+  "close_over": -122,
+  "close_under": -104,
+  "source": "pretip",
+  "q_close": 0.4812,
+  "clv": -0.0188,
+  "clv_ev": -0.0375,
+  "line_move": 0.0
+ },
+ "2026-11-30|MICHAEL_PORTER_JR_1_NBA|reb": {
+  "close_line": 6.5,
+  "close_over": 112,
+  "close_under": -142,
+  "source": "pretip",
+  "q_close": 0.4456,
+  "clv": -0.0306,
+  "clv_ev": -0.0642,
+  "line_move": 0.0
+ },
+ "2026-11-30|AJAY_MITCHELL_1_NBA|reb": {
+  "close_line": 3.5,
+  "close_over": -146,
+  "close_under": 114,
+  "source": "pretip",
+  "q_close": 0.4405,
+  "clv": -0.0099,
+  "clv_ev": -0.0221,
+  "line_move": 0.0
+ },
+ "2026-11-30|KENRICH_WILLIAMS_1_NBA|fg3m": {
+  "close_line": 1.5,
+  "close_over": 114,
+  "close_under": -146,
+  "source": "pretip",
+  "q_close": 0.4405,
+  "clv": 0.0095,
+  "clv_ev": 0.022,
+  "line_move": 0.0
+ },
+ "2026-11-30|LUKA_DONCIC_1_NBA|fg3m": {
+  "close_line": 3.5,
+  "close_over": -158,
+  "close_under": 124,
+  "source": "pretip",
+  "q_close": 0.4216,
+  "clv": -0.0248,
+  "clv_ev": -0.0556,
+  "line_move": 0.0
+ },
+ "2026-11-30|LUKA_DONCIC_1_NBA|pra": {
+  "close_line": 44.5,
+  "close_over": -115,
+  "close_under": -113,
+  "source": "pretip",
+  "q_close": 0.5673,
+  "clv": 0.0389,
+  "clv_ev": 0.0737,
+  "line_move": 2.0
+ },
+ "2026-11-30|WALKER_KESSLER_1_NBA|blk": {
+  "close_line": 1.5,
+  "close_over": -158,
+  "close_under": 118,
+  "source": "pretip",
+  "q_close": 0.4283,
+  "clv": -0.0305,
+  "clv_ev": -0.0664,
+  "line_move": 0.0
  }
 }
