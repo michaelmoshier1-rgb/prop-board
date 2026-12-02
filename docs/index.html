@@ -341,12 +341,20 @@ function renderResults(m) {
     <div class="r tday"><span>Today</span><b class="${tg ? cls(td.units) : ''}">${!td.bets ? '—' : tg ? sgn(td.units) + 'u (' + rec(td) + ')' : td.pending + ' pending'}</b></div>
     ${tg && td.pending ? `<div class="r"><span>Today pending</span><b>${td.pending}</b></div>` : ''}</div>`; }).join('')}</div>`;
   html += `<div class="panel" id="p3"><h3>Today's CLV <span id="ctv" class="ctv"></span></h3>
-    <div class="sub" id="cts">Average no-vig CLV of today's bets. Prices refresh at the 8 & 11am scans and at 1, 3 & 5pm; each game switches to its real close ~25 min before tip.</div>
+    <div class="sub" id="cts">Average no-vig CLV of today's bets. Prices refresh at the 8 & 11am scans and at 1, 3 & 5pm; each game switches to its real close ~10 min before tip.</div>
     <div id="c3"></div></div>`;
   html += `<div class="panel" id="p2"><h3>CLV per bet</h3>
     <div class="sub">Closing fair probability of our side minus the break-even of the price we bet. Bars above zero beat the close.</div>
     <div class="legend"><span><i style="border-color:var(--s1);border-top-width:8px;width:8px"></i>Beat close</span><span><i style="border-color:var(--neg);border-top-width:8px;width:8px"></i>Lost to close</span></div>
     <div id="c2"></div><div class="tip" id="t2"></div></div>`;
+  const TM = R.timing;
+  html += `<div class="panel"><h3>When CLV happens</h3>
+    <div class="sub">Average CLV on closed bets, split at 5pm ET: <b>early</b> = placed → last price before 5pm (mostly the model's read), <b>late</b> = 5pm → close (mostly injury & lineup news).</div>
+    ${TM ? `<div class="kpis" style="margin:10px 0 0">
+      ${kpi('Early', sgn(TM.early * 100, 2) + '%', 'placed → ~5pm', cls(TM.early))}
+      ${kpi('Late', sgn(TM.late * 100, 2) + '%', '~5pm → close', cls(TM.late))}
+      ${kpi('Total', sgn(TM.total * 100, 2) + '%', TM.n + ' bets with both', cls(TM.total))}</div>`
+      : `<div style="color:var(--muted);font-size:12.5px;padding:8px 0">Fills in as today's bets close (needs an afternoon price and a close).</div>`}</div>`;
   html += `<div class="panel"><h3>Market agreement</h3>
     <div class="sub">Every prop is tracked from the opener we saw to its pre-tip price. "Gap closed" = how far the market moved toward the model's view (in probability terms). Above zero means the model sees something the opener missed. After ${D.calib_min} closed props, each prop type's trust uses this number (✓).</div>
     <div class="scroll"><table><tr><th style="text-align:left">Prop</th><th>Props</th><th>Toward model</th><th>Gap closed</th><th>Trust</th></tr>
@@ -534,7 +542,7 @@ function renderLog(m) {
           <td><span class="res ${b.result}">${b.result.toUpperCase()}</span></td></tr>`; }).join(''); }).join('')}
       </table></div></details>`;
   }
-  h += `<div class="foot">Tip = game start. Placed = when the bet was placed (ET; a weekday is shown when it was placed the night before). Worst OK = the worst price you can still take at the placed line and keep a ≥ ${pct(D.threshold, 0)} edge (${pct(D.threshold + (D.over_extra || 0), 0)} for overs). That price or better is fine. Edge = edge on our side when placed ("fade" = old fade-mode bet). Close = the book's line and our side's price just before tip. Faded numbers are the latest price (8 & 11am scans, 1, 3 & 5pm) until the real close comes in ~25 min before tip; they don't count in the CLV totals.${anyEst ? '<br>* Price estimated: these bets were flipped to the fade side after placing, so the other side\'s 9am price is estimated from the placed price and that day\'s book hold.' : ''}</div>`;
+  h += `<div class="foot">Tip = game start. Placed = when the bet was placed (ET; a weekday is shown when it was placed the night before). Worst OK = the worst price you can still take at the placed line and keep a ≥ ${pct(D.threshold, 0)} edge (${pct(D.threshold + (D.over_extra || 0), 0)} for overs). That price or better is fine. Edge = edge on our side when placed ("fade" = old fade-mode bet). Close = the book's line and our side's price ~10 min before tip. Faded numbers are the latest price (8 & 11am scans, 1, 3 & 5pm) until the real close comes in ~10 min before tip; they don't count in the CLV totals.${anyEst ? '<br>* Price estimated: these bets were flipped to the fade side after placing, so the other side\'s 9am price is estimated from the placed price and that day\'s book hold.' : ''}</div>`;
   m.innerHTML = h;
 }
 
