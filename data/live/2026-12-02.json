@@ -1,0 +1,656 @@
+{
+ "2026-12-02|HUGO_GONZALEZ_1_NBA|reb": {
+  "line": 3.5,
+  "over": -120,
+  "under": -110,
+  "at": "2026-12-02T13:00-05:00"
+ },
+ "2026-12-02|ANTHONY_BLACK_1_NBA|ra": {
+  "line": 7.5,
+  "over": 102,
+  "under": -136,
+  "at": "2026-12-02T13:00-05:00"
+ },
+ "2026-12-02|GOGA_BITADZE_1_NBA|reb": {
+  "line": 6.5,
+  "over": -125,
+  "under": -106,
+  "at": "2026-12-02T13:00-05:00"
+ },
+ "2026-12-02|MICHAEL_PORTER_JR_1_NBA|ast": {
+  "line": 2.5,
+  "over": 154,
+  "under": -210,
+  "at": "2026-12-02T13:00-05:00"
+ },
+ "2026-12-02|MOUSSA_DIABATE_1_NBA|pra": {
+  "line": 18.5,
+  "over": -110,
+  "under": -120,
+  "at": "2026-12-02T13:00-05:00"
+ },
+ "2026-12-02|ANTHONY_BLACK_1_NBA|pra": {
+  "line": 19.5,
+  "over": -118,
+  "under": -112,
+  "at": "2026-12-02T13:00-05:00"
+ },
+ "2026-12-02|GOGA_BITADZE_1_NBA|pr": {
+  "line": 12.5,
+  "over": -132,
+  "under": 100,
+  "at": "2026-12-02T13:00-05:00"
+ },
+ "2026-12-02|KYRIE_IRVING_1_NBA|pr": {
+  "line": 25.5,
+  "over": -108,
+  "under": -122,
+  "at": "2026-12-02T13:00-05:00"
+ },
+ "2026-12-02|ANTHONY_BLACK_1_NBA|fg3m": {
+  "line": 1.5,
+  "over": 152,
+  "under": -205,
+  "at": "2026-12-02T13:00-05:00"
+ },
+ "2026-12-02|HUGO_GONZALEZ_1_NBA|pr": {
+  "line": 8.5,
+  "over": -112,
+  "under": -118,
+  "at": "2026-12-02T13:00-05:00"
+ },
+ "2026-12-02|MOUSSA_DIABATE_1_NBA|pr": {
+  "line": 16.5,
+  "over": -102,
+  "under": -130,
+  "at": "2026-12-02T13:00-05:00"
+ },
+ "2026-12-02|KYRIE_IRVING_1_NBA|pts": {
+  "line": 21.5,
+  "over": -118,
+  "under": -112,
+  "at": "2026-12-02T13:00-05:00"
+ },
+ "2026-12-02|MIKEL_BROWN_JR_1_NBA|ra": {
+  "line": 6.5,
+  "over": -108,
+  "under": -122,
+  "at": "2026-12-02T13:00-05:00"
+ },
+ "2026-12-02|IMMANUEL_QUICKLEY_1_NBA|pa": {
+  "line": 25.5,
+  "over": -114,
+  "under": -114,
+  "at": "2026-12-02T13:00-05:00"
+ },
+ "2026-12-02|IMMANUEL_QUICKLEY_1_NBA|pra": {
+  "line": 29.5,
+  "over": -110,
+  "under": -120,
+  "at": "2026-12-02T13:00-05:00"
+ },
+ "2026-12-02|KRIS_MURRAY_1_NBA|pr": {
+  "line": 11.5,
+  "over": -112,
+  "under": -118,
+  "at": "2026-12-02T13:00-05:00"
+ },
+ "2026-12-02|QUENTIN_GRIMES_1_NBA|pa": {
+  "line": 11.5,
+  "over": -110,
+  "under": -120,
+  "at": "2026-12-02T13:00-05:00"
+ },
+ "2026-12-02|QUENTIN_GRIMES_1_NBA|pra": {
+  "line": 14.5,
+  "over": 100,
+  "under": -132,
+  "at": "2026-12-02T13:00-05:00"
+ },
+ "2026-12-02|TERRENCE_SHANNON_1_NBA|pa": {
+  "line": 19.5,
+  "over": -130,
+  "under": -102,
+  "at": "2026-12-02T13:00-05:00"
+ },
+ "2026-12-02|IMMANUEL_QUICKLEY_1_NBA|pr": {
+  "line": 22.5,
+  "over": -114,
+  "under": -114,
+  "at": "2026-12-02T13:00-05:00"
+ },
+ "2026-12-02|IMMANUEL_QUICKLEY_1_NBA|pts": {
+  "line": 18.5,
+  "over": -122,
+  "under": -108,
+  "at": "2026-12-02T13:00-05:00"
+ },
+ "2026-12-02|TERRENCE_SHANNON_1_NBA|pra": {
+  "line": 23.5,
+  "over": -125,
+  "under": -106,
+  "at": "2026-12-02T13:00-05:00"
+ },
+ "2026-12-02|KINGSTON_FLEMINGS_1_NBA|pra": {
+  "line": 17.5,
+  "over": -118,
+  "under": -112,
+  "at": "2026-12-02T13:00-05:00"
+ },
+ "2026-12-02|ALLEN_GRAVES_1_NBA|pra": {
+  "line": 15.5,
+  "over": -108,
+  "under": -122,
+  "at": "2026-12-02T13:00-05:00"
+ },
+ "2026-12-02|KINGSTON_FLEMINGS_1_NBA|pr": {
+  "line": 12.5,
+  "over": -130,
+  "under": -102,
+  "at": "2026-12-02T13:00-05:00"
+ },
+ "2026-12-02|JAKOBE_WALTER_1_NBA|pra": {
+  "line": 18.5,
+  "over": -122,
+  "under": -108,
+  "at": "2026-12-02T13:00-05:00"
+ },
+ "2026-12-02|DUNCAN_ROBINSON_1_NBA|pr": {
+  "line": 13.5,
+  "over": -118,
+  "under": -112,
+  "at": "2026-12-02T13:00-05:00"
+ },
+ "2026-12-02|TERRENCE_SHANNON_1_NBA|pr": {
+  "line": 20.5,
+  "over": -104,
+  "under": -128,
+  "at": "2026-12-02T13:00-05:00"
+ },
+ "2026-12-02|KINGSTON_FLEMINGS_1_NBA|pa": {
+  "line": 14.5,
+  "over": -112,
+  "under": -118,
+  "at": "2026-12-02T13:00-05:00"
+ },
+ "2026-12-02|DUNCAN_ROBINSON_1_NBA|pra": {
+  "line": 15.5,
+  "over": -114,
+  "under": -114,
+  "at": "2026-12-02T13:00-05:00"
+ },
+ "2026-12-02|DUNCAN_ROBINSON_1_NBA|pa": {
+  "line": 13.5,
+  "over": -112,
+  "under": -118,
+  "at": "2026-12-02T13:00-05:00"
+ },
+ "2026-12-02|KINGSTON_FLEMINGS_1_NBA|pts": {
+  "line": 9.5,
+  "over": -122,
+  "under": -108,
+  "at": "2026-12-02T13:00-05:00"
+ },
+ "2026-12-02|KRIS_MURRAY_1_NBA|pts": {
+  "line": 7.5,
+  "over": 102,
+  "under": -136,
+  "at": "2026-12-02T13:00-05:00"
+ },
+ "2026-12-02|JAKOBE_WALTER_1_NBA|pr": {
+  "line": 16.5,
+  "over": -118,
+  "under": -112,
+  "at": "2026-12-02T13:00-05:00"
+ },
+ "2026-12-02|BONES_HYLAND_1_NBA|pr": {
+  "line": 16.5,
+  "over": -108,
+  "under": -122,
+  "at": "2026-12-02T13:00-05:00"
+ },
+ "2026-12-02|BONES_HYLAND_1_NBA|pra": {
+  "line": 20.5,
+  "over": -114,
+  "under": -114,
+  "at": "2026-12-02T13:00-05:00"
+ },
+ "2026-12-02|ALLEN_GRAVES_1_NBA|pa": {
+  "line": 10.5,
+  "over": 100,
+  "under": -132,
+  "at": "2026-12-02T13:00-05:00"
+ },
+ "2026-12-02|BROOK_LOPEZ_1_NBA|pts": {
+  "line": 9.5,
+  "over": -114,
+  "under": -114,
+  "at": "2026-12-02T13:00-05:00"
+ },
+ "2026-12-02|ALLEN_GRAVES_1_NBA|pr": {
+  "line": 13.5,
+  "over": -125,
+  "under": -106,
+  "at": "2026-12-02T13:00-05:00"
+ },
+ "2026-12-02|QUENTIN_GRIMES_1_NBA|pr": {
+  "line": 11.5,
+  "over": -125,
+  "under": -106,
+  "at": "2026-12-02T13:00-05:00"
+ },
+ "2026-12-02|DUNCAN_ROBINSON_1_NBA|pts": {
+  "line": 11.5,
+  "over": -114,
+  "under": -114,
+  "at": "2026-12-02T13:00-05:00"
+ },
+ "2026-12-02|QUENTIN_GRIMES_1_NBA|pts": {
+  "line": 8.5,
+  "over": -136,
+  "under": 102,
+  "at": "2026-12-02T13:00-05:00"
+ },
+ "2026-12-02|TERRENCE_SHANNON_1_NBA|pts": {
+  "line": 15.5,
+  "over": -136,
+  "under": 102,
+  "at": "2026-12-02T13:00-05:00"
+ },
+ "2026-12-02|DEVIN_BOOKER_1_NBA|pr": {
+  "line": 30.5,
+  "over": -114,
+  "under": -114,
+  "at": "2026-12-02T13:00-05:00"
+ },
+ "2026-12-02|JAKOBE_WALTER_1_NBA|pts": {
+  "line": 12.5,
+  "over": -108,
+  "under": -122,
+  "at": "2026-12-02T13:00-05:00"
+ },
+ "2026-12-02|ALLEN_GRAVES_1_NBA|ast": {
+  "line": 1.5,
+  "over": 120,
+  "under": null,
+  "at": "2026-12-02T13:00-05:00"
+ },
+ "2026-12-02|BONES_HYLAND_1_NBA|pts": {
+  "line": 13.5,
+  "over": -112,
+  "under": -118,
+  "at": "2026-12-02T13:00-05:00"
+ },
+ "2026-12-02|JAKOBE_WALTER_1_NBA|pa": {
+  "line": 14.5,
+  "over": -112,
+  "under": -118,
+  "at": "2026-12-02T13:00-05:00"
+ },
+ "2026-12-02|JAMAL_MURRAY_1_NBA|fg3m": {
+  "line": 2.5,
+  "over": 110,
+  "under": -146,
+  "at": "2026-12-02T13:00-05:00"
+ },
+ "2026-12-02|TERRENCE_SHANNON_1_NBA|ra": {
+  "line": 7.5,
+  "over": -108,
+  "under": -122,
+  "at": "2026-12-02T13:00-05:00"
+ },
+ "2026-12-02|DYLAN_HARPER_1_NBA|ast": {
+  "line": 4.5,
+  "over": -140,
+  "under": 106,
+  "at": "2026-12-02T13:00-05:00"
+ },
+ "2026-12-02|JAKOBE_WALTER_1_NBA|ra": {
+  "line": 6.5,
+  "over": 100,
+  "under": -132,
+  "at": "2026-12-02T13:00-05:00"
+ },
+ "2026-12-02|JAKOB_POELTL_1_NBA|pts": {
+  "line": 10.5,
+  "over": -118,
+  "under": -112,
+  "at": "2026-12-02T13:00-05:00"
+ },
+ "2026-12-02|DEANDRE_HUNTER_1_NBA|ra": {
+  "line": 6.5,
+  "over": 102,
+  "under": -136,
+  "at": "2026-12-02T13:00-05:00"
+ },
+ "2026-12-02|TYLER_HERRO_1_NBA|ra": {
+  "line": 8.5,
+  "over": -112,
+  "under": -118,
+  "at": "2026-12-02T13:00-05:00"
+ },
+ "2026-12-02|BONES_HYLAND_1_NBA|pa": {
+  "line": 17.5,
+  "over": -120,
+  "under": -110,
+  "at": "2026-12-02T13:00-05:00"
+ },
+ "2026-12-02|VICTOR_WEMBANYAMA_1_NBA|pr": {
+  "line": 40.5,
+  "over": -112,
+  "under": -118,
+  "at": "2026-12-02T13:00-05:00"
+ },
+ "2026-12-02|KARLANTHONY_TOWNS_1_NBA|ra": {
+  "line": 17.5,
+  "over": 102,
+  "under": -136,
+  "at": "2026-12-02T13:00-05:00"
+ },
+ "2026-12-02|BROOK_LOPEZ_1_NBA|pa": {
+  "line": 11.5,
+  "over": -106,
+  "under": -125,
+  "at": "2026-12-02T13:00-05:00"
+ },
+ "2026-12-02|JAMAL_MURRAY_1_NBA|ast": {
+  "line": 5.5,
+  "over": 128,
+  "under": -172,
+  "at": "2026-12-02T13:00-05:00"
+ },
+ "2026-12-02|KRIS_MURRAY_1_NBA|reb": {
+  "line": 4.5,
+  "over": 122,
+  "under": -162,
+  "at": "2026-12-02T13:00-05:00"
+ },
+ "2026-12-02|JAKOB_POELTL_1_NBA|pr": {
+  "line": 18.5,
+  "over": -108,
+  "under": -122,
+  "at": "2026-12-02T13:00-05:00"
+ },
+ "2026-12-02|QUENTIN_GRIMES_1_NBA|ast": {
+  "line": 1.5,
+  "over": -198,
+  "under": 146,
+  "at": "2026-12-02T13:00-05:00"
+ },
+ "2026-12-02|QUENTIN_GRIMES_1_NBA|ra": {
+  "line": 4.5,
+  "over": -128,
+  "under": -104,
+  "at": "2026-12-02T13:00-05:00"
+ },
+ "2026-12-02|ALLEN_GRAVES_1_NBA|pts": {
+  "line": 8.5,
+  "over": -114,
+  "under": -114,
+  "at": "2026-12-02T13:00-05:00"
+ },
+ "2026-12-02|VICTOR_WEMBANYAMA_1_NBA|pra": {
+  "line": 43.5,
+  "over": -112,
+  "under": -118,
+  "at": "2026-12-02T13:00-05:00"
+ },
+ "2026-12-02|SCOTTIE_BARNES_1_NBA|pts": {
+  "line": 24.5,
+  "over": -118,
+  "under": -112,
+  "at": "2026-12-02T13:00-05:00"
+ },
+ "2026-12-02|DERRICK_JONES_JR_1_NBA|pr": {
+  "line": 11.5,
+  "over": -106,
+  "under": -125,
+  "at": "2026-12-02T13:00-05:00"
+ },
+ "2026-12-02|SCOTTIE_BARNES_1_NBA|pr": {
+  "line": 31.5,
+  "over": -108,
+  "under": -122,
+  "at": "2026-12-02T13:00-05:00"
+ },
+ "2026-12-02|BROOK_LOPEZ_1_NBA|pra": {
+  "line": 16.5,
+  "over": -104,
+  "under": -128,
+  "at": "2026-12-02T13:00-05:00"
+ },
+ "2026-12-02|SCOTTIE_BARNES_1_NBA|pa": {
+  "line": 29.5,
+  "over": -118,
+  "under": -112,
+  "at": "2026-12-02T13:00-05:00"
+ },
+ "2026-12-02|ALLEN_GRAVES_1_NBA|ra": {
+  "line": 6.5,
+  "over": -114,
+  "under": -114,
+  "at": "2026-12-02T13:00-05:00"
+ },
+ "2026-12-02|OG_ANUNOBY_1_NBA|stl": {
+  "line": 1.5,
+  "over": 154,
+  "under": -210,
+  "at": "2026-12-02T13:00-05:00"
+ },
+ "2026-12-02|SCOTTIE_BARNES_1_NBA|pra": {
+  "line": 36.5,
+  "over": -106,
+  "under": -125,
+  "at": "2026-12-02T13:00-05:00"
+ },
+ "2026-12-02|DEVIN_BOOKER_1_NBA|pa": {
+  "line": 32.5,
+  "over": -114,
+  "under": -114,
+  "at": "2026-12-02T13:00-05:00"
+ },
+ "2026-12-02|TYLER_HERRO_1_NBA|pra": {
+  "line": 29.5,
+  "over": -108,
+  "under": -122,
+  "at": "2026-12-02T13:00-05:00"
+ },
+ "2026-12-02|NIKOLA_JOKIC_1_NBA|ra": {
+  "line": 20.5,
+  "over": -136,
+  "under": 102,
+  "at": "2026-12-02T13:00-05:00"
+ },
+ "2026-12-02|JAMAL_MURRAY_1_NBA|pra": {
+  "line": 33.5,
+  "over": -112,
+  "under": -118,
+  "at": "2026-12-02T13:00-05:00"
+ },
+ "2026-12-02|VICTOR_WEMBANYAMA_1_NBA|ra": {
+  "line": 14.5,
+  "over": -106,
+  "under": -125,
+  "at": "2026-12-02T13:00-05:00"
+ },
+ "2026-12-02|TERRENCE_SHANNON_1_NBA|reb": {
+  "line": 3.5,
+  "over": -136,
+  "under": 102,
+  "at": "2026-12-02T13:00-05:00"
+ },
+ "2026-12-02|JAMAL_MURRAY_1_NBA|pa": {
+  "line": 28.5,
+  "over": -125,
+  "under": -106,
+  "at": "2026-12-02T13:00-05:00"
+ },
+ "2026-12-02|DEVIN_BOOKER_1_NBA|pra": {
+  "line": 36.5,
+  "over": -104,
+  "under": -128,
+  "at": "2026-12-02T13:00-05:00"
+ },
+ "2026-12-02|DERRICK_JONES_JR_1_NBA|pra": {
+  "line": 12.5,
+  "over": -114,
+  "under": -114,
+  "at": "2026-12-02T13:00-05:00"
+ },
+ "2026-12-02|TYLER_HERRO_1_NBA|pr": {
+  "line": 24.5,
+  "over": -114,
+  "under": -118,
+  "at": "2026-12-02T13:00-05:00"
+ },
+ "2026-12-02|IVICA_ZUBAC_1_NBA|pra": {
+  "line": 26.5,
+  "over": -114,
+  "under": -114,
+  "at": "2026-12-02T13:00-05:00"
+ },
+ "2026-12-02|ONYEKA_OKONGWU_1_NBA|ra": {
+  "line": 11.5,
+  "over": -122,
+  "under": -108,
+  "at": "2026-12-02T13:00-05:00"
+ },
+ "2026-12-02|JAKOBE_WALTER_1_NBA|reb": {
+  "line": 4.5,
+  "over": 114,
+  "under": -152,
+  "at": "2026-12-02T13:00-05:00"
+ },
+ "2026-12-02|DEANDRE_HUNTER_1_NBA|ast": {
+  "line": 1.5,
+  "over": -162,
+  "under": 122,
+  "at": "2026-12-02T13:00-05:00"
+ },
+ "2026-12-02|DEVIN_BOOKER_1_NBA|pts": {
+  "line": 27.5,
+  "over": -102,
+  "under": -130,
+  "at": "2026-12-02T13:00-05:00"
+ },
+ "2026-12-02|IVICA_ZUBAC_1_NBA|pts": {
+  "line": 13.5,
+  "over": -106,
+  "under": -125,
+  "at": "2026-12-02T13:00-05:00"
+ },
+ "2026-12-02|IVICA_ZUBAC_1_NBA|pr": {
+  "line": 24.5,
+  "over": -108,
+  "under": -122,
+  "at": "2026-12-02T13:00-05:00"
+ },
+ "2026-12-02|VICTOR_WEMBANYAMA_1_NBA|pa": {
+  "line": 31.5,
+  "over": -118,
+  "under": -112,
+  "at": "2026-12-02T13:00-05:00"
+ },
+ "2026-12-02|BROOK_LOPEZ_1_NBA|pr": {
+  "line": 14.5,
+  "over": -110,
+  "under": -120,
+  "at": "2026-12-02T13:00-05:00"
+ },
+ "2026-12-02|VJ_EDGECOMBE_1_NBA|pts": {
+  "line": 16.5,
+  "over": -122,
+  "under": -108,
+  "at": "2026-12-02T13:00-05:00"
+ },
+ "2026-12-02|KARLANTHONY_TOWNS_1_NBA|reb": {
+  "line": 13.5,
+  "over": 116,
+  "under": -154,
+  "at": "2026-12-02T13:00-05:00"
+ },
+ "2026-12-02|DERRICK_JONES_JR_1_NBA|pts": {
+  "line": 7.5,
+  "over": -122,
+  "under": -108,
+  "at": "2026-12-02T13:00-05:00"
+ },
+ "2026-12-02|JAMAL_MURRAY_1_NBA|pr": {
+  "line": 28.5,
+  "over": -106,
+  "under": -125,
+  "at": "2026-12-02T13:00-05:00"
+ },
+ "2026-12-02|IMMANUEL_QUICKLEY_1_NBA|ra": {
+  "line": 10.5,
+  "over": 100,
+  "under": -132,
+  "at": "2026-12-02T13:00-05:00"
+ },
+ "2026-12-02|KELLY_OUBRE_JR_1_NBA|fg3m": {
+  "line": 1.5,
+  "over": 120,
+  "under": null,
+  "at": "2026-12-02T13:00-05:00"
+ },
+ "2026-12-02|VICTOR_WEMBANYAMA_1_NBA|reb": {
+  "line": 11.5,
+  "over": -114,
+  "under": -114,
+  "at": "2026-12-02T13:00-05:00"
+ },
+ "2026-12-02|DERRICK_JONES_JR_1_NBA|pa": {
+  "line": 8.5,
+  "over": -136,
+  "under": 102,
+  "at": "2026-12-02T13:00-05:00"
+ },
+ "2026-12-02|DUNCAN_ROBINSON_1_NBA|fg3m": {
+  "line": 2.5,
+  "over": 100,
+  "under": -132,
+  "at": "2026-12-02T13:00-05:00"
+ },
+ "2026-12-02|DEVIN_VASSELL_1_NBA|ast": {
+  "line": 2.5,
+  "over": -120,
+  "under": -110,
+  "at": "2026-12-02T13:00-05:00"
+ },
+ "2026-12-02|TYLER_HERRO_1_NBA|ast": {
+  "line": 4.5,
+  "over": -120,
+  "under": -110,
+  "at": "2026-12-02T13:00-05:00"
+ },
+ "2026-12-02|JOHN_COLLINS_1_NBA|fg3m": {
+  "line": 1.5,
+  "over": 182,
+  "under": -250,
+  "at": "2026-12-02T13:00-05:00"
+ },
+ "2026-12-02|RUDY_GOBERT_1_NBA|pts": {
+  "line": 10.5,
+  "over": -110,
+  "under": -118,
+  "at": "2026-12-02T13:00-05:00"
+ },
+ "2026-12-02|IVICA_ZUBAC_1_NBA|pa": {
+  "line": 15.5,
+  "over": -114,
+  "under": -114,
+  "at": "2026-12-02T13:00-05:00"
+ },
+ "2026-12-02|KELEL_WARE_1_NBA|pra": {
+  "line": 24.5,
+  "over": -128,
+  "under": -104,
+  "at": "2026-12-02T13:00-05:00"
+ },
+ "2026-12-02|KELEL_WARE_1_NBA|pa": {
+  "line": 15.5,
+  "over": -104,
+  "under": -128,
+  "at": "2026-12-02T13:00-05:00"
+ }
+}
