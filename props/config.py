@@ -20,16 +20,18 @@ CLOSE_WINDOW_MIN = 25         # take the closing-line snapshot in the 25 min bef
 SLATE_ROLLOVER_HOUR = 6       # before 6am ET the board still shows last night's slate
 
 # ---- Betting rules ----
-EDGE_THRESHOLD = 0.02         # gold = blended win prob minus break-even prob of the price >= 2%
-MODEL_WEIGHT = 0.35           # trust in the model vs. the de-vigged market (logit space); market gets the rest.
+EDGE_THRESHOLD = 0.03          # gold = blended win prob minus break-even prob of the price >= 3% (unders)
+MODEL_WEIGHT = 0.25            # trust in the model vs. the de-vigged market (logit space); market gets the rest.
                               # Replaced per prop type by the measured market agreement once CALIB_MIN props closed.
 CALIB_MIN = 300
 BIAS_MIN_PROPS = 15           # props of a type on the slate needed before its median model-vs-market gap is removed
 W_CLAMP = (0.10, 0.60)
 MAX_PLAYS_PER_PLAYER = 99     # no cap: every gold spot locks, several per player allowed
 SKIP_GTD = True               # don't lock questionable / day-to-day players
-MAX_ODDS = 200                # ignore prices longer than +200 / shorter than -250
-MIN_ODDS = -250
+MAX_ODDS = 200                # ignore prices longer than +200 / shorter than MIN_ODDS
+MIN_ODDS = -150                # no prices shorter than -150 (heavy juice = heavy hold)
+OVER_EXTRA_EDGE = 0.01         # overs need 1% more edge (books shade overs; early data agrees)
+RULES_VERSION = 2              # bump when the bet rules change: placed bets are re-scored once and any that no longer qualify are dropped
 UNIT = 1.0                    # flat 1u risk per bet
 RESULTS_SINCE = "2026-12-01"  # Results/Bet Log count bets from this date on (older fade-mode bets stay in data/ but are hidden)
 GAME_HOURS = 2.6              # typical tip-to-final time, used to place old results on the P&L chart
@@ -70,3 +72,7 @@ DEFAULT_PHI = {"pts": 1.9, "reb": 1.35, "ast": 1.4, "fg3m": 1.25, "blk": 1.3, "s
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data")
 DOCS = os.path.join(ROOT, "docs")
+
+
+def edge_needed(side):
+    return EDGE_THRESHOLD + (OVER_EXTRA_EDGE if side == "over" else 0.0)
