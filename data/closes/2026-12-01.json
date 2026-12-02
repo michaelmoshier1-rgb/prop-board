@@ -398,5 +398,15 @@
   "clv": 0.0205,
   "clv_ev": 0.0355,
   "line_move": 0.0
+ },
+ "2026-12-01|BRANDON_INGRAM_1_NBA|pra": {
+  "close_line": 26.5,
+  "close_over": -122,
+  "close_under": -104,
+  "source": "pretip",
+  "q_close": 0.5232,
+  "clv": -0.018,
+  "clv_ev": -0.0333,
+  "line_move": 1.0
  }
 }
