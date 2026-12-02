@@ -106,5 +106,23 @@
   "actual": 13.0,
   "profit": 0.8772,
   "graded_at": "2026-12-01T22:15-05:00"
+ },
+ "2026-12-01|BUDDY_HIELD_1_NBA|fg3m": {
+  "result": "win",
+  "actual": 2.0,
+  "profit": 1.24,
+  "graded_at": "2026-12-01T22:45-05:00"
+ },
+ "2026-12-01|OG_ANUNOBY_1_NBA|stl": {
+  "result": "win",
+  "actual": 3.0,
+  "profit": 1.52,
+  "graded_at": "2026-12-01T22:45-05:00"
+ },
+ "2026-12-01|BUDDY_HIELD_1_NBA|pra": {
+  "result": "win",
+  "actual": 7.0,
+  "profit": 0.9259,
+  "graded_at": "2026-12-01T22:45-05:00"
  }
 }

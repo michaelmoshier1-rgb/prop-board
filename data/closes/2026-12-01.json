@@ -468,5 +468,115 @@
   "clv": -0.0375,
   "clv_ev": -0.0669,
   "line_move": 0.0
+ },
+ "2026-12-01|BONES_HYLAND_1_NBA|pra": {
+  "close_line": 19.5,
+  "close_over": -104,
+  "close_under": -122,
+  "source": "pretip",
+  "q_close": 0.5684,
+  "clv": 0.0445,
+  "clv_ev": 0.085,
+  "line_move": 1.0
+ },
+ "2026-12-01|BONES_HYLAND_1_NBA|pr": {
+  "close_line": 15.5,
+  "close_over": -106,
+  "close_under": -120,
+  "source": "pretip",
+  "q_close": 0.5708,
+  "clv": 0.0381,
+  "clv_ev": 0.0714,
+  "line_move": 1.0
+ },
+ "2026-12-01|BONES_HYLAND_1_NBA|pa": {
+  "close_line": 16.5,
+  "close_over": -122,
+  "close_under": -108,
+  "source": "pretip",
+  "q_close": 0.5909,
+  "clv": 0.0257,
+  "clv_ev": 0.0455,
+  "line_move": 2.0
+ },
+ "2026-12-01|BONES_HYLAND_1_NBA|ra": {
+  "close_line": 5.5,
+  "close_over": -154,
+  "close_under": 120,
+  "source": "pretip",
+  "q_close": 0.5676,
+  "clv": 0.0263,
+  "clv_ev": 0.0486,
+  "line_move": 1.0
+ },
+ "2026-12-01|JONATHAN_KUMINGA_1_NBA|ra": {
+  "close_line": 7.5,
+  "close_over": -122,
+  "close_under": -104,
+  "source": "pretip",
+  "q_close": 0.5188,
+  "clv": -0.0095,
+  "clv_ev": -0.0181,
+  "line_move": 0.0
+ },
+ "2026-12-01|BONES_HYLAND_1_NBA|pts": {
+  "close_line": 12.5,
+  "close_over": -125,
+  "close_under": -102,
+  "source": "pretip",
+  "q_close": 0.5326,
+  "clv": 0.0134,
+  "clv_ev": 0.0258,
+  "line_move": 1.0
+ },
+ "2026-12-01|TERRENCE_SHANNON_1_NBA|pra": {
+  "close_line": 22.5,
+  "close_over": -118,
+  "close_under": -108,
+  "source": "pretip",
+  "q_close": 0.4896,
+  "clv": -0.0517,
+  "clv_ev": -0.0955,
+  "line_move": 0.0
+ },
+ "2026-12-01|TERRENCE_SHANNON_1_NBA|pa": {
+  "close_line": 18.5,
+  "close_over": -122,
+  "close_under": -108,
+  "source": "pretip",
+  "q_close": 0.4858,
+  "clv": -0.0469,
+  "clv_ev": -0.088,
+  "line_move": 0.0
+ },
+ "2026-12-01|BONES_HYLAND_1_NBA|ast": {
+  "close_line": 3.5,
+  "close_over": -125,
+  "close_under": -102,
+  "source": "pretip",
+  "q_close": 0.4761,
+  "clv": 0.0132,
+  "clv_ev": 0.0285,
+  "line_move": 0.0
+ },
+ "2026-12-01|TERRENCE_SHANNON_1_NBA|pr": {
+  "close_line": 19.5,
+  "close_over": -102,
+  "close_under": -125,
+  "source": "pretip",
+  "q_close": 0.4721,
+  "clv": -0.0472,
+  "clv_ev": -0.0908,
+  "line_move": -1.0
+ },
+ "2026-12-01|TERRENCE_SHANNON_1_NBA|pts": {
+  "close_line": 14.5,
+  "close_over": -128,
+  "close_under": 100,
+  "source": "pretip",
+  "q_close": 0.4711,
+  "clv": -0.0387,
+  "clv_ev": -0.076,
+  "line_move": 0.0
  }
 }
