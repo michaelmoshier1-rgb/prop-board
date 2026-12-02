@@ -8,6 +8,8 @@ LOCK_DIR = os.path.join(C.DATA, "locks")
 CLOSE_DIR = os.path.join(C.DATA, "closes")
 GRADE_DIR = os.path.join(C.DATA, "grades")
 TRACK_DIR = os.path.join(C.DATA, "track")
+LIVE_DIR = os.path.join(C.DATA, "live")        # latest pre-tip price of each placed bet (Today's CLV chart)
+INTRA_DIR = os.path.join(C.DATA, "clv_intraday")
 
 
 def lock_path(date):
@@ -217,3 +219,50 @@ def grade_bets(date, bets, box_rows_by_game):
     if changed:
         save(path, grades)
     return grades
+
+
+def record_live(date, bets_list, props_by_key, now):
+    """Latest price for each placed bet from any fetch (scans, afternoon refreshes). Display only: never
+    changes a bet, its close or its grade."""
+    path = os.path.join(LIVE_DIR, f"{date}.json")
+    live = load(path, {})
+    for b in bets_list:
+        pr = props_by_key.get((b["sgo_player"], b["market"]))
+        if not pr or pr.get("line") is None:
+            continue
+        if pr.get("book") == b["book"] or pr.get("fair_line") is None:
+            rec = {"line": pr["line"], "over": pr.get("over"), "under": pr.get("under")}
+        else:
+            rec = {"line": pr["fair_line"], "over": pr.get("fair_over"), "under": pr.get("fair_under")}
+        rec["at"] = now.isoformat(timespec="minutes")
+        live[b["id"]] = rec
+    os.makedirs(LIVE_DIR, exist_ok=True)
+    save(path, live)
+
+
+def clv_intraday(date, now):
+    """Average no-vig CLV of the day's placed bets, one point per run: the pre-tip close once a game has one,
+    otherwise the latest fetched price. Saved in data/clv_intraday/<date>.json for the chart."""
+    lock = load(lock_path(date)) or {}
+    bl = lock.get("bets") or []
+    closes = load(os.path.join(CLOSE_DIR, f"{date}.json"), {})
+    live = load(os.path.join(LIVE_DIR, f"{date}.json"), {})
+    path = os.path.join(INTRA_DIR, f"{date}.json")
+    hist = load(path, [])
+    vals, n_close = [], 0
+    for b in bl:
+        if b["id"] in closes and closes[b["id"]].get("clv") is not None:
+            vals.append(closes[b["id"]])
+            n_close += 1
+        elif b["id"] in live:
+            c = compute_clv(b, dict(live[b["id"]], source="live"))
+            if c:
+                vals.append(c)
+    if vals:
+        pt = {"t": now.isoformat(timespec="minutes"), "avg": round(sum(v["clv"] for v in vals) / len(vals), 4),
+              "ev": round(sum(v["clv_ev"] for v in vals) / len(vals), 4), "n": len(vals), "final": n_close}
+        if not hist or hist[-1]["t"] != pt["t"]:
+            hist.append(pt)
+            os.makedirs(INTRA_DIR, exist_ok=True)
+            save(path, hist, compact=True)
+    return {"date": date, "points": hist}
