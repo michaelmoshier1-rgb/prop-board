@@ -103,6 +103,63 @@ def _graded_at(b):
     return (st + timedelta(hours=C.GAME_HOURS)).isoformat(timespec="minutes") if st else None
 
 
+def edge_confidence(bets):
+    """P(true long-term no-vig CLV > 0) from closed bets. Bets in the same game move together, so the
+    standard error is clustered by game (more honest than treating every prop as independent)."""
+    x = [b for b in bets if b.get("clv") is not None]
+    n = len(x)
+    if n < 2:
+        return None
+    m = sum(b["clv"] for b in x) / n
+    groups = {}
+    for b in x:
+        groups.setdefault((b["date"], str(b.get("game") or b.get("sgo_id"))), []).append(b["clv"] - m)
+    G = len(groups)
+    if G < 2:
+        return None
+    var = sum(sum(g) ** 2 for g in groups.values()) / n ** 2 * G / (G - 1)
+    if var <= 0:
+        return None
+    z = m / math.sqrt(var)
+    out = {"p": round(0.5 * (1 + math.erf(z / math.sqrt(2))), 4), "n": n, "games": G, "m": round(m, 4)}
+    ev = [b for b in x if b.get("clv_ev") is not None]
+    if len(ev) >= 2:   # expected ROI per 1u at the no-vig close, same game clustering for its uncertainty
+        r = sum(b["clv_ev"] for b in ev) / len(ev)
+        gr = {}
+        for b in ev:
+            gr.setdefault((b["date"], str(b.get("game") or b.get("sgo_id"))), []).append(b["clv_ev"] - r)
+        rv = sum(sum(g) ** 2 for g in gr.values()) / len(ev) ** 2 * len(gr) / max(len(gr) - 1, 1)
+        out.update(roi=round(r, 4), roi_se=round(math.sqrt(rv), 4))
+    return out
+
+
+def projection(bl, slate, days=30):
+    """Expected units over the next `days`: expected ROI (from no-vig CLV) x usual bets per day x 1u."""
+    pt = edge_confidence(bl)
+    recent = sorted({b["date"] for b in bl})[-7:]
+    if not pt or "roi" not in pt or not recent:
+        return None
+    bpd = sum(1 for b in bl if b["date"] in recent) / len(recent)
+    return {"roi": pt["roi"], "roi_se": pt["roi_se"], "bets_per_day": round(bpd, 1), "days": days, "unit": C.UNIT}
+
+
+def confidence_series(bl, now):
+    """One point per model run (only when it changes), backfilled by day the first time."""
+    path = os.path.join(C.DATA, "confidence.json")
+    hist = load(path, None)
+    if hist is None:
+        hist = []
+        for d in sorted({b["date"] for b in bl if b.get("clv") is not None}):
+            pt = edge_confidence([b for b in bl if b["date"] <= d])
+            if pt:
+                hist.append(dict(pt, t=f"{d}T23:59"))
+    pt = edge_confidence(bl)
+    if pt and (not hist or (hist[-1]["p"], hist[-1]["n"]) != (pt["p"], pt["n"])):
+        hist.append(dict(pt, t=now.isoformat(timespec="minutes")))
+    save(path, hist, compact=True)
+    return hist
+
+
 def build_results(slate):
     bl = collect_results()
     bl.sort(key=lambda b: (b["date"], b.get("start_et") or "", b["player"]))
@@ -160,6 +217,8 @@ def build(now, slate, espn_games, snapshot, rows, games, injuries, state, cal=No
         "calib_min": C.CALIB_MIN,
         "objects_30d": state.get("objects_30d"), "object_budget": C.OBJECT_BUDGET,
         "markets": [{"key": m[0], "label": m[1]} for m in C.MARKETS],
-        "games": games, "board": board, "results": dict(build_results(slate), clv_today=clv_intraday(slate, now)),
+        "games": games, "board": board, "results": dict(build_results(slate), clv_today=clv_intraday(slate, now),
+                                                    confidence=confidence_series(collect_results(), now),
+                                                    projection=projection(collect_results(), slate)),
     }
     save(os.path.join(C.DOCS, "data.json"), out, compact=True)
