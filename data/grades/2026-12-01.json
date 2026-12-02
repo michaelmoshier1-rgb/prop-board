@@ -280,5 +280,71 @@
   "actual": 9.0,
   "profit": -1.0,
   "graded_at": "2026-12-02T00:45-05:00"
+ },
+ "2026-12-01|BONES_HYLAND_1_NBA|pra": {
+  "result": "loss",
+  "actual": 29.0,
+  "profit": -1.0,
+  "graded_at": "2026-12-02T01:45-05:00"
+ },
+ "2026-12-01|BONES_HYLAND_1_NBA|pr": {
+  "result": "loss",
+  "actual": 21.0,
+  "profit": -1.0,
+  "graded_at": "2026-12-02T01:45-05:00"
+ },
+ "2026-12-01|BONES_HYLAND_1_NBA|pa": {
+  "result": "loss",
+  "actual": 24.0,
+  "profit": -1.0,
+  "graded_at": "2026-12-02T01:45-05:00"
+ },
+ "2026-12-01|BONES_HYLAND_1_NBA|ra": {
+  "result": "loss",
+  "actual": 13.0,
+  "profit": -1.0,
+  "graded_at": "2026-12-02T01:45-05:00"
+ },
+ "2026-12-01|JONATHAN_KUMINGA_1_NBA|ra": {
+  "result": "win",
+  "actual": 11.0,
+  "profit": 0.8929,
+  "graded_at": "2026-12-02T01:45-05:00"
+ },
+ "2026-12-01|BONES_HYLAND_1_NBA|pts": {
+  "result": "loss",
+  "actual": 16.0,
+  "profit": -1.0,
+  "graded_at": "2026-12-02T01:45-05:00"
+ },
+ "2026-12-01|TERRENCE_SHANNON_1_NBA|pra": {
+  "result": "win",
+  "actual": 20.0,
+  "profit": 0.8475,
+  "graded_at": "2026-12-02T01:45-05:00"
+ },
+ "2026-12-01|TERRENCE_SHANNON_1_NBA|pa": {
+  "result": "loss",
+  "actual": 19.0,
+  "profit": -1.0,
+  "graded_at": "2026-12-02T01:45-05:00"
+ },
+ "2026-12-01|BONES_HYLAND_1_NBA|ast": {
+  "result": "loss",
+  "actual": 8.0,
+  "profit": -1.0,
+  "graded_at": "2026-12-02T01:45-05:00"
+ },
+ "2026-12-01|TERRENCE_SHANNON_1_NBA|pr": {
+  "result": "win",
+  "actual": 18.0,
+  "profit": 0.9259,
+  "graded_at": "2026-12-02T01:45-05:00"
+ },
+ "2026-12-01|TERRENCE_SHANNON_1_NBA|pts": {
+  "result": "loss",
+  "actual": 17.0,
+  "profit": -1.0,
+  "graded_at": "2026-12-02T01:45-05:00"
  }
 }
