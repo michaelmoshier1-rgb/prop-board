@@ -128,7 +128,7 @@ tr.sph td{background:rgba(255,255,255,.04);font-weight:700;font-size:12px;letter
 tr.sph td .u{margin-left:10px;font-weight:700}
 td.edg{color:var(--gold);font-weight:600}td.cls{color:#3ff2d6}td.bet{font-weight:600;text-align:left}
 td.bet .tm{color:var(--muted);font-weight:500;margin-left:4px}
-th.lk,td.lk{text-align:left;padding-left:10px}td.lk{color:var(--muted)}
+th.lk,td.lk{text-align:left;padding-left:10px}td.lk{color:var(--muted)}th.wo,td.wo{text-align:left}td.wo{color:#ff4fd8;font-size:11px}
 th.bt{text-align:left;width:100%;padding-left:12px}td.bet{padding-left:12px}
 .foot{color:var(--muted);font-size:11px;text-align:center;margin-top:18px;line-height:1.6}
 </style>
@@ -467,16 +467,17 @@ function renderLog(m) {
     bs.forEach(b => { const g = groups[groups.length - 1]; if (g && g.k === b.market) g.bs.push(b); else groups.push({k: b.market, bs: [b]}); });
     const ds = sum(bs);
     h += `<details class="day" ${d.date === D.slate ? 'open' : ''}><summary><span>${dday(d.date)}</span><span class="${ds.g ? cls(ds.u) : ''}">${ds.txt}</span></summary><div class="scroll"><table>
-      <tr><th>Tip</th><th class="lk">Placed</th><th class="bt">Bet</th><th>Edge</th><th>Close</th><th>CLV</th><th>Actual</th><th>Result</th></tr>
-      ${groups.map(g => { const gs = sum(g.bs); return `<tr class="sph"><td colspan="8">${mlabel(g.k)}<span class="u ${gs.g ? cls(gs.u) : ''}">${gs.txt}</span></td></tr>` +
+      <tr><th>Tip</th><th class="lk">Placed</th><th class="bt">Bet</th><th class="wo">Worst OK</th><th>Edge</th><th>Close</th><th>CLV</th><th>Actual</th><th>Result</th></tr>
+      ${groups.map(g => { const gs = sum(g.bs); return `<tr class="sph"><td colspan="9">${mlabel(g.k)}<span class="u ${gs.g ? cls(gs.u) : ''}">${gs.txt}</span></td></tr>` +
         g.bs.map(b => { if (b.price_estimated) anyEst = true; return `<tr><td>${tm(b.start_et)}</td><td class="lk">${lockTxt(b)}</td>
           <td class="bet">${b.player} ${SIDE[b.side]} ${b.line} (${fmtOdds(b.price)}${b.price_estimated ? '*' : ''})<span class="tm">${b.team}${b.faded ? ' · fade' : ''}</span></td>
+          <td class="wo">${(b.worst_ok || []).length ? `${SIDE[b.side]} ${b.worst_ok[0].line} (${fmtOdds(b.worst_ok[0].odds)})` : '—'}</td>
           <td class="edg">${sgn(b.edge * 100, 1)}%</td><td class="cls">${closeTxt(b)}</td>
           <td class="${cls(b.clv)}">${b.clv == null ? '—' : sgn(b.clv * 100, 1) + '%'}</td><td>${b.actual ?? '—'}</td>
           <td><span class="res ${b.result}">${b.result.toUpperCase()}</span></td></tr>`; }).join(''); }).join('')}
       </table></div></details>`;
   }
-  h += `<div class="foot">Tip = game start. Placed = when the bet was placed (ET; a weekday is shown when it was placed the night before). Edge = edge on our side when placed ("fade" = old fade-mode bet). Close = the book's line and our side's price just before tip.${anyEst ? '<br>* Price estimated: these bets were flipped to the fade side after placing, so the other side\'s 9am price is estimated from the placed price and that day\'s book hold.' : ''}</div>`;
+  h += `<div class="foot">Tip = game start. Placed = when the bet was placed (ET; a weekday is shown when it was placed the night before). Worst OK = the worst price you can still take at the placed line and keep a ≥ ${pct(D.threshold, 0)} edge. That price or better is fine. Edge = edge on our side when placed ("fade" = old fade-mode bet). Close = the book's line and our side's price just before tip.${anyEst ? '<br>* Price estimated: these bets were flipped to the fade side after placing, so the other side\'s 9am price is estimated from the placed price and that day\'s book hold.' : ''}</div>`;
   m.innerHTML = h;
 }
 
