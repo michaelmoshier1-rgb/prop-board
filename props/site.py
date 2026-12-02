@@ -1,5 +1,6 @@
 """Writes docs/data.json for the static page."""
 import glob
+import math
 import os
 
 from . import config as C
@@ -7,6 +8,42 @@ from .bets import CLOSE_DIR, GRADE_DIR, LOCK_DIR, clv_intraday
 from datetime import timedelta
 
 from .util import load, save, to_et
+
+
+def _logit(p):
+    p = min(max(p, 1e-4), 1 - 1e-4)
+    return math.log(p / (1 - p))
+
+
+def _min_odds(be):
+    """Shortest American price whose break-even is <= be (anything at or better than it still clears the edge)."""
+    if be >= 0.5:
+        return math.ceil(-100 * be / (1 - be))
+    return math.ceil(100 * (1 - be) / be)
+
+
+def worst_ok(b):
+    """Worst line/price still worth taking: our side's win prob, moved to other lines with the model's ladder,
+    minus the edge cutoff = highest break-even we accept. Lines 0, 1 and 2 points worse than the placed line."""
+    lad, p = b.get("ladder") or {}, b.get("p_model")
+    if p is None or "0" not in lad or lad["0"] is None:
+        return []
+    sign = 1 if b["side"] == "over" else -1           # worse line: higher for overs, lower for unders
+    side_p = lambda q: q if b["side"] == "over" else 1 - q
+    out = []
+    for step in (0, 1, 2):
+        q = lad.get(str(step * sign) if step else "0")
+        if q is None:
+            continue
+        p_new = 1 / (1 + math.exp(-(_logit(p) + _logit(side_p(q)) - _logit(side_p(lad["0"])))))
+        be = p_new - C.EDGE_THRESHOLD
+        if be <= 0.01:
+            break
+        odds = max(_min_odds(be), C.MIN_ODDS)
+        if odds > C.MAX_ODDS:
+            break
+        out.append({"line": b["line"] + step * sign, "odds": odds})
+    return out
 
 
 def collect_results():
@@ -20,6 +57,7 @@ def collect_results():
         grades = load(os.path.join(GRADE_DIR, f"{date}.json"), {})
         for b in lock.get("bets", []):
             row = {k: v for k, v in b.items() if k != "ladder"}
+            row["worst_ok"] = worst_ok(b)
             row["locked_at"] = b.get("locked_at") or lock.get("locked_at")
             row["faded"] = bool(lock.get("fade"))   # bets from the old fade-mode days
             row.update(closes.get(b["id"], {}))
