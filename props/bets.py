@@ -236,6 +236,8 @@ def record_live(date, bets_list, props_by_key, now):
         else:
             rec = {"line": pr["fair_line"], "over": pr.get("fair_over"), "under": pr.get("fair_under")}
         rec["at"] = now.isoformat(timespec="minutes")
+        rec["hist"] = (live.get(b["id"]) or {}).get("hist", []) + [
+            {k: rec[k] for k in ("line", "over", "under", "at")}]   # every pull, for the early/late CLV split
         live[b["id"]] = rec
     os.makedirs(LIVE_DIR, exist_ok=True)
     save(path, live)
