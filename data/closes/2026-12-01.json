@@ -208,5 +208,195 @@
   "clv": -0.0192,
   "clv_ev": -0.037,
   "line_move": 0.0
+ },
+ "2026-12-01|REED_SHEPPARD_1_NBA|pra": {
+  "close_line": 15.5,
+  "close_over": -113,
+  "close_under": -113,
+  "source": "pretip",
+  "q_close": 0.5897,
+  "clv": 0.0484,
+  "clv_ev": 0.0894,
+  "line_move": 2.0
+ },
+ "2026-12-01|REED_SHEPPARD_1_NBA|pa": {
+  "close_line": 13.5,
+  "close_over": -104,
+  "close_under": -128,
+  "source": "pretip",
+  "q_close": 0.571,
+  "clv": 0.0564,
+  "clv_ev": 0.1096,
+  "line_move": 1.0
+ },
+ "2026-12-01|REED_SHEPPARD_1_NBA|ra": {
+  "close_line": 5.5,
+  "close_over": 122,
+  "close_under": -156,
+  "source": "pretip",
+  "q_close": 0.575,
+  "clv": 0.0895,
+  "clv_ev": 0.1845,
+  "line_move": 0.0
+ },
+ "2026-12-01|REED_SHEPPARD_1_NBA|pr": {
+  "close_line": 12.5,
+  "close_over": -113,
+  "close_under": -113,
+  "source": "pretip",
+  "q_close": 0.5541,
+  "clv": 0.0395,
+  "clv_ev": 0.0768,
+  "line_move": 1.0
+ },
+ "2026-12-01|REED_SHEPPARD_1_NBA|ast": {
+  "close_line": 2.5,
+  "close_over": -136,
+  "close_under": 106,
+  "source": "pretip",
+  "q_close": 0.6363,
+  "clv": 0.0565,
+  "clv_ev": 0.0974,
+  "line_move": 1.0
+ },
+ "2026-12-01|REED_SHEPPARD_1_NBA|pts": {
+  "close_line": 10.5,
+  "close_over": -108,
+  "close_under": -118,
+  "source": "pretip",
+  "q_close": 0.5668,
+  "clv": 0.0112,
+  "clv_ev": 0.0202,
+  "line_move": 1.0
+ },
+ "2026-12-01|KEVIN_DURANT_1_NBA|pra": {
+  "close_line": 29.5,
+  "close_over": -125,
+  "close_under": -102,
+  "source": "pretip",
+  "q_close": 0.5167,
+  "clv": 0.0069,
+  "clv_ev": 0.0136,
+  "line_move": 1.0
+ },
+ "2026-12-01|AMEN_THOMPSON_1_NBA|ra": {
+  "close_line": 11.5,
+  "close_over": 100,
+  "close_under": -128,
+  "source": "pretip",
+  "q_close": 0.5289,
+  "clv": -0.0266,
+  "clv_ev": -0.0479,
+  "line_move": 0.0
+ },
+ "2026-12-01|REED_SHEPPARD_1_NBA|fg3m": {
+  "close_line": 2.5,
+  "close_over": 108,
+  "close_under": -138,
+  "source": "pretip",
+  "q_close": 0.5467,
+  "clv": -0.0366,
+  "clv_ev": -0.0628,
+  "line_move": 0.0
+ },
+ "2026-12-01|TARI_EASON_1_NBA|pr": {
+  "close_line": 14.5,
+  "close_over": -106,
+  "close_under": -120,
+  "source": "pretip",
+  "q_close": 0.641,
+  "clv": 0.0914,
+  "clv_ev": 0.1664,
+  "line_move": 2.0
+ },
+ "2026-12-01|KEVIN_DURANT_1_NBA|pa": {
+  "close_line": 24.5,
+  "close_over": -125,
+  "close_under": -106,
+  "source": "pretip",
+  "q_close": 0.5283,
+  "clv": 0.0,
+  "clv_ev": 0.0001,
+  "line_move": 1.0
+ },
+ "2026-12-01|TARI_EASON_1_NBA|pts": {
+  "close_line": 9.5,
+  "close_over": 100,
+  "close_under": -128,
+  "source": "pretip",
+  "q_close": 0.6033,
+  "clv": 0.0706,
+  "clv_ev": 0.1326,
+  "line_move": 1.0
+ },
+ "2026-12-01|KEVIN_DURANT_1_NBA|pts": {
+  "close_line": 21.5,
+  "close_over": -102,
+  "close_under": -125,
+  "source": "pretip",
+  "q_close": 0.5239,
+  "clv": 0.0046,
+  "clv_ev": 0.0089,
+  "line_move": 0.0
+ },
+ "2026-12-01|KEVIN_DURANT_1_NBA|pr": {
+  "close_line": 26.5,
+  "close_over": -108,
+  "close_under": -118,
+  "source": "pretip",
+  "q_close": 0.552,
+  "clv": -0.0094,
+  "clv_ev": -0.0168,
+  "line_move": 1.0
+ },
+ "2026-12-01|ALPEREN_SENGUN_1_NBA|ra": {
+  "close_line": 15.5,
+  "close_over": -104,
+  "close_under": -122,
+  "source": "pretip",
+  "q_close": 0.5188,
+  "clv": -0.0005,
+  "clv_ev": -0.0009,
+  "line_move": 0.0
+ },
+ "2026-12-01|AMEN_THOMPSON_1_NBA|ast": {
+  "close_line": 4.5,
+  "close_over": 126,
+  "close_under": -162,
+  "source": "pretip",
+  "q_close": 0.5829,
+  "clv": -0.0203,
+  "clv_ev": -0.0336,
+  "line_move": 0.0
+ },
+ "2026-12-01|AMEN_THOMPSON_1_NBA|pra": {
+  "close_line": 27.5,
+  "close_over": -115,
+  "close_under": -111,
+  "source": "pretip",
+  "q_close": 0.5377,
+  "clv": -0.0178,
+  "clv_ev": -0.0321,
+  "line_move": 1.0
+ },
+ "2026-12-01|AMEN_THOMPSON_1_NBA|pa": {
+  "close_line": 20.5,
+  "close_over": -114,
+  "close_under": -114,
+  "source": "pretip",
+  "q_close": 0.5,
+  "clv": -0.0098,
+  "clv_ev": -0.0192,
+  "line_move": 0.0
+ },
+ "2026-12-01|REED_SHEPPARD_1_NBA|reb": {
+  "close_line": 2.5,
+  "close_over": 134,
+  "close_under": -172,
+  "source": "pretip",
+  "q_close": 0.5967,
+  "clv": 0.0205,
+  "clv_ev": 0.0355,
+  "line_move": 0.0
  }
 }
