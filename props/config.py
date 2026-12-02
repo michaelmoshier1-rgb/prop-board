@@ -16,7 +16,8 @@ USE_SGO_FINAL_CLOSE = True    # one post-game fetch per game for the book's offi
 NIGHT_SCAN_HOUR = 23          # 11pm ET: scan tomorrow's slate (props FanDuel has already posted)
 DAY_SCAN_HOURS = [8, 11]      # 8am and 11am ET: scan today's slate again for props posted since
 REFRESH_HOURS = [13, 15, 17]   # 1, 3, 5pm ET: re-price today's placed bets for the Today's CLV chart (no new bets)
-CLOSE_WINDOW_MIN = 25         # take the closing-line snapshot in the 25 min before tip
+CLOSE_WINDOW_MIN = 12         # closing-line snapshot ~10 min before tip (window covers every 15-min run; catches lineup news)
+EARLY_CUTOFF_HOUR = 17        # CLV timing split: placed -> last price before 5pm = early, after that -> close = late
 SLATE_ROLLOVER_HOUR = 6       # before 6am ET the board still shows last night's slate
 
 # ---- Betting rules ----
