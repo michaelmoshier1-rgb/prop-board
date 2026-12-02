@@ -4,7 +4,7 @@ import math
 import os
 
 from . import config as C
-from .bets import CLOSE_DIR, GRADE_DIR, LOCK_DIR, clv_intraday
+from .bets import CLOSE_DIR, GRADE_DIR, LIVE_DIR, LOCK_DIR, clv_intraday, compute_clv
 from datetime import timedelta
 
 from .util import load, save, to_et
@@ -55,12 +55,19 @@ def collect_results():
             continue
         closes = load(os.path.join(CLOSE_DIR, f"{date}.json"), {})
         grades = load(os.path.join(GRADE_DIR, f"{date}.json"), {})
+        live = load(os.path.join(LIVE_DIR, f"{date}.json"), {})
         for b in lock.get("bets", []):
             row = {k: v for k, v in b.items() if k != "ladder"}
             row["worst_ok"] = worst_ok(b)
             row["locked_at"] = b.get("locked_at") or lock.get("locked_at")
             row["faded"] = bool(lock.get("fade"))   # bets from the old fade-mode days
             row.update(closes.get(b["id"], {}))
+            lv = live.get(b["id"])
+            if lv and b["id"] not in closes:   # display only, kept apart from the official close/CLV
+                c = compute_clv(b, dict(lv, source="live"))
+                if c:
+                    row["live"] = {"line": c["close_line"], "over": c["close_over"], "under": c["close_under"],
+                                   "clv": c["clv"], "at": lv.get("at")}
             row.update(grades.get(b["id"], {}))
             row["result"] = grades.get(b["id"], {}).get("result", "pending")
             all_bets.append(row)
