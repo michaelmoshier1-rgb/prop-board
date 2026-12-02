@@ -47,6 +47,7 @@ def lock_new(date, rows, now_et, scan):
     from .util import to_et
     lpath, tpath = lock_path(date), track_path(date)
     lock = load(lpath) or {"date": date, "model_version": C.MODEL_VERSION, "edge_threshold": C.EDGE_THRESHOLD,
+                           "rules": C.RULES_VERSION,
                            "bets": [], "scans": []}
     track = load(tpath, {})
     have = {(b["sgo_player"], b["market"]) for b in lock["bets"]}
@@ -266,3 +267,40 @@ def clv_intraday(date, now):
             os.makedirs(INTRA_DIR, exist_ok=True)
             save(path, hist, compact=True)
     return {"date": date, "points": hist}
+
+
+def rescore_locks(weights):
+    """When the bet rules change (RULES_VERSION), re-score every placed bet once with the new trust weight,
+    edge cutoff (overs +1%) and price limits, using the prices it was placed at. Bets that no longer qualify
+    move to the lock's "dropped" list (kept for the record, left out of results). Returns the dates changed."""
+    import glob as _g
+    import math as _m
+    lg = lambda p: _m.log(min(max(p, 1e-4), 1 - 1e-4) / (1 - min(max(p, 1e-4), 1 - 1e-4)))
+    il = lambda x: 1 / (1 + _m.exp(-x))
+    changed = []
+    for path in sorted(_g.glob(os.path.join(LOCK_DIR, "*.json"))):
+        lock = load(path) or {}
+        date = lock.get("date")
+        if not date or date < C.RESULTS_SINCE or lock.get("rules", 1) >= C.RULES_VERSION:
+            continue
+        track = load(track_path(date), {})
+        keep, dropped = [], lock.get("dropped", [])
+        for b in lock.get("bets", []):
+            t = track.get(f"{b['sgo_player']}|{b['market']}")
+            if not t or t.get("p_model") is None or t.get("q_open") is None:
+                keep.append(b)          # nothing to re-score against: leave it as placed
+                continue
+            w = weights.get(b["market"], C.MODEL_WEIGHT)
+            p_over = il(w * lg(t["p_model"]) + (1 - w) * lg(t["q_open"]))
+            p = p_over if b["side"] == "over" else 1 - p_over
+            edge = p - am_to_prob(b["price"])
+            if not (C.MIN_ODDS <= b["price"] <= C.MAX_ODDS) or edge < C.edge_needed(b["side"]):
+                dropped.append(dict(b, dropped_reason="rules v%d" % C.RULES_VERSION))
+                continue
+            b.update(p_model=round(p, 4), edge=round(edge, 4), w_model=w,
+                     ev=round(p * (am_to_dec(b["price"]) - 1) - (1 - p), 4), rescored=C.RULES_VERSION)
+            keep.append(b)
+        lock.update(bets=keep, dropped=dropped, rules=C.RULES_VERSION, edge_threshold=C.EDGE_THRESHOLD)
+        save(path, lock)
+        changed.append(date)
+    return changed
