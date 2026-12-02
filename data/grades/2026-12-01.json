@@ -1,0 +1,92 @@
+{
+ "2026-12-01|KRIS_MURRAY_1_NBA|pr": {
+  "result": "loss",
+  "actual": 14.0,
+  "profit": -1.0,
+  "graded_at": "2026-12-01T21:30-05:00"
+ },
+ "2026-12-01|KRIS_MURRAY_1_NBA|reb": {
+  "result": "loss",
+  "actual": 7.0,
+  "profit": -1.0,
+  "graded_at": "2026-12-01T21:30-05:00"
+ },
+ "2026-12-01|MELEEK_THOMAS_1_NBA|pts": {
+  "result": "win",
+  "actual": 11.0,
+  "profit": 0.8929,
+  "graded_at": "2026-12-01T21:30-05:00"
+ },
+ "2026-12-01|KENTAVIOUS_CALDWELLPOPE_1_NBA|pts": {
+  "result": "win",
+  "actual": 8.0,
+  "profit": 0.7692,
+  "graded_at": "2026-12-01T21:30-05:00"
+ },
+ "2026-12-01|KRIS_MURRAY_1_NBA|pts": {
+  "result": "loss",
+  "actual": 7.0,
+  "profit": -1.0,
+  "graded_at": "2026-12-01T21:30-05:00"
+ },
+ "2026-12-01|ANDREW_NEMBHARD_1_NBA|ra": {
+  "result": "loss",
+  "actual": 7.0,
+  "profit": -1.0,
+  "graded_at": "2026-12-01T21:30-05:00"
+ },
+ "2026-12-01|IVICA_ZUBAC_1_NBA|pr": {
+  "result": "win",
+  "actual": 16.0,
+  "profit": 0.9259,
+  "graded_at": "2026-12-01T21:30-05:00"
+ },
+ "2026-12-01|IVICA_ZUBAC_1_NBA|pra": {
+  "result": "win",
+  "actual": 17.0,
+  "profit": 0.9434,
+  "graded_at": "2026-12-01T21:30-05:00"
+ },
+ "2026-12-01|ANDREW_NEMBHARD_1_NBA|ast": {
+  "result": "loss",
+  "actual": 5.0,
+  "profit": -1.0,
+  "graded_at": "2026-12-01T21:30-05:00"
+ },
+ "2026-12-01|TYRESE_MAXEY_1_NBA|ast": {
+  "result": "loss",
+  "actual": 4.0,
+  "profit": -1.0,
+  "graded_at": "2026-12-01T21:30-05:00"
+ },
+ "2026-12-01|IVICA_ZUBAC_1_NBA|pts": {
+  "result": "win",
+  "actual": 5.0,
+  "profit": 0.7353,
+  "graded_at": "2026-12-01T21:30-05:00"
+ },
+ "2026-12-01|LEBRON_JAMES_1_NBA|pts": {
+  "result": "win",
+  "actual": 20.0,
+  "profit": 1.0,
+  "graded_at": "2026-12-01T21:30-05:00"
+ },
+ "2026-12-01|ANDREW_NEMBHARD_1_NBA|pa": {
+  "result": "loss",
+  "actual": 10.0,
+  "profit": -1.0,
+  "graded_at": "2026-12-01T21:30-05:00"
+ },
+ "2026-12-01|VJ_EDGECOMBE_1_NBA|pa": {
+  "result": "win",
+  "actual": 18.0,
+  "profit": 0.7692,
+  "graded_at": "2026-12-01T21:30-05:00"
+ },
+ "2026-12-01|IVICA_ZUBAC_1_NBA|pa": {
+  "result": "win",
+  "actual": 6.0,
+  "profit": 1.0,
+  "graded_at": "2026-12-01T21:30-05:00"
+ }
+}
