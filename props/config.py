@@ -15,6 +15,7 @@ USE_SGO_FINAL_CLOSE = True    # one post-game fetch per game for the book's offi
 # Props lock at the OPENER: each prop is frozen (bet or no bet) the first time a scan sees it posted.
 NIGHT_SCAN_HOUR = 23          # 11pm ET: scan tomorrow's slate (props FanDuel has already posted)
 DAY_SCAN_HOURS = [8, 11]      # 8am and 11am ET: scan today's slate again for props posted since
+REFRESH_HOURS = [13, 15, 17]   # 1, 3, 5pm ET: re-price today's placed bets for the Today's CLV chart (no new bets)
 CLOSE_WINDOW_MIN = 25         # take the closing-line snapshot in the 25 min before tip
 SLATE_ROLLOVER_HOUR = 6       # before 6am ET the board still shows last night's slate
 
