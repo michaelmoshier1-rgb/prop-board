@@ -148,5 +148,35 @@
   "clv": 0.012,
   "clv_ev": 0.024,
   "line_move": 0.0
+ },
+ "2026-12-01|KINGSTON_FLEMINGS_1_NBA|ra": {
+  "close_line": 7.5,
+  "close_over": -104,
+  "close_under": -122,
+  "source": "pretip",
+  "q_close": 0.5188,
+  "clv": 0.0515,
+  "clv_ev": 0.1101,
+  "line_move": 0.0
+ },
+ "2026-12-01|KINGSTON_FLEMINGS_1_NBA|pra": {
+  "close_line": 16.5,
+  "close_over": -120,
+  "close_under": -106,
+  "source": "pretip",
+  "q_close": 0.4854,
+  "clv": -0.0146,
+  "clv_ev": -0.0291,
+  "line_move": 0.0
+ },
+ "2026-12-01|BAM_ADEBAYO_1_NBA|pa": {
+  "close_line": 23.5,
+  "close_over": -118,
+  "close_under": -112,
+  "source": "pretip",
+  "q_close": 0.5904,
+  "clv": 0.0577,
+  "clv_ev": 0.1084,
+  "line_move": 2.0
  }
 }
