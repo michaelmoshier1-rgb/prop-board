@@ -126,7 +126,7 @@ def price_rows(model, espn_games, snapshot, injuries, date, weights=None):
             "push": round(it["push"], 3),
             "side": best["side"], "price": best["price"], "edge": round(best["edge"], 4),
             "ev": round(best["ev"], 4), "p_side": round(best["p"], 4),
-            "gold": bool(best["edge"] >= C.EDGE_THRESHOLD and in_range),
+            "gold": bool(best["edge"] >= C.edge_needed(best["side"]) and in_range),
             "ladder": ladder, "new_out": p["context"]["new_out"],
         })
     rows.sort(key=lambda r: -r["edge"])
