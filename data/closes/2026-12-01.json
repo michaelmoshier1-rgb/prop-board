@@ -178,5 +178,35 @@
   "clv": 0.0577,
   "clv_ev": 0.1084,
   "line_move": 2.0
+ },
+ "2026-12-01|BUDDY_HIELD_1_NBA|fg3m": {
+  "close_line": 2.5,
+  "close_over": -162,
+  "close_under": 126,
+  "source": "pretip",
+  "q_close": 0.4171,
+  "clv": -0.0293,
+  "clv_ev": -0.0657,
+  "line_move": 0.0
+ },
+ "2026-12-01|OG_ANUNOBY_1_NBA|stl": {
+  "close_line": 1.5,
+  "close_over": 128,
+  "close_under": -172,
+  "source": "pretip",
+  "q_close": 0.4095,
+  "clv": 0.0127,
+  "clv_ev": 0.032,
+  "line_move": 0.0
+ },
+ "2026-12-01|BUDDY_HIELD_1_NBA|pra": {
+  "close_line": 19.5,
+  "close_over": -113,
+  "close_under": -113,
+  "source": "pretip",
+  "q_close": 0.5,
+  "clv": -0.0192,
+  "clv_ev": -0.037,
+  "line_move": 0.0
  }
 }
