@@ -2,11 +2,14 @@
 import os
 
 from . import config as C
-from .util import am_to_dec, am_to_prob, devig, load, norm_name, save
+from .util import am_to_dec, am_to_prob, devig, load, norm_name, now_et, save
 
 LOCK_DIR = os.path.join(C.DATA, "locks")
 CLOSE_DIR = os.path.join(C.DATA, "closes")
 GRADE_DIR = os.path.join(C.DATA, "grades")
+TRACK_DIR = os.path.join(C.DATA, "track")
+LIVE_DIR = os.path.join(C.DATA, "live")        # latest pre-tip price of each placed bet (Today's CLV chart)
+INTRA_DIR = os.path.join(C.DATA, "clv_intraday")
 
 
 def lock_path(date):
@@ -33,46 +36,76 @@ def archive_stale_lock(date, now_et):
     return True
 
 
-def select_plays(rows, now_et):
+def track_path(date):
+    return os.path.join(TRACK_DIR, f"{date}.json")
+
+
+def lock_new(date, rows, now_et, scan):
+    """Opener locks. Every prop not seen before is frozen now: tracked (for market agreement) and,
+    if gold, bet on the model's side. Nothing already locked or tracked is ever changed.
+    Returns the number of new bets."""
     from .util import to_et
-    picks, per_player = [], {}
-    for r in sorted(rows, key=lambda r: -r["edge"]):
-        if not r["gold"]:
-            continue
-        if C.SKIP_GTD and r["status"] == "gtd":
+    lpath, tpath = lock_path(date), track_path(date)
+    lock = load(lpath) or {"date": date, "model_version": C.MODEL_VERSION, "edge_threshold": C.EDGE_THRESHOLD,
+                           "bets": [], "scans": []}
+    track = load(tpath, {})
+    have = {(b["sgo_player"], b["market"]) for b in lock["bets"]}
+    new_bets = 0
+    for r in rows:
+        key = f"{r['sgo_player']}|{r['market']}"
+        if key in track:
             continue
         st = to_et(r["start_et"])
         if r["game_state"] != "pre" or (st and st <= now_et):
             continue
-        n = per_player.get(r["sgo_player"], 0)
-        if n >= C.MAX_PLAYS_PER_PLAYER:
+        track[key] = {"market": r["market"], "sgo_id": r["sgo_id"], "game": r["game"], "start_et": r["start_et"],
+                      "player": r["player"], "line": r["line"], "over": r["over"], "under": r["under"],
+                      "q_open": r["p_over_mkt"], "p_model": r["p_over_model"], "p_blend": r["p_over"],
+                      "w_model": r.get("w_model"), "ladder": r["ladder"], "scan": scan,
+                      "at": now_et.isoformat(timespec="minutes")}
+        if not r["gold"] or (C.SKIP_GTD and r["status"] == "gtd") or (r["sgo_player"], r["market"]) in have:
             continue
-        per_player[r["sgo_player"]] = n + 1
-        picks.append(r)
-    return picks
-
-
-def write_locks(date, rows, now_et):
-    """Write-once. Returns the bets (existing file wins)."""
-    path = lock_path(date)
-    existing = load(path)
-    if existing is not None:
-        return existing["bets"]
-    bets = []
-    for r in select_plays(rows, now_et):
-        bets.append({
+        lock["bets"].append({
             "id": f"{date}|{r['sgo_player']}|{r['market']}",
             "date": date, "game": r["game"], "sgo_id": r["sgo_id"], "start_et": r["start_et"],
             "sgo_player": r["sgo_player"], "player": r["player"], "team": r["team"], "opp": r["opp"],
             "market": r["market"], "side": r["side"], "line": r["line"], "price": r["price"],
             "book": r["book"], "p_model": r["p_side"], "edge": r["edge"], "ev": r["ev"],
             "proj": r["proj"], "fair_line": r["fair_line"], "ladder": r["ladder"],
+            "w_model": r.get("w_model"), "scan": scan, "locked_at": now_et.isoformat(),
             "units": C.UNIT,
         })
-    save(path, {"date": date, "locked_at": now_et.isoformat(), "edge_threshold": C.EDGE_THRESHOLD,
-                "model_version": C.MODEL_VERSION,
-                "bets": bets})
-    return bets
+        new_bets += 1
+    lock["scans"].append({"scan": scan, "at": now_et.isoformat(timespec="minutes")})
+    lock["locked_at"] = now_et.isoformat()
+    save(lpath, lock)
+    save(tpath, track, compact=True)
+    return new_bets
+
+
+def record_track_closes(date, props_by_key):
+    """Closing market for every tracked prop (from the pre-tip fetch), converted to the opening line."""
+    tpath = track_path(date)
+    track = load(tpath, {})
+    changed = False
+    for key, t in track.items():
+        if t.get("q_close") is not None:
+            continue
+        sp, mk = key.rsplit("|", 1)
+        pr = props_by_key.get((sp, mk))
+        if not pr or pr.get("line") is None or pr.get("over") is None or pr.get("under") is None:
+            continue
+        q, _ = devig(am_to_prob(pr["over"]), am_to_prob(pr["under"]))
+        d = pr["line"] - t["line"]
+        if d != 0:
+            p0, p1 = _ladder_over(t["ladder"], 0), _ladder_over(t["ladder"], d)
+            if p0 is not None and p1 is not None:
+                q = q + (p0 - p1)
+        t["q_close"] = round(min(max(q, 0.01), 0.99), 4)
+        t["close_line"] = pr["line"]
+        changed = True
+    if changed:
+        save(tpath, track, compact=True)
 
 
 def _ladder_over(ladder, d):
@@ -180,8 +213,56 @@ def grade_bets(date, bets, box_rows_by_game):
                 res = "loss"
             profit = {"win": round(b["units"] * (am_to_dec(b["price"]) - 1), 4), "loss": -b["units"],
                       "push": 0.0}[res]
-            grades[b["id"]] = {"result": res, "actual": actual, "profit": profit}
+            grades[b["id"]] = {"result": res, "actual": actual, "profit": profit,
+                               "graded_at": now_et().isoformat(timespec="minutes")}
         changed = True
     if changed:
         save(path, grades)
     return grades
+
+
+def record_live(date, bets_list, props_by_key, now):
+    """Latest price for each placed bet from any fetch (scans, afternoon refreshes). Display only: never
+    changes a bet, its close or its grade."""
+    path = os.path.join(LIVE_DIR, f"{date}.json")
+    live = load(path, {})
+    for b in bets_list:
+        pr = props_by_key.get((b["sgo_player"], b["market"]))
+        if not pr or pr.get("line") is None:
+            continue
+        if pr.get("book") == b["book"] or pr.get("fair_line") is None:
+            rec = {"line": pr["line"], "over": pr.get("over"), "under": pr.get("under")}
+        else:
+            rec = {"line": pr["fair_line"], "over": pr.get("fair_over"), "under": pr.get("fair_under")}
+        rec["at"] = now.isoformat(timespec="minutes")
+        live[b["id"]] = rec
+    os.makedirs(LIVE_DIR, exist_ok=True)
+    save(path, live)
+
+
+def clv_intraday(date, now):
+    """Average no-vig CLV of the day's placed bets, one point per run: the pre-tip close once a game has one,
+    otherwise the latest fetched price. Saved in data/clv_intraday/<date>.json for the chart."""
+    lock = load(lock_path(date)) or {}
+    bl = lock.get("bets") or []
+    closes = load(os.path.join(CLOSE_DIR, f"{date}.json"), {})
+    live = load(os.path.join(LIVE_DIR, f"{date}.json"), {})
+    path = os.path.join(INTRA_DIR, f"{date}.json")
+    hist = load(path, [])
+    vals, n_close = [], 0
+    for b in bl:
+        if b["id"] in closes and closes[b["id"]].get("clv") is not None:
+            vals.append(closes[b["id"]])
+            n_close += 1
+        elif b["id"] in live:
+            c = compute_clv(b, dict(live[b["id"]], source="live"))
+            if c:
+                vals.append(c)
+    if vals:
+        pt = {"t": now.isoformat(timespec="minutes"), "avg": round(sum(v["clv"] for v in vals) / len(vals), 4),
+              "ev": round(sum(v["clv_ev"] for v in vals) / len(vals), 4), "n": len(vals), "final": n_close}
+        if not hist or hist[-1]["t"] != pt["t"]:
+            hist.append(pt)
+            os.makedirs(INTRA_DIR, exist_ok=True)
+            save(path, hist, compact=True)
+    return {"date": date, "points": hist}
