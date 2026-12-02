@@ -36,7 +36,7 @@ def worst_ok(b):
         if q is None:
             continue
         p_new = 1 / (1 + math.exp(-(_logit(p) + _logit(side_p(q)) - _logit(side_p(lad["0"])))))
-        be = p_new - C.EDGE_THRESHOLD
+        be = p_new - C.edge_needed(b["side"])
         if be <= 0.01:
             break
         odds = max(_min_odds(be), C.MIN_ODDS)
@@ -103,6 +103,9 @@ def _graded_at(b):
     return (st + timedelta(hours=C.GAME_HOURS)).isoformat(timespec="minutes") if st else None
 
 
+MIN_CONF_GAMES = 15
+
+
 def edge_confidence(bets):
     """P(true long-term no-vig CLV > 0) from closed bets. Bets in the same game move together, so the
     standard error is clustered by game (more honest than treating every prop as independent)."""
@@ -115,7 +118,7 @@ def edge_confidence(bets):
     for b in x:
         groups.setdefault((b["date"], str(b.get("game") or b.get("sgo_id"))), []).append(b["clv"] - m)
     G = len(groups)
-    if G < 2:
+    if G < MIN_CONF_GAMES:   # with only a handful of games the error estimate itself is unreliable
         return None
     var = sum(sum(g) ** 2 for g in groups.values()) / n ** 2 * G / (G - 1)
     if var <= 0:
@@ -210,7 +213,7 @@ def build(now, slate, espn_games, snapshot, rows, games, injuries, state, cal=No
         "updated": now.isoformat(), "slate": slate,
         "lines_as_of": (snapshot or {}).get("fetched_at"),
         "locked_at": lock.get("locked_at") if lock else None,
-        "scan_hours": {"night": C.NIGHT_SCAN_HOUR, "day": C.DAY_SCAN_HOURS}, "threshold": C.EDGE_THRESHOLD,
+        "scan_hours": {"night": C.NIGHT_SCAN_HOUR, "day": C.DAY_SCAN_HOURS}, "threshold": C.EDGE_THRESHOLD, "over_extra": C.OVER_EXTRA_EDGE, "min_odds": C.MIN_ODDS,
         "calib": [{"key": m[0], "label": m[1], **((cal or {}).get(m[0]) or {}),
                    "w": (W or {}).get(m[0], (C.MODEL_WEIGHT, "default"))[0],
                    "w_src": (W or {}).get(m[0], (C.MODEL_WEIGHT, "default"))[1]} for m in C.MARKETS],
