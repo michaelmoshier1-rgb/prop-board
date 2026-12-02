@@ -66,6 +66,7 @@ main{padding:12px 12px 0;max-width:900px;margin:0 auto}
 .kpi .v{font-size:22px;font-weight:700;margin-top:4px;letter-spacing:-.4px}
 .kpi .s{color:var(--muted);font-size:11.5px;margin-top:2px}
 .up{color:var(--green)}.down{color:var(--red)}
+.ag-gold{color:var(--gold)}.ag-green{color:var(--green)}.ag-red{color:var(--red)}.ag-early{color:var(--muted)}.aglegend{color:var(--muted);font-size:11px;margin-top:8px;line-height:1.5}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px;position:relative}
 .panel h3{font-size:14px;font-weight:650;margin-bottom:2px}
 .ctv{float:right;text-align:right;line-height:1.2}.ctv .ev{display:block;font-size:9.5px;font-weight:600;margin-top:2px;opacity:.9}
@@ -147,6 +148,9 @@ const pct = (x, d=1) => x == null ? '—' : (x * 100).toFixed(d) + '%';
 const sgn = (x, d=2) => x == null ? '—' : (x > 0 ? '+' : '') + Number(x).toFixed(d);
 const tm = iso => iso ? new Date(iso).toLocaleTimeString([], {hour:'numeric', minute:'2-digit'}) : '';
 const SIDE = {over:'O', under:'U'};
+// Market agreement targets: [on track, goal]. 50% toward model / 0% gap closed = no better than the opener.
+const AG = {toward: [0.55, 0.65], gap: [0.08, 0.15], minMoved: 20};
+const agTone = (c, v, t) => (v = v == null ? v : Math.round(v * 100) / 100, v == null) ? '' : (c.moved || 0) < AG.minMoved ? 'ag-early' : v >= t[1] && (c.n || 0) >= (D.calib_min || 300) ? 'ag-gold' : v >= t[0] ? 'ag-green' : 'ag-red';
 const etDay = iso => new Date(iso).toLocaleDateString('en-CA', {timeZone:'America/New_York'});
 const lockTxt = b => {
   if (!b.locked_at) return '—';
@@ -347,10 +351,11 @@ function renderResults(m) {
     <div class="sub">Every prop is tracked from the opener we saw to its pre-tip price. "Gap closed" = how far the market moved toward the model's view (in probability terms). Above zero means the model sees something the opener missed. After ${D.calib_min} closed props, each prop type's trust uses this number (✓).</div>
     <div class="scroll"><table><tr><th style="text-align:left">Prop</th><th>Props</th><th>Toward model</th><th>Gap closed</th><th>Trust</th></tr>
     ${(D.calib || []).map(c => `<tr><td style="text-align:left">${c.label}</td><td>${c.n || 0}</td>
-      <td class="${c.toward == null ? '' : c.toward >= .5 ? 'up' : 'down'}">${c.toward == null ? '—' : pct(c.toward, 0) + ' of ' + c.moved}</td>
-      <td class="${c.slope == null ? '' : cls(c.slope)}">${c.slope == null ? '—' : pct(c.slope, 0)}</td>
+      <td class="${agTone(c, c.toward, AG.toward)}">${c.toward == null ? '—' : pct(c.toward, 0) + ' of ' + c.moved}</td>
+      <td class="${agTone(c, c.slope, AG.gap)}">${c.slope == null ? '—' : pct(c.slope, 0)}</td>
       <td>${pct(c.w, 0)}${c.w_src === 'measured' ? ' ✓' : ''}</td></tr>`).join('')}
-    </table></div></div>`;
+    </table></div>
+    <div class="aglegend"><span class="ag-gold">Gold</span> proven edge: toward model ≥ ${pct(AG.toward[1], 0)} / gap closed ≥ ${pct(AG.gap[1], 0)} with ${D.calib_min}+ closed props · <span class="ag-green">Green</span> trending toward an edge: ≥ ${pct(AG.toward[0], 0)} / ≥ ${pct(AG.gap[0], 0)}, or at goal without enough props yet · <span class="ag-red">Red</span> below that · <span class="ag-early">Gray</span> fewer than ${AG.minMoved} line moves, too early to judge</div></div>`;
   html += `<div class="panel"><h3>Daily P&L</h3>`;
   if (!R.days.length) html += `<div style="color:var(--muted);font-size:12.5px;padding:8px 0">No bets yet. Bets are placed at the opener (${SCAN_TXT()}).</div>`;
   for (const d of R.days) {
