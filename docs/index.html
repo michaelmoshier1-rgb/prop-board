@@ -261,7 +261,7 @@ function renderGame(m, g) {
     }
   }
   html += `<div class="foot">Tap a prop type to see every player's line, best edge first. Edge = blended hit probability − break-even of the price (blended = market moved part of the way toward the model).<br>
-    Gold = ≥ ${pct(D.threshold, 0)} edge. Bets are placed the first time a scan sees a prop (${SCAN_TXT()}); before that, gold is a preview. Placed bets turn green/red when graded.</div>`;
+    Gold = ≥ ${pct(D.threshold, 0)} edge (${pct(D.threshold + (D.over_extra || 0), 0)} for overs), prices ${D.min_odds ?? -150} or better. Bets are placed the first time a scan sees a prop (${SCAN_TXT()}); before that, gold is a preview. Placed bets turn green/red when graded.</div>`;
   m.innerHTML = html;
   m.querySelectorAll('details.player').forEach(d => d.addEventListener('toggle', () => { d.open ? OPEN.add(d.dataset.p) : OPEN.delete(d.dataset.p); }));
   document.getElementById('vAll').onclick = () => { VALUE_ONLY = false; try{localStorage.setItem('pb_vo','0')}catch(e){}; render(); };
@@ -304,7 +304,7 @@ function renderBoard(m, key) {
     }
   }
   html += `<div class="foot">Edge = blended hit probability − break-even of the price. Blended = the market's de-vigged price moved part of the way toward the model (trust per prop type on the Results tab). Proj = model mean; Fair = model's 50/50 line.<br>
-    Gold boxes have ≥ ${pct(D.threshold, 0)} edge. Bets are placed the first time a scan sees a prop (${SCAN_TXT()}); before that, gold is a preview. Placed bets turn green/red when graded.</div>`;
+    Gold boxes have ≥ ${pct(D.threshold, 0)} edge (${pct(D.threshold + (D.over_extra || 0), 0)} for overs), prices ${D.min_odds ?? -150} or better. Bets are placed the first time a scan sees a prop (${SCAN_TXT()}); before that, gold is a preview. Placed bets turn green/red when graded.</div>`;
   m.innerHTML = html;
   document.getElementById('vAll').onclick = () => { VALUE_ONLY = false; try{localStorage.setItem('pb_vo','0')}catch(e){}; render(); };
   document.getElementById('vVal').onclick = () => { VALUE_ONLY = true; try{localStorage.setItem('pb_vo','1')}catch(e){}; render(); };
@@ -374,7 +374,7 @@ function renderResults(m) {
 function drawConfidence() {
   const el = document.getElementById('c4'), P = (D.results.confidence || []).map(p => ({...p, ms: new Date(p.t).getTime()}));
   const tv = document.getElementById('cfv'), ts = document.getElementById('cfs');
-  if (!P.length) { el.innerHTML = `<div style="color:var(--muted);font-size:12.5px;padding:18px 0;text-align:center">Starts once bets have closed.</div>`; return; }
+  if (!P.length) { el.innerHTML = `<div style="color:var(--muted);font-size:12.5px;padding:18px 0;text-align:center">Starts once bets from 15+ games have closed.</div>`; return; }
   const tone = p => p >= 0.95 ? 'var(--gold)' : p >= 0.5 ? 'var(--green)' : 'var(--red)';
   const last = P[P.length - 1];
   const setV = p => { tv.innerHTML = `<span style="color:${tone(p.p)}">${(p.p * 100).toFixed(0)}%</span><span class="ev" style="color:var(--muted)">${p.n} bets · ${p.games} games · CLV ${sgn(p.m * 100, 2)}%</span>`; };
@@ -534,7 +534,7 @@ function renderLog(m) {
           <td><span class="res ${b.result}">${b.result.toUpperCase()}</span></td></tr>`; }).join(''); }).join('')}
       </table></div></details>`;
   }
-  h += `<div class="foot">Tip = game start. Placed = when the bet was placed (ET; a weekday is shown when it was placed the night before). Worst OK = the worst price you can still take at the placed line and keep a ≥ ${pct(D.threshold, 0)} edge. That price or better is fine. Edge = edge on our side when placed ("fade" = old fade-mode bet). Close = the book's line and our side's price just before tip. Faded numbers are the latest price (8 & 11am scans, 1, 3 & 5pm) until the real close comes in ~25 min before tip; they don't count in the CLV totals.${anyEst ? '<br>* Price estimated: these bets were flipped to the fade side after placing, so the other side\'s 9am price is estimated from the placed price and that day\'s book hold.' : ''}</div>`;
+  h += `<div class="foot">Tip = game start. Placed = when the bet was placed (ET; a weekday is shown when it was placed the night before). Worst OK = the worst price you can still take at the placed line and keep a ≥ ${pct(D.threshold, 0)} edge (${pct(D.threshold + (D.over_extra || 0), 0)} for overs). That price or better is fine. Edge = edge on our side when placed ("fade" = old fade-mode bet). Close = the book's line and our side's price just before tip. Faded numbers are the latest price (8 & 11am scans, 1, 3 & 5pm) until the real close comes in ~25 min before tip; they don't count in the CLV totals.${anyEst ? '<br>* Price estimated: these bets were flipped to the fade side after placing, so the other side\'s 9am price is estimated from the placed price and that day\'s book hold.' : ''}</div>`;
   m.innerHTML = h;
 }
 
