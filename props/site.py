@@ -63,6 +63,7 @@ def collect_results():
             row["faded"] = bool(lock.get("fade"))   # bets from the old fade-mode days
             row.update(closes.get(b["id"], {}))
             lv = live.get(b["id"])
+            row["clv_early"] = clv_early(b, lv)
             if lv and b["id"] not in closes:   # display only, kept apart from the official close/CLV
                 c = compute_clv(b, dict(lv, source="live"))
                 if c:
@@ -101,6 +102,27 @@ def _graded_at(b):
         return b["graded_at"]
     st = to_et(b.get("start_et"))
     return (st + timedelta(hours=C.GAME_HOURS)).isoformat(timespec="minutes") if st else None
+
+
+def clv_early(b, lv):
+    """CLV of the last price pulled before EARLY_CUTOFF_HOUR on game day (the 'early' part of the move)."""
+    hist = (lv or {}).get("hist") or []
+    cut = f"{b['date']}T{C.EARLY_CUTOFF_HOUR:02d}:00"
+    pts = [h for h in hist if h.get("at") and h["at"][:16] < cut and h["at"][:10] == b["date"]]
+    if not pts:
+        return None
+    c = compute_clv(b, dict(pts[-1], source="early"))
+    return c["clv"] if c else None
+
+
+def clv_timing(bl):
+    """Average CLV built up early (placed -> ~5pm) vs late (~5pm -> close), on closed bets with both."""
+    x = [b for b in bl if b.get("clv") is not None and b.get("clv_early") is not None]
+    if not x:
+        return None
+    e = sum(b["clv_early"] for b in x) / len(x)
+    t = sum(b["clv"] for b in x) / len(x)
+    return {"n": len(x), "early": round(e, 4), "late": round(t - e, 4), "total": round(t, 4)}
 
 
 MIN_CONF_GAMES = 15
@@ -222,6 +244,7 @@ def build(now, slate, espn_games, snapshot, rows, games, injuries, state, cal=No
         "markets": [{"key": m[0], "label": m[1]} for m in C.MARKETS],
         "games": games, "board": board, "results": dict(build_results(slate), clv_today=clv_intraday(slate, now),
                                                     confidence=confidence_series(collect_results(), now),
-                                                    projection=projection(collect_results(), slate)),
+                                                    projection=projection(collect_results(), slate),
+                                                    timing=clv_timing(collect_results())),
     }
     save(os.path.join(C.DOCS, "data.json"), out, compact=True)
