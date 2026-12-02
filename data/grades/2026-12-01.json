@@ -244,5 +244,41 @@
   "actual": 33.0,
   "profit": -1.0,
   "graded_at": "2026-12-01T23:30-05:00"
+ },
+ "2026-12-01|JAXSON_HAYES_1_NBA|pr": {
+  "result": "win",
+  "actual": 16.0,
+  "profit": 0.9804,
+  "graded_at": "2026-12-02T00:45-05:00"
+ },
+ "2026-12-01|JAXSON_HAYES_1_NBA|pts": {
+  "result": "loss",
+  "actual": 6.0,
+  "profit": -1.0,
+  "graded_at": "2026-12-02T00:45-05:00"
+ },
+ "2026-12-01|JAXSON_HAYES_1_NBA|reb": {
+  "result": "win",
+  "actual": 10.0,
+  "profit": 0.8772,
+  "graded_at": "2026-12-02T00:45-05:00"
+ },
+ "2026-12-01|CHARLES_BASSEY_1_NBA|pr": {
+  "result": "win",
+  "actual": 13.0,
+  "profit": 0.9804,
+  "graded_at": "2026-12-02T00:45-05:00"
+ },
+ "2026-12-01|KEYONTE_GEORGE_1_NBA|ra": {
+  "result": "loss",
+  "actual": 9.0,
+  "profit": -1.0,
+  "graded_at": "2026-12-02T00:45-05:00"
+ },
+ "2026-12-01|JUSUF_NURKIC_1_NBA|ast": {
+  "result": "loss",
+  "actual": 9.0,
+  "profit": -1.0,
+  "graded_at": "2026-12-02T00:45-05:00"
  }
 }
