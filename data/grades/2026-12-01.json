@@ -238,5 +238,11 @@
   "actual": 1.0,
   "profit": 0.7353,
   "graded_at": "2026-12-01T23:15-05:00"
+ },
+ "2026-12-01|BRANDON_INGRAM_1_NBA|pra": {
+  "result": "loss",
+  "actual": 33.0,
+  "profit": -1.0,
+  "graded_at": "2026-12-01T23:30-05:00"
  }
 }
