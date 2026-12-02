@@ -3,7 +3,7 @@ import glob
 import os
 
 from . import config as C
-from .bets import CLOSE_DIR, GRADE_DIR, LOCK_DIR
+from .bets import CLOSE_DIR, GRADE_DIR, LOCK_DIR, clv_intraday
 from datetime import timedelta
 
 from .util import load, save, to_et
@@ -115,6 +115,6 @@ def build(now, slate, espn_games, snapshot, rows, games, injuries, state, cal=No
         "calib_min": C.CALIB_MIN,
         "objects_30d": state.get("objects_30d"), "object_budget": C.OBJECT_BUDGET,
         "markets": [{"key": m[0], "label": m[1]} for m in C.MARKETS],
-        "games": games, "board": board, "results": build_results(slate),
+        "games": games, "board": board, "results": dict(build_results(slate), clv_today=clv_intraday(slate, now)),
     }
     save(os.path.join(C.DOCS, "data.json"), out, compact=True)
