@@ -124,5 +124,119 @@
   "actual": 7.0,
   "profit": 0.9259,
   "graded_at": "2026-12-01T22:45-05:00"
+ },
+ "2026-12-01|REED_SHEPPARD_1_NBA|pra": {
+  "result": "win",
+  "actual": 14.0,
+  "profit": 0.8475,
+  "graded_at": "2026-12-01T23:15-05:00"
+ },
+ "2026-12-01|REED_SHEPPARD_1_NBA|pa": {
+  "result": "win",
+  "actual": 13.0,
+  "profit": 0.9434,
+  "graded_at": "2026-12-01T23:15-05:00"
+ },
+ "2026-12-01|REED_SHEPPARD_1_NBA|ra": {
+  "result": "win",
+  "actual": 2.0,
+  "profit": 1.06,
+  "graded_at": "2026-12-01T23:15-05:00"
+ },
+ "2026-12-01|REED_SHEPPARD_1_NBA|pr": {
+  "result": "win",
+  "actual": 13.0,
+  "profit": 0.9434,
+  "graded_at": "2026-12-01T23:15-05:00"
+ },
+ "2026-12-01|REED_SHEPPARD_1_NBA|ast": {
+  "result": "win",
+  "actual": 1.0,
+  "profit": 0.7246,
+  "graded_at": "2026-12-01T23:15-05:00"
+ },
+ "2026-12-01|REED_SHEPPARD_1_NBA|pts": {
+  "result": "loss",
+  "actual": 12.0,
+  "profit": -1.0,
+  "graded_at": "2026-12-01T23:15-05:00"
+ },
+ "2026-12-01|KEVIN_DURANT_1_NBA|pra": {
+  "result": "loss",
+  "actual": 38.0,
+  "profit": -1.0,
+  "graded_at": "2026-12-01T23:15-05:00"
+ },
+ "2026-12-01|AMEN_THOMPSON_1_NBA|ra": {
+  "result": "win",
+  "actual": 3.0,
+  "profit": 0.8,
+  "graded_at": "2026-12-01T23:15-05:00"
+ },
+ "2026-12-01|REED_SHEPPARD_1_NBA|fg3m": {
+  "result": "win",
+  "actual": 2.0,
+  "profit": 0.7143,
+  "graded_at": "2026-12-01T23:15-05:00"
+ },
+ "2026-12-01|TARI_EASON_1_NBA|pr": {
+  "result": "loss",
+  "actual": 24.0,
+  "profit": -1.0,
+  "graded_at": "2026-12-01T23:15-05:00"
+ },
+ "2026-12-01|KEVIN_DURANT_1_NBA|pa": {
+  "result": "loss",
+  "actual": 32.0,
+  "profit": -1.0,
+  "graded_at": "2026-12-01T23:15-05:00"
+ },
+ "2026-12-01|TARI_EASON_1_NBA|pts": {
+  "result": "loss",
+  "actual": 13.0,
+  "profit": -1.0,
+  "graded_at": "2026-12-01T23:15-05:00"
+ },
+ "2026-12-01|KEVIN_DURANT_1_NBA|pts": {
+  "result": "loss",
+  "actual": 23.0,
+  "profit": -1.0,
+  "graded_at": "2026-12-01T23:15-05:00"
+ },
+ "2026-12-01|KEVIN_DURANT_1_NBA|pr": {
+  "result": "loss",
+  "actual": 29.0,
+  "profit": -1.0,
+  "graded_at": "2026-12-01T23:15-05:00"
+ },
+ "2026-12-01|ALPEREN_SENGUN_1_NBA|ra": {
+  "result": "loss",
+  "actual": 17.0,
+  "profit": -1.0,
+  "graded_at": "2026-12-01T23:15-05:00"
+ },
+ "2026-12-01|AMEN_THOMPSON_1_NBA|ast": {
+  "result": "win",
+  "actual": 1.0,
+  "profit": 0.6579,
+  "graded_at": "2026-12-01T23:15-05:00"
+ },
+ "2026-12-01|AMEN_THOMPSON_1_NBA|pra": {
+  "result": "win",
+  "actual": 21.0,
+  "profit": 0.8,
+  "graded_at": "2026-12-01T23:15-05:00"
+ },
+ "2026-12-01|AMEN_THOMPSON_1_NBA|pa": {
+  "result": "win",
+  "actual": 19.0,
+  "profit": 0.9615,
+  "graded_at": "2026-12-01T23:15-05:00"
+ },
+ "2026-12-01|REED_SHEPPARD_1_NBA|reb": {
+  "result": "win",
+  "actual": 1.0,
+  "profit": 0.7353,
+  "graded_at": "2026-12-01T23:15-05:00"
  }
 }
