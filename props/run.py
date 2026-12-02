@@ -211,8 +211,28 @@ def main():
         model = Model(gl["rows"], prior, date)
         rows, _, _ = price_rows(model, games, snap, injuries, date, wts)
         n = bets.lock_new(date, rows, now, scan)
+        bets.record_live(date, (load(bets.lock_path(date)) or {}).get("bets") or [], props_index(evs), now)
         state["scans"].setdefault(date, []).append(scan)
         log(f"scan {scan} {date}: {len(rows)} props priced, {n} new bets locked")
+
+    # afternoon refreshes (1, 3, 5pm): re-price today's placed bets for the Today's CLV chart. No new bets.
+    if slate == ymd(now) and C.SGO_API_KEY:
+        done = state.setdefault("refreshes", {}).setdefault(slate, [])
+        due_h = [h for h in C.REFRESH_HOURS if now.hour >= h and h not in done]
+        if due_h:
+            done.extend(due_h)   # catching up after a gap = one fetch, not several
+            lk = (load(bets.lock_path(slate)) or {}).get("bets") or []
+            closed = set(state.get("closed", {}).get(slate, []))
+            ids = sorted({b["sgo_id"] for b in lk if b["sgo_id"] not in closed
+                          and (to_et(b.get("start_et")) or now) > now})
+            if ids and objects_used(state, now) + len(ids) <= C.OBJECT_SOFT_CAP:
+                try:
+                    evs = sgo_fetch(state, now, f"live refresh {due_h[-1]}h", eventIDs=",".join(ids))
+                    bets.record_live(slate, lk, props_index(evs), now)
+                except sgo.BudgetError as e:
+                    log("live refresh failed:", e)
+            elif ids:
+                log("live refresh skipped: free-tier budget")
 
     # board for the current slate (latest scan's lines)
     snapshot = load(os.path.join(LINES_DIR, f"{slate}.json"))
