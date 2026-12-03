@@ -1,0 +1,22 @@
+{
+ "2026-12-02|KRIS_MURRAY_1_NBA|pr": {
+  "close_line": 10.5,
+  "close_over": -125,
+  "close_under": -102,
+  "source": "pretip",
+  "q_close": 0.5406,
+  "clv": -0.0006,
+  "clv_ev": -0.0012,
+  "line_move": 1.0
+ },
+ "2026-12-02|KRIS_MURRAY_1_NBA|pts": {
+  "close_line": 6.5,
+  "close_over": -115,
+  "close_under": -111,
+  "source": "pretip",
+  "q_close": 0.5761,
+  "clv": 0.0072,
+  "clv_ev": 0.0126,
+  "line_move": 1.0
+ }
+}
