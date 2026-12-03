@@ -1,0 +1,14 @@
+{
+ "2026-12-02|KRIS_MURRAY_1_NBA|pr": {
+  "result": "win",
+  "actual": 10.0,
+  "profit": 0.8475,
+  "graded_at": "2026-12-02T21:45-05:00"
+ },
+ "2026-12-02|KRIS_MURRAY_1_NBA|pts": {
+  "result": "win",
+  "actual": 3.0,
+  "profit": 0.7576,
+  "graded_at": "2026-12-02T21:45-05:00"
+ }
+}
