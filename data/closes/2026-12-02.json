@@ -88,5 +88,35 @@
   "clv": 0.061,
   "clv_ev": 0.1221,
   "line_move": 1.0
+ },
+ "2026-12-02|TERRENCE_SHANNON_1_NBA|pa": {
+  "close_line": 20.5,
+  "close_over": -102,
+  "close_under": -130,
+  "source": "pretip",
+  "q_close": 0.4817,
+  "clv": -0.0376,
+  "clv_ev": -0.0724,
+  "line_move": -1.0
+ },
+ "2026-12-02|TERRENCE_SHANNON_1_NBA|pra": {
+  "close_line": 24.5,
+  "close_over": -106,
+  "close_under": -120,
+  "source": "pretip",
+  "q_close": 0.4723,
+  "clv": -0.0423,
+  "clv_ev": -0.0822,
+  "line_move": -1.0
+ },
+ "2026-12-02|TERRENCE_SHANNON_1_NBA|pr": {
+  "close_line": 20.5,
+  "close_over": -113,
+  "close_under": -113,
+  "source": "pretip",
+  "q_close": 0.5,
+  "clv": -0.0614,
+  "clv_ev": -0.1094,
+  "line_move": 0.0
  }
 }
