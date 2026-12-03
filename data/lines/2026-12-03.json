@@ -1,0 +1,38 @@
+{
+ "fetched_at": "2026-12-02T23:00:23.755485-05:00",
+ "events": [
+  {
+   "sgo_id": "kiC0R8DC3mrtMnstbWGz",
+   "home_name": "Miami Heat",
+   "away_name": "Washington Wizards",
+   "starts": "2026-12-04T00:30:00.000Z",
+   "started": false,
+   "finalized": false,
+   "spread": -10.5,
+   "total": 230.5,
+   "props": []
+  },
+  {
+   "sgo_id": "EszZktiCexA6CoZyCfPG",
+   "home_name": "Chicago Bulls",
+   "away_name": "Cleveland Cavaliers",
+   "starts": "2026-12-04T01:00:00.000Z",
+   "started": false,
+   "finalized": false,
+   "spread": 4.5,
+   "total": 239.5,
+   "props": []
+  },
+  {
+   "sgo_id": "nFS6tjCvI1ObSWP5E7dd",
+   "home_name": "Portland Trail Blazers",
+   "away_name": "Utah Jazz",
+   "starts": "2026-12-04T03:00:00.000Z",
+   "started": false,
+   "finalized": false,
+   "spread": -11.5,
+   "total": 224.5,
+   "props": []
+  }
+ ]
+}
