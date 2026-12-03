@@ -18,5 +18,75 @@
   "clv": 0.0072,
   "clv_ev": 0.0126,
   "line_move": 1.0
+ },
+ "2026-12-02|ALLEN_GRAVES_1_NBA|pra": {
+  "close_line": 19.5,
+  "close_over": -108,
+  "close_under": -118,
+  "source": "pretip",
+  "q_close": 0.3828,
+  "clv": -0.1499,
+  "clv_ev": -0.2814,
+  "line_move": -4.0
+ },
+ "2026-12-02|JAKOBE_WALTER_1_NBA|pra": {
+  "close_line": 21.5,
+  "close_over": -120,
+  "close_under": -106,
+  "source": "pretip",
+  "q_close": 0.4057,
+  "clv": -0.1557,
+  "clv_ev": -0.2773,
+  "line_move": -2.0
+ },
+ "2026-12-02|QUENTIN_GRIMES_1_NBA|pa": {
+  "close_line": 11.5,
+  "close_over": -108,
+  "close_under": -122,
+  "source": "pretip",
+  "q_close": 0.4858,
+  "clv": -0.0287,
+  "clv_ev": -0.0559,
+  "line_move": 0.0
+ },
+ "2026-12-02|KINGSTON_FLEMINGS_1_NBA|pra": {
+  "close_line": 16.5,
+  "close_over": -108,
+  "close_under": -118,
+  "source": "pretip",
+  "q_close": 0.6219,
+  "clv": 0.0567,
+  "clv_ev": 0.1003,
+  "line_move": 2.0
+ },
+ "2026-12-02|KINGSTON_FLEMINGS_1_NBA|pr": {
+  "close_line": 11.5,
+  "close_over": -128,
+  "close_under": 100,
+  "source": "pretip",
+  "q_close": 0.6034,
+  "clv": 0.0538,
+  "clv_ev": 0.0979,
+  "line_move": 2.0
+ },
+ "2026-12-02|KINGSTON_FLEMINGS_1_NBA|pa": {
+  "close_line": 13.5,
+  "close_over": -102,
+  "close_under": -130,
+  "source": "pretip",
+  "q_close": 0.5913,
+  "clv": 0.0674,
+  "clv_ev": 0.1288,
+  "line_move": 1.0
+ },
+ "2026-12-02|KINGSTON_FLEMINGS_1_NBA|pts": {
+  "close_line": 8.5,
+  "close_over": -120,
+  "close_under": -106,
+  "source": "pretip",
+  "q_close": 0.561,
+  "clv": 0.061,
+  "clv_ev": 0.1221,
+  "line_move": 1.0
  }
 }
