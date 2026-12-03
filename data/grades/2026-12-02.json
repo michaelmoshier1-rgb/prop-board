@@ -72,5 +72,23 @@
   "actual": 10.0,
   "profit": 0.7812,
   "graded_at": "2026-12-02T22:45-05:00"
+ },
+ "2026-12-02|TERRENCE_SHANNON_1_NBA|pa": {
+  "result": "loss",
+  "actual": 22.0,
+  "profit": -1.0,
+  "graded_at": "2026-12-03T01:15-05:00"
+ },
+ "2026-12-02|TERRENCE_SHANNON_1_NBA|pra": {
+  "result": "loss",
+  "actual": 24.0,
+  "profit": -1.0,
+  "graded_at": "2026-12-03T01:15-05:00"
+ },
+ "2026-12-02|TERRENCE_SHANNON_1_NBA|pr": {
+  "result": "loss",
+  "actual": 23.0,
+  "profit": -1.0,
+  "graded_at": "2026-12-03T01:15-05:00"
  }
 }
