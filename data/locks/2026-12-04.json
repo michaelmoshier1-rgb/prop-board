@@ -43,44 +43,6 @@
    "units": 1.0
   },
   {
-   "id": "2026-12-04|KENTAVIOUS_CALDWELLPOPE_1_NBA|pts",
-   "date": "2026-12-04",
-   "game": "401909450",
-   "sgo_id": "wymiWBR1TZ4Q2Pl7X20m",
-   "start_et": "2026-12-04T19:00:00-05:00",
-   "sgo_player": "KENTAVIOUS_CALDWELLPOPE_1_NBA",
-   "player": "Kentavious Caldwell-Pope",
-   "team": "PHI",
-   "opp": "ATL",
-   "market": "pts",
-   "side": "over",
-   "line": 4.5,
-   "price": -118,
-   "book": "fanduel",
-   "p_model": 0.5908,
-   "edge": 0.0495,
-   "ev": 0.0915,
-   "proj": 8.3,
-   "fair_line": 7.5,
-   "ladder": {
-    "-3": 0.9716,
-    "-2": 0.9301,
-    "-1.5": 0.9256,
-    "-1": 0.8702,
-    "-0.5": 0.8596,
-    "0": 0.7945,
-    "0.5": 0.7748,
-    "1": 0.7072,
-    "1.5": 0.6776,
-    "2": 0.6154,
-    "3": 0.5201
-   },
-   "w_model": 0.25,
-   "scan": "night",
-   "locked_at": "2026-12-03T23:00:24.310245-05:00",
-   "units": 1.0
-  },
-  {
    "id": "2026-12-04|KYRIE_IRVING_1_NBA|pr",
    "date": "2026-12-04",
    "game": "401909451",
@@ -117,6 +79,62 @@
    "scan": "night",
    "locked_at": "2026-12-03T23:00:24.310245-05:00",
    "units": 1.0
+  }
+ ],
+ "scans": [
+  {
+   "scan": "night",
+   "at": "2026-12-03T23:00-05:00"
+  },
+  {
+   "scan": "am8",
+   "at": "2026-12-04T08:00-05:00"
+  },
+  {
+   "scan": "am11",
+   "at": "2026-12-04T11:00-05:00"
+  }
+ ],
+ "locked_at": "2026-12-04T11:00:32.336640-05:00",
+ "dropped": [
+  {
+   "id": "2026-12-04|KENTAVIOUS_CALDWELLPOPE_1_NBA|pts",
+   "date": "2026-12-04",
+   "game": "401909450",
+   "sgo_id": "wymiWBR1TZ4Q2Pl7X20m",
+   "start_et": "2026-12-04T19:00:00-05:00",
+   "sgo_player": "KENTAVIOUS_CALDWELLPOPE_1_NBA",
+   "player": "Kentavious Caldwell-Pope",
+   "team": "PHI",
+   "opp": "ATL",
+   "market": "pts",
+   "side": "over",
+   "line": 4.5,
+   "price": -118,
+   "book": "fanduel",
+   "p_model": 0.5908,
+   "edge": 0.0495,
+   "ev": 0.0915,
+   "proj": 8.3,
+   "fair_line": 7.5,
+   "ladder": {
+    "-3": 0.9716,
+    "-2": 0.9301,
+    "-1.5": 0.9256,
+    "-1": 0.8702,
+    "-0.5": 0.8596,
+    "0": 0.7945,
+    "0.5": 0.7748,
+    "1": 0.7072,
+    "1.5": 0.6776,
+    "2": 0.6154,
+    "3": 0.5201
+   },
+   "w_model": 0.25,
+   "scan": "night",
+   "locked_at": "2026-12-03T23:00:24.310245-05:00",
+   "units": 1.0,
+   "dropped_reason": "one per player"
   },
   {
    "id": "2026-12-04|KYRIE_IRVING_1_NBA|pa",
@@ -154,7 +172,8 @@
    "w_model": 0.25,
    "scan": "night",
    "locked_at": "2026-12-03T23:00:24.310245-05:00",
-   "units": 1.0
+   "units": 1.0,
+   "dropped_reason": "one per player"
   },
   {
    "id": "2026-12-04|KYRIE_IRVING_1_NBA|pts",
@@ -192,22 +211,9 @@
    "w_model": 0.25,
    "scan": "night",
    "locked_at": "2026-12-03T23:00:24.310245-05:00",
-   "units": 1.0
+   "units": 1.0,
+   "dropped_reason": "one per player"
   }
  ],
- "scans": [
-  {
-   "scan": "night",
-   "at": "2026-12-03T23:00-05:00"
-  },
-  {
-   "scan": "am8",
-   "at": "2026-12-04T08:00-05:00"
-  },
-  {
-   "scan": "am11",
-   "at": "2026-12-04T11:00-05:00"
-  }
- ],
- "locked_at": "2026-12-04T11:00:32.336640-05:00"
+ "one_per_player": true
 }
