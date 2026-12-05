@@ -51,6 +51,10 @@ def lock_new(date, rows, now_et, scan):
                            "bets": [], "scans": []}
     track = load(tpath, {})
     have = {(b["sgo_player"], b["market"]) for b in lock["bets"]}
+    best_so_far = {}                       # player -> biggest edge already locked for this date
+    for b in lock["bets"]:
+        best_so_far[b["sgo_player"]] = max(best_so_far.get(b["sgo_player"], -1), b["edge"])
+    cands = {}                             # player -> this scan's biggest-edge gold prop
     new_bets = 0
     for r in rows:
         key = f"{r['sgo_player']}|{r['market']}"
@@ -65,6 +69,13 @@ def lock_new(date, rows, now_et, scan):
                       "w_model": r.get("w_model"), "ladder": r["ladder"], "scan": scan,
                       "at": now_et.isoformat(timespec="minutes")}
         if not r["gold"] or (C.SKIP_GTD and r["status"] == "gtd") or (r["sgo_player"], r["market"]) in have:
+            continue
+        cur = cands.get(r["sgo_player"])
+        if cur is None or (r["edge"], r["ev"]) > (cur["edge"], cur["ev"]):
+            cands[r["sgo_player"]] = r
+    # one bet per player: this scan's top-edge prop, and only if it beats what an earlier scan already locked
+    for r in cands.values():
+        if r["edge"] <= best_so_far.get(r["sgo_player"], -1):
             continue
         lock["bets"].append({
             "id": f"{date}|{r['sgo_player']}|{r['market']}",
@@ -269,6 +280,48 @@ def clv_intraday(date, now):
             os.makedirs(INTRA_DIR, exist_ok=True)
             save(path, hist, compact=True)
     return {"date": date, "points": hist}
+
+
+def one_per_player(lock):
+    """Apply the one-bet-per-player rule to a lock's existing bets, scan by scan in the order they were placed:
+    each scan keeps only a player's biggest-edge prop, and a later scan's prop is kept only if its edge beats
+    the biggest already kept for that player. The rest move to "dropped" (kept for the record, out of results)."""
+    keep, dropped, best = [], lock.get("dropped", []), {}
+    by_scan = {}
+    for b in lock.get("bets", []):
+        by_scan.setdefault(b.get("locked_at", ""), []).append(b)
+    for at in sorted(by_scan):
+        top = {}
+        for b in by_scan[at]:
+            cur = top.get(b["sgo_player"])
+            if cur is None or (b["edge"], b.get("ev") or 0) > (cur["edge"], cur.get("ev") or 0):
+                top[b["sgo_player"]] = b
+        for b in by_scan[at]:
+            pl = b["sgo_player"]
+            if top[pl] is b and b["edge"] > best.get(pl, -1):
+                keep.append(b)
+                best[pl] = b["edge"]
+            else:
+                dropped.append(dict(b, dropped_reason="one per player"))
+    return keep, dropped
+
+
+def apply_one_per_player():
+    """One-time pass over every lock since RESULTS_SINCE. Returns the dates changed."""
+    import glob as _g
+    changed = []
+    for path in sorted(_g.glob(os.path.join(LOCK_DIR, "*.json"))):
+        lock = load(path) or {}
+        date = lock.get("date")
+        if not date or date < C.RESULTS_SINCE or lock.get("one_per_player"):
+            continue
+        keep, dropped = one_per_player(lock)
+        n0 = len(lock.get("bets", []))
+        lock.update(bets=keep, dropped=dropped, one_per_player=True)
+        save(path, lock)
+        if len(keep) != n0:
+            changed.append(date)
+    return changed
 
 
 def rescore_locks(weights):
