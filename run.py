@@ -186,6 +186,18 @@ def main():
     cal = calib.stats()
     W = calib.weights(cal)
     wts = {k: v[0] for k, v in W.items()}
+    rescored = bets.rescore_locks(wts)
+    trimmed = bets.apply_one_per_player()
+    if trimmed:    # one bet per player: today's CLV chart restarts for the trimmed dates
+        for f in [os.path.join(C.DATA, "confidence.json")] + [os.path.join(bets.INTRA_DIR, f"{d}.json") for d in trimmed]:
+            if os.path.exists(f):
+                os.remove(f)
+        log(f"one bet per player applied to: {', '.join(trimmed)}")
+    if rescored:   # results charts restart from the re-scored bets
+        for f in [os.path.join(C.DATA, "confidence.json")] + [os.path.join(bets.INTRA_DIR, f"{d}.json") for d in rescored]:
+            if os.path.exists(f):
+                os.remove(f)
+        log(f"re-scored placed bets under rules v{C.RULES_VERSION}: {', '.join(rescored)}")
 
     # opener scans: lock every newly posted prop (bet or no bet)
     for date, scan in scans_due(now, state):
