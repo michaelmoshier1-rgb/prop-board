@@ -18,5 +18,35 @@
   "clv": -0.0225,
   "clv_ev": -0.0416,
   "line_move": 0.0
+ },
+ "2026-12-04|KYRIE_IRVING_1_NBA|pr": {
+  "close_line": 25.5,
+  "close_over": -115,
+  "close_under": -113,
+  "source": "pretip",
+  "q_close": 0.542,
+  "clv": 0.0092,
+  "clv_ev": 0.0173,
+  "line_move": 1.0
+ },
+ "2026-12-04|KYRIE_IRVING_1_NBA|pa": {
+  "close_line": 26.5,
+  "close_over": -118,
+  "close_under": -112,
+  "source": "pretip",
+  "q_close": 0.5416,
+  "clv": 0.0133,
+  "clv_ev": 0.0252,
+  "line_move": 1.0
+ },
+ "2026-12-04|KYRIE_IRVING_1_NBA|pts": {
+  "close_line": 21.5,
+  "close_over": -113,
+  "close_under": -113,
+  "source": "pretip",
+  "q_close": 0.5438,
+  "clv": 0.0111,
+  "clv_ev": 0.0208,
+  "line_move": 1.0
  }
 }
