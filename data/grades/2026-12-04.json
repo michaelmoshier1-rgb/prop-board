@@ -1,0 +1,14 @@
+{
+ "2026-12-04|KENTAVIOUS_CALDWELLPOPE_1_NBA|pr": {
+  "result": "loss",
+  "actual": 4.0,
+  "profit": -1.0,
+  "graded_at": "2026-12-04T21:45-05:00"
+ },
+ "2026-12-04|KENTAVIOUS_CALDWELLPOPE_1_NBA|pts": {
+  "result": "loss",
+  "actual": 4.0,
+  "profit": -1.0,
+  "graded_at": "2026-12-04T21:45-05:00"
+ }
+}
