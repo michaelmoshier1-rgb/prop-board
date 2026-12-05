@@ -1,0 +1,22 @@
+{
+ "2026-12-04|KENTAVIOUS_CALDWELLPOPE_1_NBA|pr": {
+  "close_line": 7.5,
+  "close_over": 102,
+  "close_under": -130,
+  "source": "pretip",
+  "q_close": 0.4669,
+  "clv": -0.0281,
+  "clv_ev": -0.0568,
+  "line_move": 0.0
+ },
+ "2026-12-04|KENTAVIOUS_CALDWELLPOPE_1_NBA|pts": {
+  "close_line": 4.5,
+  "close_over": -122,
+  "close_under": -104,
+  "source": "pretip",
+  "q_close": 0.5188,
+  "clv": -0.0225,
+  "clv_ev": -0.0416,
+  "line_move": 0.0
+ }
+}
