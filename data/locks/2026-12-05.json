@@ -1,0 +1,91 @@
+{
+ "date": "2026-12-05",
+ "model_version": 4,
+ "edge_threshold": 0.03,
+ "rules": 2,
+ "bets": [
+  {
+   "id": "2026-12-05|ISAIAH_JOE_1_NBA|ast",
+   "date": "2026-12-05",
+   "game": "401909452",
+   "sgo_id": "GdVTtHIA7rFGkKsvK3WC",
+   "start_et": "2026-12-05T19:30:00-05:00",
+   "sgo_player": "ISAIAH_JOE_1_NBA",
+   "player": "Isaiah Joe",
+   "team": "DET",
+   "opp": "BOS",
+   "market": "ast",
+   "side": "under",
+   "line": 2.5,
+   "price": 114,
+   "book": "fanduel",
+   "p_model": 0.5092,
+   "edge": 0.0419,
+   "ev": 0.0897,
+   "proj": 2.1,
+   "fair_line": 1.5,
+   "ladder": {
+    "-3": 1.0,
+    "-2": 0.8598,
+    "-1.5": 0.8108,
+    "-1": 0.6007,
+    "-0.5": 0.4669,
+    "0": 0.3497,
+    "0.5": 0.2101,
+    "1": 0.173,
+    "1.5": 0.0831,
+    "2": 0.075,
+    "3": 0.0294
+   },
+   "w_model": 0.25,
+   "scan": "night",
+   "locked_at": "2026-12-04T23:00:21.113300-05:00",
+   "units": 1.0
+  },
+  {
+   "id": "2026-12-05|ISAIAH_JOE_1_NBA|ra",
+   "date": "2026-12-05",
+   "game": "401909452",
+   "sgo_id": "GdVTtHIA7rFGkKsvK3WC",
+   "start_et": "2026-12-05T19:30:00-05:00",
+   "sgo_player": "ISAIAH_JOE_1_NBA",
+   "player": "Isaiah Joe",
+   "team": "DET",
+   "opp": "BOS",
+   "market": "ra",
+   "side": "under",
+   "line": 6.5,
+   "price": -144,
+   "book": "fanduel",
+   "p_model": 0.6204,
+   "edge": 0.0303,
+   "ev": 0.0513,
+   "proj": 4.9,
+   "fair_line": 4.5,
+   "ladder": {
+    "-3": 0.6864,
+    "-2": 0.5202,
+    "-1.5": 0.4277,
+    "-1": 0.3585,
+    "-0.5": 0.2635,
+    "0": 0.2295,
+    "0.5": 0.1516,
+    "1": 0.1377,
+    "1.5": 0.0806,
+    "2": 0.0756,
+    "3": 0.0386
+   },
+   "w_model": 0.25,
+   "scan": "night",
+   "locked_at": "2026-12-04T23:00:21.113300-05:00",
+   "units": 1.0
+  }
+ ],
+ "scans": [
+  {
+   "scan": "night",
+   "at": "2026-12-04T23:00-05:00"
+  }
+ ],
+ "locked_at": "2026-12-04T23:00:21.113300-05:00"
+}
