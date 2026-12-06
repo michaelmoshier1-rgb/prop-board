@@ -1,0 +1,12 @@
+{
+ "2026-12-05|ISAIAH_JOE_1_NBA|ast": {
+  "close_line": 2.5,
+  "close_over": -108,
+  "close_under": -118,
+  "source": "pretip",
+  "q_close": 0.5104,
+  "clv": 0.0431,
+  "clv_ev": 0.0923,
+  "line_move": 0.0
+ }
+}
