@@ -41,15 +41,57 @@
    "scan": "night",
    "locked_at": "2026-12-05T23:00:23.921288-05:00",
    "units": 1.0
+  },
+  {
+   "id": "2026-12-06|KEYONTE_GEORGE_1_NBA|pra",
+   "date": "2026-12-06",
+   "game": "401937097",
+   "sgo_id": "wu3dJEvrJjCkf1U8MN5l",
+   "start_et": "2026-12-06T17:00:00-05:00",
+   "sgo_player": "KEYONTE_GEORGE_1_NBA",
+   "player": "Keyonte George",
+   "team": "UTAH",
+   "opp": "MIL",
+   "market": "pra",
+   "side": "over",
+   "line": 30.5,
+   "price": -114,
+   "book": "fanduel",
+   "p_model": 0.5782,
+   "edge": 0.0455,
+   "ev": 0.0853,
+   "proj": 38.5,
+   "fair_line": 37.5,
+   "ladder": {
+    "-3": 0.8638,
+    "-2": 0.8367,
+    "-1.5": 0.8321,
+    "-1": 0.8093,
+    "-0.5": 0.803,
+    "0": 0.7773,
+    "0.5": 0.7699,
+    "1": 0.7453,
+    "1.5": 0.7358,
+    "2": 0.7094,
+    "3": 0.6695
+   },
+   "w_model": 0.25,
+   "scan": "am8",
+   "locked_at": "2026-12-06T08:00:23.776367-05:00",
+   "units": 1.0
   }
  ],
  "scans": [
   {
    "scan": "night",
    "at": "2026-12-05T23:00-05:00"
+  },
+  {
+   "scan": "am8",
+   "at": "2026-12-06T08:00-05:00"
   }
  ],
- "locked_at": "2026-12-05T23:00:23.921288-05:00",
+ "locked_at": "2026-12-06T08:00:23.776367-05:00",
  "dropped": [],
  "one_per_player": true
 }
