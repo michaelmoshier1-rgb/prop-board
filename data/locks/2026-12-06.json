@@ -1,0 +1,53 @@
+{
+ "date": "2026-12-06",
+ "model_version": 4,
+ "edge_threshold": 0.03,
+ "rules": 2,
+ "bets": [
+  {
+   "id": "2026-12-06|BONES_HYLAND_1_NBA|pra",
+   "date": "2026-12-06",
+   "game": "401937100",
+   "sgo_id": "WfKhvYWrlK6lyixAsKLQ",
+   "start_et": "2026-12-06T19:00:00-05:00",
+   "sgo_player": "BONES_HYLAND_1_NBA",
+   "player": "Bones Hyland",
+   "team": "MIN",
+   "opp": "LAC",
+   "market": "pra",
+   "side": "under",
+   "line": 22.5,
+   "price": -114,
+   "book": "fanduel",
+   "p_model": 0.5698,
+   "edge": 0.0371,
+   "ev": 0.0696,
+   "proj": 18.3,
+   "fair_line": 17.5,
+   "ladder": {
+    "-3": 0.4023,
+    "-2": 0.3467,
+    "-1.5": 0.3138,
+    "-1": 0.2987,
+    "-0.5": 0.268,
+    "0": 0.2567,
+    "0.5": 0.2235,
+    "1": 0.214,
+    "1.5": 0.1852,
+    "2": 0.1787,
+    "3": 0.1517
+   },
+   "w_model": 0.25,
+   "scan": "night",
+   "locked_at": "2026-12-05T23:00:23.921288-05:00",
+   "units": 1.0
+  }
+ ],
+ "scans": [
+  {
+   "scan": "night",
+   "at": "2026-12-05T23:00-05:00"
+  }
+ ],
+ "locked_at": "2026-12-05T23:00:23.921288-05:00"
+}
