@@ -1,0 +1,12 @@
+{
+ "2026-12-06|KEYONTE_GEORGE_1_NBA|pra": {
+  "close_line": 31.5,
+  "close_over": -106,
+  "close_under": -120,
+  "source": "pretip",
+  "q_close": 0.5174,
+  "clv": -0.0153,
+  "clv_ev": -0.0287,
+  "line_move": 1.0
+ }
+}
