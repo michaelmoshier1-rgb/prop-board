@@ -1,0 +1,12 @@
+{
+ "2026-12-07|KLAY_THOMPSON_1_NBA|ast": {
+  "close_line": 2.5,
+  "close_over": 128,
+  "close_under": -162,
+  "source": "pretip",
+  "q_close": 0.415,
+  "clv": 0.0213,
+  "clv_ev": 0.054,
+  "line_move": 0.0
+ }
+}
