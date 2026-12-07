@@ -8,5 +8,15 @@
   "clv": -0.0153,
   "clv_ev": -0.0287,
   "line_move": 1.0
+ },
+ "2026-12-06|BONES_HYLAND_1_NBA|pra": {
+  "close_line": 23.5,
+  "close_over": -125,
+  "close_under": -102,
+  "source": "pretip",
+  "q_close": 0.4334,
+  "clv": -0.0993,
+  "clv_ev": -0.1863,
+  "line_move": -1.0
  }
 }
