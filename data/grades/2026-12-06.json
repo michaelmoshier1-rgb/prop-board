@@ -4,5 +4,11 @@
   "actual": 34.0,
   "profit": 0.8772,
   "graded_at": "2026-12-06T19:30-05:00"
+ },
+ "2026-12-06|BONES_HYLAND_1_NBA|pra": {
+  "result": "loss",
+  "actual": 26.0,
+  "profit": -1.0,
+  "graded_at": "2026-12-06T21:45-05:00"
  }
 }
