@@ -1,0 +1,53 @@
+{
+ "date": "2026-12-07",
+ "model_version": 4,
+ "edge_threshold": 0.03,
+ "rules": 2,
+ "bets": [
+  {
+   "id": "2026-12-07|KLAY_THOMPSON_1_NBA|ast",
+   "date": "2026-12-07",
+   "game": "401937103",
+   "sgo_id": "Zkt8YobiPrhmjnlTJj5c",
+   "start_et": "2026-12-07T19:00:00-05:00",
+   "sgo_player": "KLAY_THOMPSON_1_NBA",
+   "player": "Klay Thompson",
+   "team": "MIA",
+   "opp": "IND",
+   "market": "ast",
+   "side": "over",
+   "line": 2.5,
+   "price": 154,
+   "book": "fanduel",
+   "p_model": 0.4582,
+   "edge": 0.0645,
+   "ev": 0.1637,
+   "proj": 2.1,
+   "fair_line": 1.5,
+   "ladder": {
+    "-3": 1.0,
+    "-2": 0.8621,
+    "-1.5": 0.8158,
+    "-1": 0.6106,
+    "-0.5": 0.4829,
+    "0": 0.3637,
+    "0.5": 0.2165,
+    "1": 0.1758,
+    "1.5": 0.0836,
+    "2": 0.0752,
+    "3": 0.0271
+   },
+   "w_model": 0.25,
+   "scan": "night",
+   "locked_at": "2026-12-06T23:00:25.531473-05:00",
+   "units": 1.0
+  }
+ ],
+ "scans": [
+  {
+   "scan": "night",
+   "at": "2026-12-06T23:00-05:00"
+  }
+ ],
+ "locked_at": "2026-12-06T23:00:25.531473-05:00"
+}
