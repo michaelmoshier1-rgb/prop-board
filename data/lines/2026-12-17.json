@@ -1,0 +1,38 @@
+{
+ "fetched_at": "2026-12-16T23:00:24.605693-05:00",
+ "events": [
+  {
+   "sgo_id": "K2o8Ac9hsSJ9WYzbIWoF",
+   "home_name": "Philadelphia 76ers",
+   "away_name": "Dallas Mavericks",
+   "starts": "2026-12-18T00:00:00.000Z",
+   "started": false,
+   "finalized": false,
+   "spread": -7.5,
+   "total": 223.5,
+   "props": []
+  },
+  {
+   "sgo_id": "q2GRl2dc09gS1unAb8sF",
+   "home_name": "Indiana Pacers",
+   "away_name": "Portland Trail Blazers",
+   "starts": "2026-12-18T00:00:00.000Z",
+   "started": false,
+   "finalized": false,
+   "spread": null,
+   "total": null,
+   "props": []
+  },
+  {
+   "sgo_id": "IvxaRnwu2FlCmiOlgJgB",
+   "home_name": "Denver Nuggets",
+   "away_name": "Atlanta Hawks",
+   "starts": "2026-12-18T02:00:00.000Z",
+   "started": false,
+   "finalized": false,
+   "spread": -5.5,
+   "total": 232.5,
+   "props": []
+  }
+ ]
+}
