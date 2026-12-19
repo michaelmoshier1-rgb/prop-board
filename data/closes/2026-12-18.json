@@ -1,0 +1,12 @@
+{
+ "2026-12-18|YVES_MISSI_1_NBA|pa": {
+  "close_line": 7.5,
+  "close_over": 108,
+  "close_under": null,
+  "source": "pretip",
+  "q_close": 0.5399,
+  "clv": -0.0363,
+  "clv_ev": -0.0631,
+  "line_move": 0.0
+ }
+}
