@@ -1,0 +1,53 @@
+{
+ "date": "2026-12-20",
+ "model_version": 4,
+ "edge_threshold": 0.03,
+ "rules": 2,
+ "bets": [
+  {
+   "id": "2026-12-20|KOBE_SANDERS_1_NBA|pra",
+   "date": "2026-12-20",
+   "game": "401910158",
+   "sgo_id": "ihPoHCTr3Ehyo31eyNtK",
+   "start_et": "2026-12-20T22:00:00-05:00",
+   "sgo_player": "KOBE_SANDERS_1_NBA",
+   "player": "Kobe Sanders",
+   "team": "LAC",
+   "opp": "IND",
+   "market": "pra",
+   "side": "under",
+   "line": 17.5,
+   "price": -106,
+   "book": "fanduel",
+   "p_model": 0.5533,
+   "edge": 0.0387,
+   "ev": 0.0753,
+   "proj": 9.8,
+   "fair_line": 9.5,
+   "ladder": {
+    "-3": 0.1522,
+    "-2": 0.1117,
+    "-1.5": 0.0864,
+    "-1": 0.084,
+    "-0.5": 0.0651,
+    "0": 0.0638,
+    "0.5": 0.0489,
+    "1": 0.0481,
+    "1.5": 0.0357,
+    "2": 0.0352,
+    "3": 0.026
+   },
+   "w_model": 0.1,
+   "scan": "night",
+   "locked_at": "2026-12-19T23:00:20.905164-05:00",
+   "units": 1.0
+  }
+ ],
+ "scans": [
+  {
+   "scan": "night",
+   "at": "2026-12-19T23:00-05:00"
+  }
+ ],
+ "locked_at": "2026-12-19T23:00:20.905164-05:00"
+}
