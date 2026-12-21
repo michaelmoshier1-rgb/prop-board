@@ -1,0 +1,53 @@
+{
+ "date": "2026-12-21",
+ "model_version": 4,
+ "edge_threshold": 0.03,
+ "rules": 2,
+ "bets": [
+  {
+   "id": "2026-12-21|LUKA_DONCIC_1_NBA|pts",
+   "date": "2026-12-21",
+   "game": "401910167",
+   "sgo_id": "ZT0wVvOwSKR9KtbLb4Ap",
+   "start_et": "2026-12-21T22:00:00-05:00",
+   "sgo_player": "LUKA_DONCIC_1_NBA",
+   "player": "Luka Doncic",
+   "team": "LAL",
+   "opp": "IND",
+   "market": "pts",
+   "side": "under",
+   "line": 33.5,
+   "price": -128,
+   "book": "fanduel",
+   "p_model": 0.5928,
+   "edge": 0.0314,
+   "ev": 0.0559,
+   "proj": 34.9,
+   "fair_line": 34.5,
+   "ladder": {
+    "-3": 0.6401,
+    "-2": 0.5988,
+    "-1.5": 0.5835,
+    "-1": 0.5621,
+    "-0.5": 0.5444,
+    "0": 0.5232,
+    "0.5": 0.5046,
+    "1": 0.4856,
+    "1.5": 0.4664,
+    "2": 0.4496,
+    "3": 0.4149
+   },
+   "w_model": 0.1,
+   "scan": "night",
+   "locked_at": "2026-12-20T23:00:27.749073-05:00",
+   "units": 1.0
+  }
+ ],
+ "scans": [
+  {
+   "scan": "night",
+   "at": "2026-12-20T23:00-05:00"
+  }
+ ],
+ "locked_at": "2026-12-20T23:00:27.749073-05:00"
+}
