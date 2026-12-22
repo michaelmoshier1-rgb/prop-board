@@ -1,0 +1,12 @@
+{
+ "2026-12-21|TYLER_KOLEK_1_NBA|ast": {
+  "close_line": 7.5,
+  "close_over": 100,
+  "close_under": -128,
+  "source": "pretip",
+  "q_close": 0.4469,
+  "clv": -0.0293,
+  "clv_ev": -0.0615,
+  "line_move": -1.0
+ }
+}
