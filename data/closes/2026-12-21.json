@@ -8,5 +8,15 @@
   "clv": -0.0293,
   "clv_ev": -0.0615,
   "line_move": -1.0
+ },
+ "2026-12-21|LUKA_DONCIC_1_NBA|pts": {
+  "close_line": 34.5,
+  "close_over": -113,
+  "close_under": -113,
+  "source": "pretip",
+  "q_close": 0.4624,
+  "clv": -0.099,
+  "clv_ev": -0.1764,
+  "line_move": -1.0
  }
 }
