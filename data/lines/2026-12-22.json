@@ -1,0 +1,38 @@
+{
+ "fetched_at": "2026-12-21T23:00:25.168575-05:00",
+ "events": [
+  {
+   "sgo_id": "CtfUWNjsRE0SVk6UQtWs",
+   "home_name": "Washington Wizards",
+   "away_name": "Toronto Raptors",
+   "starts": "2026-12-23T00:00:00.000Z",
+   "started": false,
+   "finalized": false,
+   "spread": 1.0,
+   "total": 219.5,
+   "props": []
+  },
+  {
+   "sgo_id": "vtdHTXPBtYUbxfVB33Po",
+   "home_name": "Oklahoma City Thunder",
+   "away_name": "Detroit Pistons",
+   "starts": "2026-12-23T01:00:00.000Z",
+   "started": false,
+   "finalized": false,
+   "spread": null,
+   "total": null,
+   "props": []
+  },
+  {
+   "sgo_id": "06lY0j7DpfiCuhaR6zCD",
+   "home_name": "Golden State Warriors",
+   "away_name": "Dallas Mavericks",
+   "starts": "2026-12-23T03:30:00.000Z",
+   "started": false,
+   "finalized": false,
+   "spread": null,
+   "total": null,
+   "props": []
+  }
+ ]
+}
