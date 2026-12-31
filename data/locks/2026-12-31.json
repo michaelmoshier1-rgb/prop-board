@@ -1,0 +1,91 @@
+{
+ "date": "2026-12-31",
+ "model_version": 4,
+ "edge_threshold": 0.03,
+ "rules": 2,
+ "bets": [
+  {
+   "id": "2026-12-31|KENRICH_WILLIAMS_1_NBA|ast",
+   "date": "2026-12-31",
+   "game": "401910233",
+   "sgo_id": "NjfsEbNXjbTESU9hxocg",
+   "start_et": "2026-12-31T20:00:00-05:00",
+   "sgo_player": "KENRICH_WILLIAMS_1_NBA",
+   "player": "Kenrich Williams",
+   "team": "OKC",
+   "opp": "MIA",
+   "market": "ast",
+   "side": "under",
+   "line": 1.5,
+   "price": 130,
+   "book": "fanduel",
+   "p_model": 0.4765,
+   "edge": 0.0417,
+   "ev": 0.0959,
+   "proj": 2.1,
+   "fair_line": 1.5,
+   "ladder": {
+    "-3": 1.0,
+    "-2": 1.0,
+    "-1.5": 1.0,
+    "-1": 0.8682,
+    "-0.5": 0.8217,
+    "0": 0.6076,
+    "0.5": 0.4731,
+    "1": 0.3523,
+    "1.5": 0.2148,
+    "2": 0.1772,
+    "3": 0.0714
+   },
+   "w_model": 0.126,
+   "scan": "night",
+   "locked_at": "2026-12-30T23:00:41.322823-05:00",
+   "units": 1.0
+  },
+  {
+   "id": "2026-12-31|CODY_WILLIAMS_1_NBA|fg3m",
+   "date": "2026-12-31",
+   "game": "401910230",
+   "sgo_id": "MtHfKU0HU2kJdEJwfngv",
+   "start_et": "2026-12-31T16:00:00-05:00",
+   "sgo_player": "CODY_WILLIAMS_1_NBA",
+   "player": "Cody Williams",
+   "team": "MIN",
+   "opp": "DEN",
+   "market": "fg3m",
+   "side": "under",
+   "line": 0.5,
+   "price": 158,
+   "book": "fanduel",
+   "p_model": 0.4251,
+   "edge": 0.0375,
+   "ev": 0.0967,
+   "proj": 0.3,
+   "fair_line": 0.5,
+   "ladder": {
+    "-3": 1.0,
+    "-2": 1.0,
+    "-1.5": 1.0,
+    "-1": 1.0,
+    "-0.5": 1.0,
+    "0": 0.2312,
+    "0.5": 0.0433,
+    "1": 0.0348,
+    "1.5": 0.0061,
+    "2": 0.0059,
+    "3": 0.0004
+   },
+   "w_model": 0.1,
+   "scan": "night",
+   "locked_at": "2026-12-30T23:00:41.322823-05:00",
+   "units": 1.0
+  }
+ ],
+ "scans": [
+  {
+   "scan": "night",
+   "at": "2026-12-30T23:00-05:00"
+  }
+ ],
+ "locked_at": "2026-12-30T23:00:41.322823-05:00"
+}
