@@ -8,5 +8,15 @@
   "clv": -0.0099,
   "clv_ev": -0.0256,
   "line_move": 0.0
+ },
+ "2026-12-31|KENRICH_WILLIAMS_1_NBA|ast": {
+  "close_line": 1.5,
+  "close_over": -122,
+  "close_under": null,
+  "source": "pretip",
+  "q_close": 0.4741,
+  "clv": 0.0393,
+  "clv_ev": 0.0905,
+  "line_move": 0.0
  }
 }
