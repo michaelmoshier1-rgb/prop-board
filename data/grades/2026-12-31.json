@@ -4,5 +4,11 @@
   "actual": 3.0,
   "profit": -1.0,
   "graded_at": "2026-12-31T18:45-05:00"
+ },
+ "2026-12-31|KENRICH_WILLIAMS_1_NBA|ast": {
+  "result": "win",
+  "actual": 1.0,
+  "profit": 1.3,
+  "graded_at": "2026-12-31T22:45-05:00"
  }
 }
