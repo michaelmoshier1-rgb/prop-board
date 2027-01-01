@@ -1,0 +1,53 @@
+{
+ "date": "2027-01-01",
+ "model_version": 4,
+ "edge_threshold": 0.03,
+ "rules": 2,
+ "bets": [
+  {
+   "id": "2027-01-01|NAJI_MARSHALL_1_NBA|pra",
+   "date": "2027-01-01",
+   "game": "401910239",
+   "sgo_id": "udgbkKUBkKgASNqOBOZP",
+   "start_et": "2027-01-01T20:30:00-05:00",
+   "sgo_player": "NAJI_MARSHALL_1_NBA",
+   "player": "Naji Marshall",
+   "team": "DAL",
+   "opp": "HOU",
+   "market": "pra",
+   "side": "under",
+   "line": 24.5,
+   "price": -118,
+   "book": "fanduel",
+   "p_model": 0.5747,
+   "edge": 0.0334,
+   "ev": 0.0617,
+   "proj": 13.6,
+   "fair_line": 13.5,
+   "ladder": {
+    "-3": 0.0927,
+    "-2": 0.0722,
+    "-1.5": 0.0553,
+    "-1": 0.0543,
+    "-0.5": 0.0424,
+    "0": 0.0419,
+    "0.5": 0.0309,
+    "1": 0.0305,
+    "1.5": 0.0221,
+    "2": 0.0219,
+    "3": 0.0166
+   },
+   "w_model": 0.1,
+   "scan": "night",
+   "locked_at": "2026-12-31T23:00:43.700359-05:00",
+   "units": 1.0
+  }
+ ],
+ "scans": [
+  {
+   "scan": "night",
+   "at": "2026-12-31T23:00-05:00"
+  }
+ ],
+ "locked_at": "2026-12-31T23:00:43.700359-05:00"
+}
