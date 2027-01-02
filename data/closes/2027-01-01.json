@@ -1,0 +1,12 @@
+{
+ "2027-01-01|NAJI_MARSHALL_1_NBA|pra": {
+  "close_line": 23.5,
+  "close_over": -104,
+  "close_under": -122,
+  "source": "pretip",
+  "q_close": 0.5312,
+  "clv": -0.0101,
+  "clv_ev": -0.0187,
+  "line_move": 1.0
+ }
+}
