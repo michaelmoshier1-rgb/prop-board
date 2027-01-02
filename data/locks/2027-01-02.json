@@ -1,0 +1,14 @@
+{
+ "date": "2027-01-02",
+ "model_version": 4,
+ "edge_threshold": 0.03,
+ "rules": 2,
+ "bets": [],
+ "scans": [
+  {
+   "scan": "night",
+   "at": "2027-01-01T23:00-05:00"
+  }
+ ],
+ "locked_at": "2027-01-01T23:00:20.265570-05:00"
+}
